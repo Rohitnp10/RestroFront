@@ -1,0 +1,108 @@
+@model List<RestaurantManagementSystem.Application.DTOs.MaterializedViewMigrationData.MaterializedViewMigrationDataDto>
+
+@{
+    ViewData["Title"] = "Bill Migration Data";
+}
+
+@* <link rel="stylesheet" href="~/lib/datatables/css/dataTables.bootstrap5.min.css" /> *@
+
+<div class="container-fluid mt-4">
+
+    <div class="page-header">
+        <h4 class="page-title">
+            <i class="bi bi-database-fill-gear"></i>
+            Bill Migration Data
+        </h4>
+
+        <button type="button" class="btn btn-light" data-bs-toggle="modal" data-bs-target="#importModal">
+            <i class="bi bi-upload"></i> Import Excel
+        </button>
+    </div>
+
+    <div class="card card-custom">
+        <div class="card-body">
+            <!-- Filters -->
+            <div class="filter-section">
+                <div class="row g-4 align-items-center">
+                    <div class="col-md-4">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+
+                            <input type="text"
+                                   class="form-control"
+                                   placeholder="Search..."
+                                   data-role="table-search"
+                                   data-search-target="#IrdImportAliaReports" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <table class="table table-hover table-bordered" id="IrdImportAliaReports">
+                <thead>
+                    <tr>
+                        <th>SN</th>
+                        <th>Bill No</th>
+                        <th>Bill Date</th>
+                        <th>Fiscal Year</th>
+                        <th>Customer</th>
+                        <th>Pan No</th>
+                        <th class="text-end">Sub Total</th>
+                        <th class="text-end">VAT</th>
+                        <th class="text-end">Total</th>
+                        <th>Payment</th>
+                        <th>Ird Sync</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        int sn = 1;
+                    }
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@sn</td>
+                            <td><strong>@item.BillNo</strong></td>
+                            <td>@item.BillDate.ToString("dd MMM yyyy")</td>
+                            <td>@item.FiscalYear</td>
+                            <td>@(item.CustomerName ?? "-")</td>
+                            <td>@(item.PanNo ?? "-")</td>
+                            <td class="text-end">@item.SubTotalAmount.ToString("N2")</td>
+                            <td class="text-end">@item.VatAmount.ToString("N2")</td>
+                            <td class="text-end"><strong>@item.TotalAmount.ToString("N2")</strong></td>
+                            <td>@(item.PaymentName ?? "-")</td>
+                            <td>
+                                @if (item.IsIrdSync)
+                                {
+                                    <span class="badge bg-success">Synced</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning">Pending</span>
+                                }
+                            </td>
+                        </tr>
+                        sn++;
+                    }
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+<partial name="_ImportModal" />
+
+@section Scripts {
+@*     <script src="~/lib/datatables/js/jquery.dataTables.min.js"></script>
+    <script src="~/lib/datatables/js/dataTables.bootstrap5.min.js"></script> *@
+    <script src="~/js/common/ajax-helper.js"></script>
+    <script src="~/js/common/table-search.js"></script>
+    <script src="~/js/materializedviewmigrationdata/materializedviewmigrationdata-index.js"></script>
+@*     <script>
+        $(function () {
+        $('#migrationDataTable').DataTable();
+        });
+    </script> *@
+}

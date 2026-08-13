@@ -1,0 +1,38 @@
+﻿@model MenuHeaderViewModel
+
+<h3>Create Menu Header</h3>
+
+<form id="MenuHeaderForm"
+      enctype="multipart/form-data">
+
+    @Html.AntiForgeryToken()
+    <div class="mb-3">
+        <label>Title</label>
+
+        <input asp-for="Title"
+               class="form-control" />
+
+        <span asp-validation-for="Title"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Description</label>
+
+        <textarea asp-for="Description"
+                  class="form-control"></textarea>
+    </div>
+
+    <button class="btn btn-success" type="button" id="btnSave">
+        Save
+    </button>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/common/site-helper.js"></script>
+    <script src="~/js/common/ajax-helper.js"></script>
+    <script src="~/js/setup/menuheader/menuheader-create.js"></script>
+
+}

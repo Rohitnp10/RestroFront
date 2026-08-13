@@ -1,0 +1,24 @@
+@{/*
+    _LoaderPartial.cshtml
+    -------------------------------------------------------------------
+    Renders the global loading overlay and top progress bar that
+    loader.js controls via the `Loader` object.
+
+    Include this partial once in _Layout.cshtml, right before the
+    closing </body> tag, AFTER jQuery and Bootstrap are loaded
+    (same location as _ToastPartial).
+    -------------------------------------------------------------------
+*/}
+
+<!-- Top navigation progress bar (Loader.showTopbar() / Loader.hideTopbar()) -->
+<div id="loaderTopbarCustom" class="loader-topbar-custom">
+    <div class="loader-topbar-fill"></div>
+</div>
+
+<!-- Full-screen overlay (Loader.show() / Loader.hide()) -->
+<div id="loaderOverlayCustom" class="loader-overlay-custom">
+    <div class="loader-card-custom">
+        <div class="loader-spinner-custom"></div>
+        <p class="loader-text-custom d-none"></p>
+    </div>
+</div>

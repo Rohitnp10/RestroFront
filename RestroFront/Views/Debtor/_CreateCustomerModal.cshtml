@@ -1,0 +1,369 @@
+﻿@model DebtorDto
+
+<style>
+    .customer-modal {
+        border: none;
+        border-radius: 4px;
+    }
+
+    .customer-modal-header {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 18px 24px;
+    }
+
+        .customer-modal-header h4 {
+            font-size: 34px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .customer-modal-header i {
+            font-size: 34px;
+        }
+
+    .customer-modal-body {
+        background: var(--surface-2);
+        padding: 35px;
+    }
+
+    .customer-type-row {
+        margin-bottom: 30px;
+    }
+
+        .customer-type-row .form-check {
+            margin-right: 25px;
+        }
+
+        .customer-type-row label {
+            font-size: 18px;
+            color: var(--text-muted);
+        }
+
+        .customer-type-row .form-check-input {
+            width: 24px;
+            height: 24px;
+            margin-top: 2px;
+            border: 2px solid var(--text-muted);
+        }
+
+            .customer-type-row .form-check-input:checked {
+                background-color: var(--primary);
+                border-color: var(--primary);
+            }
+
+    .customer-input {
+        height: 56px;
+        border-radius: 4px;
+        border: 1px solid var(--border);
+        font-size: 17px;
+        background: var(--surface);
+    }
+
+        .customer-input:focus {
+            box-shadow: none;
+            border-color: var(--primary);
+        }
+
+    .form-check-label {
+        font-size: 18px;
+        color: var(--text-muted);
+    }
+
+    .form-check-input {
+        width: 24px;
+        height: 24px;
+    }
+
+    .customer-modal-footer {
+        border-top: 1px solid var(--border);
+        background: var(--surface);
+        padding: 12px 25px;
+    }
+
+    .btn-add {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 10px 28px;
+        border-radius: 4px;
+        box-shadow: 0 3px 8px rgba(0,0,0,.18);
+    }
+
+        .btn-add:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+    .btn-clear {
+        border: none;
+        background: transparent;
+        color: var(--primary);
+        font-weight: 500;
+        margin-right: 15px;
+    }
+
+    .btn-add-customer {
+        background: var(--surface);
+        border: none;
+        color: var(--primary);
+        font-weight: 500;
+        letter-spacing: 2px;
+        padding: 10px 24px;
+        border-radius: 4px;
+        box-shadow: 0 2px 8px rgba(0,0,0,.15);
+    }
+
+        .btn-add-customer:hover {
+            background: var(--surface);
+            color: var(--primary);
+        }
+</style>
+
+<form id="CreateDebtorForm"
+      enctype="multipart/form-data">
+    <div class="modal fade"
+         id="addCustomerModal"
+         tabindex="-1"
+         aria-hidden="true">
+        @Html.AntiForgeryToken()
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+
+            <div class="modal-content customer-modal">
+
+                <!-- HEADER -->
+                <div class="modal-header customer-modal-header">
+
+                    <div class="d-flex align-items-center">
+
+                        <i class="fa-regular fa-id-card me-3"></i>
+
+                        <h4 class="mb-0">
+                            Add Customer
+                        </h4>
+
+                    </div>
+
+                    <button type="button"
+                            class="btn-close btn-close-white"
+                            data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <!-- BODY -->
+                <div class="modal-body customer-modal-body">
+
+                    <!-- CUSTOMER TYPE -->
+
+                    <div class="customer-type-row">
+
+                        <div class="form-check form-check-inline">
+
+                            <input class="form-check-input"
+                            asp-for="@Model.Type"
+                                   type="radio"
+                                   name="Type"
+                                   value="@((int)DebtorType.Individual)"
+                                   checked>
+
+                            <label class="form-check-label">
+                                Individual
+                            </label>
+
+                        </div>
+
+                        <div class="form-check form-check-inline">
+
+                            <input class="form-check-input"
+                                   asp-for="@Model.Type"
+                                   type="radio"
+                                   value="@((int)DebtorType.Company)"
+                                   name="Type">
+
+                            <label class="form-check-label">
+                                Company
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ROW 1 -->
+
+                    <div class="row g-4">
+
+                        <div class="col-md-6">
+
+                            <input type="text"
+                                   asp-for="@Model.Name"
+                                   class="form-control customer-input"
+                                   placeholder="Customer Name *">
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <input type="text"
+                                   asp-for="@Model.ContactNumber"
+                                   class="form-control customer-input"
+                                   placeholder="Phone Number *">
+
+                        </div>
+
+                    </div>
+
+                    <!-- ROW 2 -->
+
+                    <div class="row g-4 mt-1">
+
+                        <div class="col-md-6">
+
+                            <input type="text"
+                                   asp-for="@Model.BackupContactNumber"
+                                   class="form-control customer-input"
+                                   placeholder="Secondary Number">
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <input type="text"
+                                   asp-for="@Model.Address"
+                                   class="form-control customer-input"
+                                   placeholder="Address">
+
+                        </div>
+
+                    </div>
+
+                    <!-- ROW 3 -->
+
+                    <div class="row g-4 mt-1">
+
+                        <div class="col-md-6">
+
+                            <input type="email"
+                                   asp-for="@Model.Email"
+                                   class="form-control customer-input"
+                                   placeholder="Email">
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <input type="date"
+                                   asp-for="@Model.DateofBirth"
+                                   class="form-control customer-input">
+
+                        </div>
+
+                    </div>
+
+                    <!-- ROW 4 -->
+
+                @*     <div class="row g-4 mt-1">
+
+                        <div class="col-md-6">
+
+                            <input type="date"
+                                   asp-for="@Model.AnniversaryDate"
+                                   class="form-control customer-input">
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <select class="form-select customer-input">
+
+                                <option>
+                                    Club
+                                </option>
+
+                                <option>
+                                    Gold
+                                </option>
+
+                                <option>
+                                    Silver
+                                </option>
+
+                                <option>
+                                    Platinum
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div> *@
+
+                    <!-- ROW 5 -->
+
+                    <div class="row g-4 mt-1">
+
+                        <div class="col-md-6">
+
+                            <input type="text"
+                                   asp-for="@Model.PanNumber"
+                                   class="form-control customer-input"
+                                   placeholder="Company Registration Number">
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <input type="number"
+                                   asp-for="@Model.DefaultDiscountPercentage"
+                                   class="form-control customer-input"
+                                   placeholder="Default Discount in Order">
+
+                        </div>
+
+                    </div>
+
+                    <!-- CHECKBOXES -->
+
+                    <div class="mt-5">
+
+                        <div class="form-check mb-3">
+
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   asp-for="@Model.AllowCredit"
+                                   id="AllowCredit">
+
+                            <label class="form-check-label"
+                                   for="AllowCredit">
+                                Allow Credit
+                            </label>
+
+                        </div>
+
+
+
+                    </div>
+
+                </div>
+
+                <!-- FOOTER -->
+
+                <div class="modal-footer customer-modal-footer">
+
+                    <button class="btn-clear">
+                        CLEAR
+                    </button>
+
+                    <button class="btn-add" id="btnDebtorSave" type="button">
+                        ADD
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</form>

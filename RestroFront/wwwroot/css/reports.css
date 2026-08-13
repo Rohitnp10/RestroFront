@@ -1,0 +1,4684 @@
+/* ============================================================
+   Shared Reports UI ? RestroFront
+   Covers Family A (.report-page / .sales-table), Family B
+   (.report-shell / .report-table), MaterializedView, and
+   Bootstrap report pages (Day Book / Bank) via :has() hooks.
+   ============================================================ */
+
+/* ---- Page shell ---- */
+.report-page {
+  background: var(--bg) !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  font-family: inherit !important;
+  color: var(--text);
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.report-shell {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+}
+
+.report-card {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 24px -18px rgba(15, 23, 42, .35) !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+.report-page *,
+.report-page *::before,
+.report-page *::after,
+.report-shell *,
+.report-shell *::before,
+.report-shell *::after {
+  box-sizing: border-box;
+}
+
+.report-header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+  color: #fff !important;
+  padding: 16px 18px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 12px !important;
+  flex-wrap: wrap !important;
+}
+
+.report-page .title,
+.report-header .title {
+  font-size: 1.15rem !important;
+  font-weight: 750 !important;
+  margin: 0 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -.01em !important;
+  color: inherit !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.report-page .subtitle,
+.report-header .subtitle {
+  font-size: 12.5px !important;
+  opacity: .9 !important;
+  margin-top: 4px !important;
+  line-height: 1.35 !important;
+  font-weight: 450 !important;
+}
+
+.header-actions {
+  display: flex !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+}
+
+.content-pad {
+  padding: 16px 18px 18px !important;
+}
+
+/* ---- Filters ---- */
+.filter-row {
+  padding: 16px 18px !important;
+  display: grid !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  /* Desktop: fill parent width in equal columns (Daily Sales = 5 fields) */
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 12px 14px !important;
+  align-items: end !important;
+  border-bottom: 1px solid var(--border) !important;
+  background: color-mix(in srgb, var(--bg) 40%, var(--surface)) !important;
+}
+
+.filter-row > * {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+.filter-row label,
+.filter-grid label,
+.filter-item label {
+  display: block !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  color: var(--text-muted) !important;
+  margin-bottom: 6px !important;
+  line-height: 1.2 !important;
+}
+
+.filter-row label + br,
+.filter-grid label + br,
+.filter-item label + br {
+  display: none !important;
+}
+
+.filter-row input,
+.filter-row select,
+.filter-row .form-control,
+.filter-row .form-select,
+.filter-grid input,
+.filter-grid select,
+.filter-grid .form-control,
+.filter-grid .form-select,
+.filter-item input,
+.filter-item select,
+.filter-item .form-control,
+.filter-item .form-select {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  padding: 0 12px !important;
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+  font-size: 13.5px !important;
+  line-height: 1.2 !important;
+}
+
+.filter-row .btn-search,
+.filter-row .btn-soft,
+.filter-row .btn-download,
+.filter-grid .btn-search,
+.filter-grid .btn-soft,
+.filter-grid .btn-download,
+.report-page .btn,
+.report-shell .btn,
+.report-page input,
+.report-page select,
+.report-page textarea,
+.report-shell input,
+.report-shell select,
+.report-shell textarea {
+  box-sizing: border-box !important;
+  max-width: 100% !important;
+}
+
+.filter-row input:focus,
+.filter-row select:focus,
+.filter-grid input:focus,
+.filter-grid select:focus,
+.filter-item input:focus,
+.filter-item select:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px var(--primary-soft) !important;
+  outline: none !important;
+}
+
+.filter-grid {
+  display: grid !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 12px 14px !important;
+  align-items: end !important;
+  margin-bottom: 14px !important;
+}
+
+.filter-item {
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.filter-actions,
+.filter-row .filter-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  align-items: center !important;
+}
+
+/* Buttons */
+.btn-search,
+.btn-soft,
+.btn-download {
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 0 16px !important;
+  min-height: 40px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  letter-spacing: .02em !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  cursor: pointer !important;
+  transition: transform .15s ease, filter .15s ease, background .15s ease !important;
+  white-space: nowrap !important;
+}
+
+.btn-search {
+  background: linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+  color: #fff !important;
+}
+
+.btn-search:hover,
+.btn-download:hover,
+.btn-soft:hover {
+  transform: translateY(-1px) !important;
+  filter: brightness(1.03) !important;
+  color: inherit !important;
+}
+
+.btn-download {
+  background: rgba(255, 255, 255, .16) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, .28) !important;
+}
+
+.report-header .btn-download {
+  color: #fff !important;
+}
+
+.btn-soft {
+  background: var(--primary-soft) !important;
+  color: var(--primary) !important;
+  border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border)) !important;
+}
+
+/* ---- Summary chips / cards ---- */
+.summary-row {
+  display: grid !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  /* Desktop: 4 columns */
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  padding: 16px 18px !important;
+}
+
+.summary-chip {
+  background: color-mix(in srgb, var(--bg) 45%, var(--surface)) !important;
+  border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border)) !important;
+  padding: 12px 14px !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  border-radius: 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+.summary-chip strong,
+.summary-chip b,
+.summary-chip .value {
+  font-size: 1.05rem !important;
+  font-weight: 800 !important;
+  color: var(--text) !important;
+  font-variant-numeric: tabular-nums !important;
+  line-height: 1.2 !important;
+}
+
+.summary-chip span,
+.summary-chip small,
+.summary-chip .label {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  color: var(--text-muted) !important;
+}
+
+.summary-grid {
+  display: grid !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin: 0 0 16px !important;
+}
+
+.summary-card {
+  background: color-mix(in srgb, var(--bg) 45%, var(--surface)) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  padding: 14px !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.summary-label {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  color: var(--text-muted) !important;
+  margin-bottom: 6px !important;
+}
+
+.summary-value {
+  font-size: 1.2rem !important;
+  font-weight: 800 !important;
+  color: var(--text) !important;
+  font-variant-numeric: tabular-nums !important;
+  line-height: 1.2 !important;
+}
+
+.summary-strip {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  margin-bottom: 14px !important;
+}
+
+.summary-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 8px 12px !important;
+  border-radius: 999px !important;
+  background: var(--primary-soft) !important;
+  border: 1px solid color-mix(in srgb, var(--primary) 25%, var(--border)) !important;
+  color: var(--text) !important;
+  font-size: 12.5px !important;
+  font-weight: 650 !important;
+}
+
+.section-title {
+  padding: 14px 18px 8px !important;
+  font-size: 14px !important;
+  font-weight: 750 !important;
+  letter-spacing: .02em !important;
+  color: var(--primary) !important;
+  margin: 0 !important;
+}
+
+/* Export / action rows that sit under filters (Daily Sales, etc.) */
+.report-card > form + .d-flex,
+.report-card > .filter-row + .d-flex,
+.report-page .report-card > .d-flex.gap-2 {
+  padding: 0 18px 14px !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  align-items: center !important;
+}
+
+.report-card .btn.rounded-pill,
+.report-page .btn.rounded-pill {
+  min-height: 40px !important;
+  width: auto !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  padding: 0 16px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+}
+
+/* Align filter action cells that use inline padding-top */
+.filter-row > div[style*="padding-top"],
+.filter-grid > div[style*="padding-top"] {
+  padding-top: 0 !important;
+  display: flex !important;
+  align-items: end !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+
+/* ---- Tables ---- */
+.table-wrap,
+.report-card > div[style*="overflow-x"],
+.report-card > div[style*="overflow:auto"],
+.report-card > div[style*="overflow: auto"] {
+  /* width 100% + side margins was overflowing/clipping the right edge */
+  --report-table-inset: 18px;
+  width: calc(100% - (2 * var(--report-table-inset))) !important;
+  max-width: calc(100% - (2 * var(--report-table-inset))) !important;
+  box-sizing: border-box !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  background: var(--surface) !important;
+  margin: 0 var(--report-table-inset) 16px !important;
+  padding: 14px !important;
+}
+
+.report-card .sales-table,
+.report-page .sales-table {
+  display: table !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+.sales-table,
+.report-table {
+  width: 100% !important;
+  max-width: none !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  color: var(--text) !important;
+  font-size: 13.5px !important;
+  margin: 0 !important;
+}
+
+.sales-table th,
+.report-table th {
+  background: var(--surface-2) !important;
+  color: var(--text-muted) !important;
+  padding: 11px 12px !important;
+  border-bottom: 1px solid var(--border) !important;
+  white-space: nowrap !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1 !important;
+}
+
+.sales-table td,
+.report-table td {
+  padding: 11px 12px !important;
+  border-bottom: 1px solid var(--border) !important;
+  white-space: nowrap !important;
+  vertical-align: middle !important;
+  line-height: 1.35 !important;
+}
+
+.sales-table tbody tr:hover,
+.report-table tbody tr:hover {
+  background: color-mix(in srgb, var(--primary) 6%, transparent) !important;
+}
+
+.sales-table tbody tr:last-child td,
+.report-table tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+.num {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums !important;
+  font-weight: 650 !important;
+}
+
+.empty-row td {
+  text-align: center !important;
+  color: var(--text-muted) !important;
+  padding: 28px 12px !important;
+  white-space: normal !important;
+}
+
+.table-total-row td,
+.grand-total-row td {
+  background: color-mix(in srgb, var(--primary) 8%, var(--surface)) !important;
+  font-weight: 750 !important;
+  border-top: 1px solid color-mix(in srgb, var(--primary) 25%, var(--border)) !important;
+}
+
+.table-total-label {
+  text-align: right !important;
+  color: var(--text-muted) !important;
+}
+
+/* BillInfo / SalesDetail expand rows */
+.bill-row {
+  cursor: pointer !important;
+}
+
+.bill-row:hover {
+  background: color-mix(in srgb, var(--primary) 7%, transparent) !important;
+}
+
+.detail-row td {
+  background: color-mix(in srgb, var(--bg) 55%, var(--surface)) !important;
+  padding: 10px 12px 14px !important;
+  white-space: normal !important;
+}
+
+.detail-wrap,
+.detail-table,
+.item-table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+}
+
+.detail-table th,
+.item-table th {
+  background: var(--surface-2) !important;
+  font-size: 11px !important;
+  text-transform: uppercase !important;
+  letter-spacing: .03em !important;
+  padding: 8px 10px !important;
+}
+
+.detail-table td,
+.item-table td {
+  padding: 8px 10px !important;
+  font-size: 13px !important;
+  white-space: nowrap !important;
+}
+
+.toggle-icon {
+  display: inline-flex !important;
+  width: 18px !important;
+  color: var(--primary) !important;
+}
+
+.bill-count {
+  font-size: 12px !important;
+  color: var(--text-muted) !important;
+  font-weight: 600 !important;
+}
+
+/* Badges */
+.badge-soft,
+.badge-comp,
+.badge-sale,
+.badge-mixed,
+.report-page .badge-success,
+.report-page .badge-danger,
+.report-page .badge-warning,
+.report-shell .badge-success,
+.report-shell .badge-danger,
+.report-shell .badge-warning {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 3px 9px !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  letter-spacing: .02em !important;
+  line-height: 1.2 !important;
+  border: 1px solid transparent !important;
+}
+
+.badge-soft {
+  background: var(--primary-soft) !important;
+  color: var(--primary) !important;
+  border-color: color-mix(in srgb, var(--primary) 22%, var(--border)) !important;
+}
+
+.badge-comp,
+.report-page .badge-success,
+.report-shell .badge-success {
+  background: color-mix(in srgb, #22c55e 18%, transparent) !important;
+  color: #16a34a !important;
+  border-color: color-mix(in srgb, #22c55e 30%, transparent) !important;
+}
+
+[data-theme="dark"] .badge-comp,
+[data-theme="dark"] .report-page .badge-success,
+[data-theme="dark"] .report-shell .badge-success {
+  color: #4ade80 !important;
+}
+
+.badge-sale,
+.report-page .badge-danger,
+.report-shell .badge-danger {
+  background: color-mix(in srgb, #ef4444 16%, transparent) !important;
+  color: #dc2626 !important;
+  border-color: color-mix(in srgb, #ef4444 28%, transparent) !important;
+}
+
+[data-theme="dark"] .badge-sale,
+[data-theme="dark"] .report-page .badge-danger,
+[data-theme="dark"] .report-shell .badge-danger {
+  color: #f87171 !important;
+}
+
+.badge-mixed,
+.report-page .badge-warning,
+.report-shell .badge-warning {
+  background: color-mix(in srgb, #f59e0b 16%, transparent) !important;
+  color: #d97706 !important;
+  border-color: color-mix(in srgb, #f59e0b 28%, transparent) !important;
+}
+
+[data-theme="dark"] .badge-mixed,
+[data-theme="dark"] .report-page .badge-warning,
+[data-theme="dark"] .report-shell .badge-warning {
+  color: #fbbf24 !important;
+}
+
+/* BillInfo uses .sales-table th with primary in old CSS ? normalize */
+.report-card .sales-table thead th {
+  background: var(--surface-2) !important;
+  color: var(--text-muted) !important;
+}
+
+/* ---- MaterializedViewMigrationData ---- */
+.page-header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+  color: #fff !important;
+  padding: 16px 18px !important;
+  border-radius: 14px !important;
+  margin-bottom: 16px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 12px !important;
+  flex-wrap: wrap !important;
+}
+
+.page-title {
+  font-size: 1.15rem !important;
+  font-weight: 750 !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  color: #fff !important;
+}
+
+.card-custom {
+  border: 1px solid var(--border) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 24px -18px rgba(15, 23, 42, .35) !important;
+  background: var(--surface) !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+.card-custom .table-responsive,
+.card-custom > .table-wrap {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+}
+
+.card-custom .table thead,
+.card-custom .table thead th {
+  background: var(--surface-2) !important;
+  color: var(--text-muted) !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.card-custom .table td {
+  padding: 11px 12px !important;
+  vertical-align: middle !important;
+  color: var(--text) !important;
+}
+
+.filter-section {
+  padding: 14px 16px !important;
+}
+
+.search-box {
+  position: relative !important;
+  padding: 0 !important;
+}
+
+/* ---- Bootstrap report pages: Day Book / Bank ---- */
+body:has(#btnLoadDayBook) #content,
+body:has(#btnLoadBankReport) #content {
+  --db-pad-x: 18px;
+  --db-radius: 14px;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow-x: hidden !important;
+}
+
+body:has(#btnLoadDayBook) #content > *,
+body:has(#btnLoadBankReport) #content > * {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Filter toolbar */
+body:has(#btnLoadDayBook) #content > .d-flex:first-child,
+body:has(#btnLoadBankReport) #content > .d-flex:first-child {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: flex-end !important;
+  justify-content: flex-start !important;
+  gap: 12px 14px !important;
+  padding: 16px var(--db-pad-x) !important;
+  margin: 0 !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--db-radius) !important;
+  box-shadow: 0 10px 28px -22px rgba(15, 23, 42, .35) !important;
+}
+
+body:has(#btnLoadDayBook) #content > .d-flex:first-child > h5,
+body:has(#btnLoadBankReport) #content > .d-flex:first-child > h5 {
+  flex: 1 0 100% !important;
+  width: 100% !important;
+  font-size: 1.2rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -.02em !important;
+  margin: 0 0 2px !important;
+  color: var(--text) !important;
+}
+
+body:has(#btnLoadDayBook) #content > .d-flex:first-child > .d-flex,
+body:has(#btnLoadBankReport) #content > .d-flex:first-child > .d-flex {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: flex-end !important;
+  gap: 12px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+
+body:has(#btnLoadDayBook) #content > .d-flex:first-child > .d-flex > div {
+  flex: 1 1 180px !important;
+  min-width: 160px !important;
+  max-width: 280px !important;
+}
+
+body:has(#btnLoadDayBook) #content label,
+body:has(#btnLoadBankReport) #content label {
+  display: block !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  letter-spacing: .05em !important;
+  text-transform: uppercase !important;
+  color: var(--text-muted) !important;
+  margin: 0 0 6px !important;
+}
+
+body:has(#btnLoadDayBook) #content label + br,
+body:has(#btnLoadBankReport) #content label + br {
+  display: none !important;
+}
+
+body:has(#btnLoadDayBook) #content .form-control,
+body:has(#btnLoadBankReport) #content .form-control {
+  width: 100% !important;
+  min-height: 42px !important;
+  height: 42px !important;
+  border-radius: 11px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  font-size: 13.5px !important;
+  padding: 0 12px !important;
+  box-sizing: border-box !important;
+}
+
+body:has(#btnLoadDayBook) #content .form-control:focus,
+body:has(#btnLoadBankReport) #content .form-control:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px var(--primary-soft) !important;
+}
+
+body:has(#btnLoadDayBook) #content .btn,
+body:has(#btnLoadBankReport) #content .btn {
+  min-height: 42px !important;
+  height: 42px !important;
+  border-radius: 11px !important;
+  font-weight: 750 !important;
+  padding: 0 16px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+}
+
+body:has(#btnLoadDayBook) #content #btnLoadDayBook {
+  background: linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+  border: none !important;
+  color: #fff !important;
+  box-shadow: 0 10px 20px -14px color-mix(in srgb, var(--primary) 65%, transparent) !important;
+}
+
+body:has(#btnLoadDayBook) #content #btnPrintPdf {
+  border-color: color-mix(in srgb, #ef4444 55%, var(--border)) !important;
+  color: #ef4444 !important;
+}
+
+/* Summary cards ? always fill the card width */
+body:has(#btnLoadDayBook) #content > .card,
+body:has(#btnLoadBankReport) #content > .card {
+  border: 1px solid var(--border) !important;
+  border-radius: var(--db-radius) !important;
+  background: var(--surface) !important;
+  box-shadow: 0 10px 28px -22px rgba(15, 23, 42, .35) !important;
+  margin: 0 !important;
+  overflow: visible !important;
+}
+
+body:has(#btnLoadDayBook) #content > .card .card-body {
+  padding: 14px !important;
+  width: 100% !important;
+}
+
+body:has(#btnLoadDayBook) #content > .card .row {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  --bs-gutter-x: 0 !important;
+  --bs-gutter-y: 0 !important;
+}
+
+body:has(#btnLoadDayBook) #content > .card .row > [class*="col"] {
+  width: 100% !important;
+  max-width: none !important;
+  flex: none !important;
+  padding: 14px !important;
+  margin: 0 !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  background: color-mix(in srgb, var(--bg) 45%, var(--surface)) !important;
+  text-align: left !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+body:has(#btnLoadDayBook) #content > .card .row > [class*="col"]:nth-child(1) {
+  border-left: 3px solid var(--primary) !important;
+}
+
+body:has(#btnLoadDayBook) #content > .card .row > [class*="col"]:nth-child(2) {
+  border-left: 3px solid #10b981 !important;
+}
+
+body:has(#btnLoadDayBook) #content > .card .row > [class*="col"]:nth-child(3) {
+  border-left: 3px solid #ef4444 !important;
+}
+
+body:has(#btnLoadDayBook) #content > .card .row > [class*="col"]:nth-child(4) {
+  border-left: 3px solid #f59e0b !important;
+}
+
+body:has(#btnLoadDayBook) #content > .card .row > [class*="col"]:nth-child(5) {
+  border-left: 3px solid var(--primary-strong) !important;
+}
+
+body:has(#btnLoadDayBook) #content > .card .text-muted.small {
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  margin-bottom: 8px !important;
+  white-space: normal !important;
+  color: var(--text-muted) !important;
+}
+
+body:has(#btnLoadDayBook) #content > .card .fw-bold {
+  font-size: 1.12rem !important;
+  font-weight: 800 !important;
+  font-variant-numeric: tabular-nums !important;
+  word-break: break-word !important;
+  color: var(--text) !important;
+  line-height: 1.25 !important;
+}
+
+/* Table must remain display:table so columns span full width */
+body:has(#btnLoadDayBook) #content > .table {
+  display: table !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  table-layout: fixed !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  margin: 0 !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--db-radius) !important;
+  overflow: hidden !important;
+  box-shadow: 0 10px 28px -22px rgba(15, 23, 42, .35) !important;
+  color: var(--text) !important;
+}
+
+body:has(#btnLoadBankReport) #accordionBankReport {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--db-radius) !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow-x: auto !important;
+}
+
+body:has(#btnLoadDayBook) #content > .table thead th {
+  background: var(--surface-2) !important;
+  color: var(--text-muted) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: .05em !important;
+  text-transform: uppercase !important;
+  padding: 12px 14px !important;
+  border-color: var(--border) !important;
+  border-bottom-width: 1px !important;
+  white-space: nowrap !important;
+}
+
+body:has(#btnLoadDayBook) #content > .table thead th:first-child {
+  width: 46% !important;
+}
+
+body:has(#btnLoadDayBook) #content > .table thead th:not(:first-child) {
+  width: 18% !important;
+  text-align: right !important;
+}
+
+body:has(#btnLoadDayBook) #content > .table td {
+  padding: 12px 14px !important;
+  vertical-align: middle !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+  background: transparent !important;
+}
+
+body:has(#btnLoadDayBook) #content > .table td.text-end,
+body:has(#btnLoadDayBook) #content > .table .text-end {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums !important;
+  font-weight: 650 !important;
+}
+
+body:has(#btnLoadDayBook) #content > .table tbody tr:hover td {
+  background: color-mix(in srgb, var(--primary) 6%, transparent) !important;
+}
+
+body:has(#btnLoadDayBook) #content > .table td.text-center {
+  text-align: center !important;
+  color: var(--text-muted) !important;
+  padding: 28px 14px !important;
+}
+
+body:has(#btnLoadBankReport) #accordionBankReport .table thead th {
+  background: var(--surface-2) !important;
+  color: var(--text-muted) !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  padding: 11px 12px !important;
+  border-color: var(--border) !important;
+}
+
+body:has(#btnLoadBankReport) #accordionBankReport .table td {
+  padding: 11px 12px !important;
+  vertical-align: middle !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+
+body:has(#btnLoadBankReport) #accordionBankReport .accordion-item {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+
+body:has(#btnLoadBankReport) #accordionBankReport .accordion-button {
+  background: var(--surface-2) !important;
+  color: var(--text) !important;
+  font-weight: 650 !important;
+  box-shadow: none !important;
+}
+
+body:has(#btnLoadBankReport) #accordionBankReport .accordion-button:not(.collapsed) {
+  background: var(--primary-soft) !important;
+  color: var(--primary) !important;
+}
+
+@media (max-width: 1100px) {
+  body:has(#btnLoadDayBook) #content > .card .row {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  body:has(#btnLoadDayBook) #content,
+  body:has(#btnLoadBankReport) #content {
+    --db-pad-x: 14px;
+  }
+
+  body:has(#btnLoadDayBook) #content > .card .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  body:has(#btnLoadDayBook) #content > .d-flex:first-child > .d-flex > div {
+    max-width: none !important;
+    flex: 1 1 calc(50% - 12px) !important;
+  }
+
+  body:has(#btnLoadDayBook) #content > .table {
+    table-layout: auto !important;
+    display: block !important;
+    overflow-x: auto !important;
+  }
+
+  body:has(#btnLoadDayBook) #content > .table thead,
+  body:has(#btnLoadDayBook) #content > .table tbody,
+  body:has(#btnLoadDayBook) #content > .table tr {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 576px) {
+  body:has(#btnLoadDayBook) #content > .card .row {
+    grid-template-columns: 1fr !important;
+  }
+
+  body:has(#btnLoadDayBook) #content > .d-flex:first-child > .d-flex > div {
+    flex: 1 1 100% !important;
+  }
+}
+
+/* IRD wide tables stay scrollable */
+.report-table[style*="min-width"],
+.table-wrap .report-table {
+  min-width: 0;
+}
+
+.table-wrap .report-table {
+  min-width: 1100px;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .filter-row,
+  .filter-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Tablet: 2-column filters + summary */
+@media (max-width: 992px) {
+  .filter-row,
+  .filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .summary-grid,
+  .summary-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .report-header {
+    align-items: flex-start !important;
+  }
+
+  .table-wrap,
+  .report-card > div[style*="overflow-x"] {
+    --report-table-inset: 14px;
+  }
+}
+
+/* Mobile: single column */
+@media (max-width: 576px) {
+  .filter-row,
+  .filter-grid,
+  .summary-grid,
+  .summary-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  .filter-row > div[style*="padding-top"],
+  .filter-grid > div[style*="padding-top"] {
+    grid-column: 1 / -1 !important;
+  }
+
+  .content-pad,
+  .filter-row,
+  .summary-row,
+  .section-title {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  .table-wrap,
+  .report-card > div[style*="overflow-x"] {
+    --report-table-inset: 12px;
+  }
+
+  .report-page .report-card > .d-flex.gap-2 {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+}
+
+/* ============================================================
+   Daily Sales Report ? polished light + dark redesign
+   Scoped via #DailySalesExcel so other reports stay untouched.
+   ============================================================ */
+.report-page:has(#DailySalesExcel) {
+  --dsr-radius: 16px;
+  --dsr-radius-sm: 12px;
+  --dsr-gap: 12px;
+  --dsr-pad-x: 20px;
+  --dsr-pad-y: 16px;
+  --dsr-control-h: 42px;
+  --dsr-accent: var(--primary);
+  --dsr-accent-2: var(--primary-strong);
+  --dsr-ink: var(--text);
+  --dsr-muted: var(--text-muted);
+  --dsr-line: var(--border);
+  --dsr-panel: var(--surface);
+  --dsr-panel-2: color-mix(in srgb, var(--bg) 42%, var(--surface));
+  --dsr-shadow: 0 14px 36px -22px rgba(15, 23, 42, .42);
+  --dsr-chip-1: #0ea5e9;
+  --dsr-chip-2: #10b981;
+  --dsr-chip-3: #f59e0b;
+  --dsr-chip-4: #ef4444;
+  padding: 0 0 16px !important;
+  margin: 0 !important;
+}
+
+[data-theme="dark"] .report-page:has(#DailySalesExcel) {
+  --dsr-shadow: 0 18px 40px -20px rgba(0, 0, 0, .65);
+  --dsr-panel-2: color-mix(in srgb, var(--bg) 55%, var(--surface));
+  --dsr-chip-1: #38bdf8;
+  --dsr-chip-2: #34d399;
+  --dsr-chip-3: #fbbf24;
+  --dsr-chip-4: #f87171;
+}
+
+.report-page:has(#DailySalesExcel) .report-card {
+  border-radius: var(--dsr-radius) !important;
+  border: 1px solid color-mix(in srgb, var(--dsr-line) 88%, transparent) !important;
+  background: var(--dsr-panel) !important;
+  box-shadow: var(--dsr-shadow) !important;
+  overflow: visible !important;
+  max-width: 100% !important;
+}
+
+.report-page:has(#DailySalesExcel) .report-header {
+  position: relative !important;
+  padding: 18px var(--dsr-pad-x) !important;
+  margin: 0 !important;
+  border-radius: var(--dsr-radius) var(--dsr-radius) 0 0 !important;
+  background:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, #fff 18%, transparent), transparent 55%),
+    linear-gradient(135deg, var(--dsr-accent) 0%, var(--dsr-accent-2) 100%) !important;
+}
+
+.report-page:has(#DailySalesExcel) .report-header .title {
+  font-size: 1.28rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -.02em !important;
+  gap: 12px !important;
+}
+
+.report-page:has(#DailySalesExcel) .report-header .title i {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 12px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(255, 255, 255, .18) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+  font-size: 1rem !important;
+  box-shadow: 0 8px 18px -12px rgba(0, 0, 0, .35) !important;
+}
+
+.report-page:has(#DailySalesExcel) .report-header .subtitle {
+  margin: 6px 0 0 54px !important;
+  font-size: 13px !important;
+  opacity: .92 !important;
+  font-weight: 500 !important;
+}
+
+.report-page:has(#DailySalesExcel) .filter-row {
+  padding: var(--dsr-pad-y) var(--dsr-pad-x) !important;
+  margin: 0 !important;
+  gap: 12px 14px !important;
+  align-items: end !important;
+  background:
+    linear-gradient(180deg, var(--dsr-panel-2), color-mix(in srgb, var(--dsr-panel) 88%, var(--bg))) !important;
+  border-bottom: 1px solid var(--dsr-line) !important;
+}
+
+.report-page:has(#DailySalesExcel) .filter-row label {
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  letter-spacing: .06em !important;
+  margin: 0 0 6px !important;
+  padding: 0 !important;
+  color: var(--dsr-muted) !important;
+}
+
+.report-page:has(#DailySalesExcel) .filter-row input,
+.report-page:has(#DailySalesExcel) .filter-row select,
+.report-page:has(#DailySalesExcel) .filter-row .form-control,
+.report-page:has(#DailySalesExcel) .filter-row .form-select {
+  height: var(--dsr-control-h) !important;
+  min-height: var(--dsr-control-h) !important;
+  margin: 0 !important;
+  border-radius: 11px !important;
+  border: 1px solid var(--dsr-line) !important;
+  background: var(--bg) !important;
+  color: var(--dsr-ink) !important;
+  font-size: 13.5px !important;
+  padding: 0 12px !important;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--dsr-ink) 3%, transparent) !important;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease !important;
+}
+
+.report-page:has(#DailySalesExcel) .filter-row input:hover,
+.report-page:has(#DailySalesExcel) .filter-row select:hover {
+  border-color: color-mix(in srgb, var(--dsr-accent) 35%, var(--dsr-line)) !important;
+}
+
+.report-page:has(#DailySalesExcel) .filter-row input:focus,
+.report-page:has(#DailySalesExcel) .filter-row select:focus {
+  border-color: var(--dsr-accent) !important;
+  box-shadow: 0 0 0 3px var(--primary-soft) !important;
+  outline: none !important;
+}
+
+.report-page:has(#DailySalesExcel) .filter-row > div {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.report-page:has(#DailySalesExcel) .filter-row > div[style*="padding-top"] {
+  padding: 0 !important;
+  display: flex !important;
+  align-items: end !important;
+  min-height: calc(var(--dsr-control-h) + 22px) !important;
+}
+
+.report-page:has(#DailySalesExcel) .btn-search {
+  height: var(--dsr-control-h) !important;
+  min-height: var(--dsr-control-h) !important;
+  margin: 0 !important;
+  padding: 0 14px !important;
+  border-radius: 11px !important;
+  font-size: 13.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: .03em !important;
+  background: linear-gradient(135deg, var(--dsr-accent), var(--dsr-accent-2)) !important;
+  box-shadow: 0 10px 20px -14px color-mix(in srgb, var(--dsr-accent) 70%, transparent) !important;
+}
+
+.report-page:has(#DailySalesExcel) .btn-search:hover {
+  transform: translateY(-1px) !important;
+  filter: brightness(1.04) !important;
+  color: #fff !important;
+}
+
+.report-page:has(#DailySalesExcel) .btn-search:active {
+  transform: translateY(0) !important;
+}
+
+.report-page:has(#DailySalesExcel) .report-card > .d-flex.gap-2 {
+  padding: 14px var(--dsr-pad-x) !important;
+  margin: 0 !important;
+  gap: 10px !important;
+}
+
+.report-page:has(#DailySalesExcel) #DailySalesExcel,
+.report-page:has(#DailySalesExcel) #DailySalesPdf {
+  min-height: 38px !important;
+  margin: 0 !important;
+  border-radius: 999px !important;
+  padding: 0 16px !important;
+  font-weight: 750 !important;
+  font-size: 13px !important;
+  border: none !important;
+  box-shadow: 0 8px 18px -14px rgba(15, 23, 42, .45) !important;
+  transition: transform .15s ease, filter .15s ease, box-shadow .15s ease !important;
+}
+
+.report-page:has(#DailySalesExcel) #DailySalesExcel {
+  background: linear-gradient(135deg, #16a34a, #15803d) !important;
+  color: #fff !important;
+}
+
+.report-page:has(#DailySalesExcel) #DailySalesPdf {
+  background: linear-gradient(135deg, #dc2626, #b91c1c) !important;
+  color: #fff !important;
+}
+
+.report-page:has(#DailySalesExcel) #DailySalesExcel:hover,
+.report-page:has(#DailySalesExcel) #DailySalesPdf:hover {
+  transform: translateY(-1px) !important;
+  filter: brightness(1.05) !important;
+}
+
+.report-page:has(#DailySalesExcel) .summary-row {
+  padding: 4px var(--dsr-pad-x) 16px !important;
+  margin: 0 !important;
+  gap: var(--dsr-gap) !important;
+}
+
+.report-page:has(#DailySalesExcel) .summary-chip {
+  position: relative !important;
+  margin: 0 !important;
+  padding: 14px 14px 14px 16px !important;
+  border-radius: var(--dsr-radius-sm) !important;
+  background: var(--dsr-panel-2) !important;
+  border: 1px solid var(--dsr-line) !important;
+  box-shadow: 0 8px 20px -18px rgba(15, 23, 42, .4) !important;
+  gap: 6px !important;
+  overflow: hidden !important;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease !important;
+}
+
+.report-page:has(#DailySalesExcel) .summary-chip::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 4px !important;
+  background: var(--dsr-chip-1) !important;
+}
+
+.report-page:has(#DailySalesExcel) .summary-chip:nth-child(2)::before { background: var(--dsr-chip-2) !important; }
+.report-page:has(#DailySalesExcel) .summary-chip:nth-child(3)::before { background: var(--dsr-chip-3) !important; }
+.report-page:has(#DailySalesExcel) .summary-chip:nth-child(4)::before { background: var(--dsr-chip-4) !important; }
+
+.report-page:has(#DailySalesExcel) .summary-chip:hover {
+  transform: translateY(-2px) !important;
+  border-color: color-mix(in srgb, var(--dsr-accent) 28%, var(--dsr-line)) !important;
+  box-shadow: 0 14px 28px -18px color-mix(in srgb, var(--dsr-accent) 35%, transparent) !important;
+}
+
+.report-page:has(#DailySalesExcel) .summary-chip {
+  font-size: 11.5px !important;
+  font-weight: 750 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  color: var(--dsr-muted) !important;
+  line-height: 1.35 !important;
+}
+
+.report-page:has(#DailySalesExcel) .summary-chip b {
+  display: block !important;
+  margin: 2px 0 0 !important;
+  padding: 0 !important;
+  font-size: 1.18rem !important;
+  font-weight: 820 !important;
+  letter-spacing: -.02em !important;
+  text-transform: none !important;
+  color: var(--dsr-ink) !important;
+  line-height: 1.2 !important;
+}
+
+.report-page:has(#DailySalesExcel) .summary-chip:nth-child(1) b { color: var(--dsr-chip-1) !important; }
+.report-page:has(#DailySalesExcel) .summary-chip:nth-child(2) b { color: var(--dsr-chip-2) !important; }
+.report-page:has(#DailySalesExcel) .summary-chip:nth-child(3) b { color: var(--dsr-chip-3) !important; }
+.report-page:has(#DailySalesExcel) .summary-chip:nth-child(4) b { color: var(--dsr-chip-4) !important; }
+
+.report-page:has(#DailySalesExcel) .section-title {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin: 0 !important;
+  padding: 14px var(--dsr-pad-x) 8px !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  color: var(--dsr-ink) !important;
+}
+
+.report-page:has(#DailySalesExcel) .summary-row + .section-title {
+  padding-top: 8px !important;
+}
+
+.report-page:has(#DailySalesExcel) .section-title::before {
+  content: "" !important;
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 999px !important;
+  background: var(--dsr-accent) !important;
+  box-shadow: 0 0 0 4px var(--primary-soft) !important;
+  flex: 0 0 auto !important;
+}
+
+.report-page:has(#DailySalesExcel) .report-card > div[style*="overflow-x"] {
+  --report-table-inset: var(--dsr-pad-x);
+  width: calc(100% - (2 * var(--dsr-pad-x))) !important;
+  max-width: calc(100% - (2 * var(--dsr-pad-x))) !important;
+  margin: 0 var(--dsr-pad-x) 14px !important;
+  padding: 0 !important;
+  border: 1px solid var(--dsr-line) !important;
+  border-radius: var(--dsr-radius-sm) !important;
+  background: color-mix(in srgb, var(--bg) 30%, var(--dsr-panel)) !important;
+  overflow-x: auto !important;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--dsr-ink) 3%, transparent) !important;
+}
+
+.report-page:has(#DailySalesExcel) .report-card > div[style*="overflow-x"]:last-child {
+  margin-bottom: 18px !important;
+}
+
+.report-page:has(#DailySalesExcel) .sales-table {
+  margin: 0 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  table-layout: auto !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  font-size: 13.5px !important;
+}
+
+.report-page:has(#DailySalesExcel) .sales-table th,
+.report-page:has(#DailySalesExcel) .sales-table td {
+  white-space: nowrap !important;
+}
+
+.report-page:has(#DailySalesExcel) .sales-table th:first-child,
+.report-page:has(#DailySalesExcel) .sales-table td:first-child {
+  width: 100% !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+}
+
+.report-page:has(#DailySalesExcel) .sales-table thead th {
+  background: color-mix(in srgb, var(--surface-2) 88%, var(--dsr-accent)) !important;
+  color: var(--dsr-muted) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: .05em !important;
+  text-transform: uppercase !important;
+  padding: 11px 14px !important;
+  border-bottom: 1px solid var(--dsr-line) !important;
+  white-space: nowrap !important;
+}
+
+.report-page:has(#DailySalesExcel) .sales-table tbody td {
+  padding: 11px 14px !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--dsr-line) 80%, transparent) !important;
+  color: var(--dsr-ink) !important;
+  vertical-align: middle !important;
+  background: transparent !important;
+}
+
+.report-page:has(#DailySalesExcel) .sales-table tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+.report-page:has(#DailySalesExcel) .sales-table tbody tr:hover td {
+  background: color-mix(in srgb, var(--dsr-accent) 7%, transparent) !important;
+}
+
+.report-page:has(#DailySalesExcel) .sales-table .num {
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+.report-page:has(#DailySalesExcel) .sales-table tbody td.text-center,
+.report-page:has(#DailySalesExcel) .sales-table .text-center {
+  color: var(--dsr-muted) !important;
+  font-weight: 600 !important;
+  padding: 22px 14px !important;
+}
+
+[data-theme="light"] .report-page:has(#DailySalesExcel) .report-card,
+:root:not([data-theme="dark"]) .report-page:has(#DailySalesExcel) .report-card {
+  background: #fff !important;
+  border-color: color-mix(in srgb, var(--border) 90%, #cbd5e1) !important;
+}
+
+[data-theme="light"] .report-page:has(#DailySalesExcel) .filter-row,
+:root:not([data-theme="dark"]) .report-page:has(#DailySalesExcel) .filter-row {
+  background: linear-gradient(180deg, #f8fafc, #ffffff) !important;
+}
+
+[data-theme="light"] .report-page:has(#DailySalesExcel) .summary-chip,
+:root:not([data-theme="dark"]) .report-page:has(#DailySalesExcel) .summary-chip {
+  background: #f8fafc !important;
+}
+
+[data-theme="light"] .report-page:has(#DailySalesExcel) .report-card > div[style*="overflow-x"],
+:root:not([data-theme="dark"]) .report-page:has(#DailySalesExcel) .report-card > div[style*="overflow-x"] {
+  background: #fff !important;
+}
+
+@media (max-width: 992px) {
+  .report-page:has(#DailySalesExcel) {
+    --dsr-pad-x: 16px;
+    --dsr-pad-y: 14px;
+    --dsr-gap: 10px;
+  }
+
+  .report-page:has(#DailySalesExcel) .report-header .subtitle {
+    margin-left: 0 !important;
+  }
+
+  .report-page:has(#DailySalesExcel) .report-header {
+    padding: 16px var(--dsr-pad-x) !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .report-page:has(#DailySalesExcel) {
+    --dsr-pad-x: 14px;
+    --dsr-pad-y: 12px;
+    --dsr-gap: 10px;
+    --dsr-control-h: 40px;
+    padding-bottom: 12px !important;
+  }
+
+  .report-page:has(#DailySalesExcel) .report-header {
+    padding: 14px var(--dsr-pad-x) !important;
+  }
+
+  .report-page:has(#DailySalesExcel) .report-header .title {
+    font-size: 1.1rem !important;
+  }
+
+  .report-page:has(#DailySalesExcel) .report-header .title i {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .report-page:has(#DailySalesExcel) .summary-chip {
+    padding: 12px 12px 12px 14px !important;
+  }
+
+  .report-page:has(#DailySalesExcel) .summary-chip b {
+    font-size: 1.08rem !important;
+  }
+
+  .report-page:has(#DailySalesExcel) .sales-table thead th,
+  .report-page:has(#DailySalesExcel) .sales-table tbody td {
+    padding: 10px 12px !important;
+  }
+}
+
+/* ============================================================
+   Bill Report (BillInfo) ? full-width layout + polish
+   Scoped via #BillInfoExcel
+   ============================================================ */
+.report-card:has(#BillInfoExcel) {
+  --br-pad-x: 20px;
+  --br-pad-y: 16px;
+  --br-radius: 16px;
+  --br-control-h: 42px;
+  --br-chip-1: #0ea5e9;
+  --br-chip-2: #6366f1;
+  --br-chip-3: #f59e0b;
+  --br-chip-4: #8b5cf6;
+  --br-chip-5: #10b981;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  border-radius: var(--br-radius) !important;
+  border: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+  box-shadow: 0 14px 36px -22px rgba(15, 23, 42, .4) !important;
+  overflow: visible !important;
+  padding-bottom: 8px !important;
+}
+
+[data-theme="dark"] .report-card:has(#BillInfoExcel) {
+  --br-chip-1: #38bdf8;
+  --br-chip-2: #818cf8;
+  --br-chip-3: #fbbf24;
+  --br-chip-4: #a78bfa;
+  --br-chip-5: #34d399;
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, .65) !important;
+}
+
+.report-card:has(#BillInfoExcel) > form > .filter-row {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 12px 14px !important;
+  align-items: end !important;
+  padding: var(--br-pad-y) var(--br-pad-x) !important;
+  margin: 0 !important;
+  background: color-mix(in srgb, var(--bg) 40%, var(--surface)) !important;
+  border-bottom: 1px solid var(--border) !important;
+  border-radius: var(--br-radius) var(--br-radius) 0 0 !important;
+}
+
+.report-card:has(#BillInfoExcel) > form > .filter-row > * {
+  min-width: 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+.report-card:has(#BillInfoExcel) > form > .filter-row label {
+  display: block !important;
+  margin: 0 0 6px !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  letter-spacing: .05em !important;
+  text-transform: uppercase !important;
+  color: var(--text-muted) !important;
+}
+
+.report-card:has(#BillInfoExcel) > form > .filter-row label + br {
+  display: none !important;
+}
+
+.report-card:has(#BillInfoExcel) > form > .filter-row input,
+.report-card:has(#BillInfoExcel) > form > .filter-row select,
+.report-card:has(#BillInfoExcel) > form > .filter-row .form-control,
+.report-card:has(#BillInfoExcel) > form > .filter-row .form-select {
+  width: 100% !important;
+  height: var(--br-control-h) !important;
+  min-height: var(--br-control-h) !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  border-radius: 11px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  font-size: 13.5px !important;
+  box-sizing: border-box !important;
+}
+
+.report-card:has(#BillInfoExcel) > form > .filter-row input:focus,
+.report-card:has(#BillInfoExcel) > form > .filter-row select:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px var(--primary-soft) !important;
+  outline: none !important;
+}
+
+.report-card:has(#BillInfoExcel) > form > .filter-row > div[style*="padding-top"] {
+  padding: 0 !important;
+  display: flex !important;
+  align-items: end !important;
+  min-height: calc(var(--br-control-h) + 22px) !important;
+}
+
+.report-card:has(#BillInfoExcel) > form > .filter-row .btn,
+.report-card:has(#BillInfoExcel) > form > .filter-row .btn-primary {
+  width: 100% !important;
+  height: var(--br-control-h) !important;
+  min-height: var(--br-control-h) !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 11px !important;
+  background: linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+  color: #fff !important;
+  font-weight: 800 !important;
+  box-shadow: 0 10px 20px -14px color-mix(in srgb, var(--primary) 65%, transparent) !important;
+}
+
+.report-card:has(#BillInfoExcel) > .d-flex.gap-2 {
+  padding: 14px var(--br-pad-x) !important;
+  margin: 0 !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+}
+
+.report-card:has(#BillInfoExcel) #BillInfoExcel,
+.report-card:has(#BillInfoExcel) #BillInfoPdf {
+  min-height: 38px !important;
+  border-radius: 999px !important;
+  padding: 0 16px !important;
+  border: none !important;
+  font-weight: 750 !important;
+  box-shadow: 0 8px 18px -14px rgba(15, 23, 42, .45) !important;
+}
+
+.report-card:has(#BillInfoExcel) #BillInfoExcel {
+  background: linear-gradient(135deg, #16a34a, #15803d) !important;
+  color: #fff !important;
+}
+
+.report-card:has(#BillInfoExcel) #BillInfoPdf {
+  background: linear-gradient(135deg, #dc2626, #b91c1c) !important;
+  color: #fff !important;
+}
+
+/* 5 summary chips in one full-width row */
+.report-card:has(#BillInfoExcel) > .summary-row {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  padding: 4px var(--br-pad-x) 16px !important;
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.report-card:has(#BillInfoExcel) > .summary-row .summary-chip {
+  position: relative !important;
+  margin: 0 !important;
+  padding: 14px 14px 14px 16px !important;
+  border-radius: 12px !important;
+  background: color-mix(in srgb, var(--bg) 45%, var(--surface)) !important;
+  border: 1px solid var(--border) !important;
+  overflow: hidden !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  font-size: 11.5px !important;
+  font-weight: 750 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  color: var(--text-muted) !important;
+  line-height: 1.35 !important;
+}
+
+.report-card:has(#BillInfoExcel) > .summary-row .summary-chip::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 4px !important;
+  background: var(--br-chip-1) !important;
+}
+
+.report-card:has(#BillInfoExcel) > .summary-row .summary-chip:nth-child(2)::before { background: var(--br-chip-2) !important; }
+.report-card:has(#BillInfoExcel) > .summary-row .summary-chip:nth-child(3)::before { background: var(--br-chip-3) !important; }
+.report-card:has(#BillInfoExcel) > .summary-row .summary-chip:nth-child(4)::before { background: var(--br-chip-4) !important; }
+.report-card:has(#BillInfoExcel) > .summary-row .summary-chip:nth-child(5)::before { background: var(--br-chip-5) !important; }
+
+.report-card:has(#BillInfoExcel) > .summary-row .summary-chip b {
+  display: block !important;
+  margin-top: 6px !important;
+  font-size: 1.15rem !important;
+  font-weight: 820 !important;
+  letter-spacing: -.02em !important;
+  text-transform: none !important;
+  color: var(--text) !important;
+  font-variant-numeric: tabular-nums !important;
+  line-height: 1.2 !important;
+}
+
+.report-card:has(#BillInfoExcel) > .summary-row .summary-chip:nth-child(1) b { color: var(--br-chip-1) !important; }
+.report-card:has(#BillInfoExcel) > .summary-row .summary-chip:nth-child(2) b { color: var(--br-chip-2) !important; }
+.report-card:has(#BillInfoExcel) > .summary-row .summary-chip:nth-child(3) b { color: var(--br-chip-3) !important; }
+.report-card:has(#BillInfoExcel) > .summary-row .summary-chip:nth-child(4) b { color: var(--br-chip-4) !important; }
+.report-card:has(#BillInfoExcel) > .summary-row .summary-chip:nth-child(5) b { color: var(--br-chip-5) !important; }
+
+/* Table search strip ? single field, not a 5-col grid */
+.report-card:has(#BillInfoExcel) > .filter-row:has([data-role="table-search"]) {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  padding: 0 var(--br-pad-x) 14px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  grid-template-columns: none !important;
+}
+
+.report-card:has(#BillInfoExcel) > .filter-row:has([data-role="table-search"]) input,
+.report-card:has(#BillInfoExcel) > .filter-row:has([data-role="table-search"]) .form-control {
+  width: min(320px, 100%) !important;
+  max-width: 100% !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  margin: 0 !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  padding: 0 16px !important;
+}
+
+/* Table fills card; scrolls horizontally only when needed */
+.report-card:has(#BillInfoExcel) > #billReportTable,
+.report-card:has(#BillInfoExcel) > .sales-table {
+  display: table !important;
+  width: calc(100% - (2 * var(--br-pad-x))) !important;
+  max-width: calc(100% - (2 * var(--br-pad-x))) !important;
+  min-width: 0 !important;
+  margin: 0 var(--br-pad-x) 18px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  overflow: hidden !important;
+  background: color-mix(in srgb, var(--bg) 25%, var(--surface)) !important;
+}
+
+.report-card:has(#BillInfoExcel) {
+  overflow-x: auto !important;
+}
+
+.report-card:has(#BillInfoExcel) > #billReportTable {
+  min-width: 1080px !important;
+}
+
+.report-card:has(#BillInfoExcel) .sales-table thead th {
+  background: var(--surface-2) !important;
+  color: var(--text-muted) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  padding: 12px 12px !important;
+  border-bottom: 1px solid var(--border) !important;
+  white-space: nowrap !important;
+}
+
+.report-card:has(#BillInfoExcel) .sales-table tbody td {
+  padding: 12px !important;
+  vertical-align: middle !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 80%, transparent) !important;
+  color: var(--text) !important;
+  background: transparent !important;
+}
+
+.report-card:has(#BillInfoExcel) .sales-table tbody tr:hover td {
+  background: color-mix(in srgb, var(--primary) 6%, transparent) !important;
+}
+
+.report-card:has(#BillInfoExcel) .sales-table tbody td:first-child {
+  color: #f59e0b !important;
+  font-weight: 750 !important;
+  white-space: nowrap !important;
+}
+
+.report-card:has(#BillInfoExcel) .sales-table .num,
+.report-card:has(#BillInfoExcel) .sales-table .num b {
+  font-variant-numeric: tabular-nums !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+}
+
+.report-card:has(#BillInfoExcel) .sales-table .badge {
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  padding: 4px 9px !important;
+  vertical-align: middle !important;
+}
+
+.report-card:has(#BillInfoExcel) .sales-table .badge.bg-warning {
+  background: color-mix(in srgb, #f59e0b 22%, transparent) !important;
+  color: #d97706 !important;
+  border: 1px solid color-mix(in srgb, #f59e0b 35%, transparent) !important;
+}
+
+[data-theme="dark"] .report-card:has(#BillInfoExcel) .sales-table .badge.bg-warning {
+  color: #fbbf24 !important;
+}
+
+.report-card:has(#BillInfoExcel) .sales-table .badge.bg-success {
+  background: color-mix(in srgb, #22c55e 20%, transparent) !important;
+  color: #16a34a !important;
+  border: 1px solid color-mix(in srgb, #22c55e 30%, transparent) !important;
+}
+
+[data-theme="dark"] .report-card:has(#BillInfoExcel) .sales-table .badge.bg-success {
+  color: #4ade80 !important;
+}
+
+.report-card:has(#BillInfoExcel) .sales-table .btn-sync-bill,
+.report-card:has(#BillInfoExcel) .sales-table .btn-print-bill {
+  min-height: 32px !important;
+  padding: 0 10px !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  vertical-align: middle !important;
+}
+
+.report-card:has(#BillInfoExcel) .sales-table td:last-child {
+  white-space: normal !important;
+  min-width: 280px !important;
+}
+
+.report-card:has(#BillInfoExcel) .sales-table td:last-child .btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 3px 4px 3px 0 !important;
+  min-height: 32px !important;
+  padding: 0 10px !important;
+  border-radius: 8px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+  width: auto !important;
+  box-sizing: border-box !important;
+}
+
+.report-card:has(#BillInfoExcel) .sales-table td:last-child .btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+  border: none !important;
+  color: #fff !important;
+}
+
+.report-card:has(#BillInfoExcel) .sales-table td:last-child .btn-secondary,
+.report-card:has(#BillInfoExcel) .sales-table td:last-child .btn-outline-primary {
+  background: transparent !important;
+  border: 1px solid color-mix(in srgb, var(--primary) 45%, var(--border)) !important;
+  color: var(--primary) !important;
+}
+
+@media (max-width: 1200px) {
+  .report-card:has(#BillInfoExcel) > form > .filter-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .report-card:has(#BillInfoExcel) > .summary-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 992px) {
+  .report-card:has(#BillInfoExcel) {
+    --br-pad-x: 16px;
+  }
+
+  .report-card:has(#BillInfoExcel) > form > .filter-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .report-card:has(#BillInfoExcel) > .summary-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .report-card:has(#BillInfoExcel) {
+    --br-pad-x: 14px;
+    --br-control-h: 40px;
+  }
+
+  .report-card:has(#BillInfoExcel) > form > .filter-row,
+  .report-card:has(#BillInfoExcel) > .summary-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  .report-card:has(#BillInfoExcel) > .filter-row:has([data-role="table-search"]) input {
+    width: 100% !important;
+  }
+}
+
+/* ============================================================
+   Item Cancellation Report ? layout + spacing polish
+   Scoped via #ItemCancellationExcel
+   ============================================================ */
+.report-page:has(#ItemCancellationExcel) {
+  --icr-pad-x: 20px;
+  --icr-pad-y: 16px;
+  --icr-radius: 16px;
+  --icr-control-h: 42px;
+  --icr-chip-1: #ef4444;
+  --icr-chip-2: #f59e0b;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 0 0 16px !important;
+  margin: 0 !important;
+}
+
+[data-theme="dark"] .report-page:has(#ItemCancellationExcel) {
+  --icr-chip-1: #f87171;
+  --icr-chip-2: #fbbf24;
+}
+
+.report-page:has(#ItemCancellationExcel) .report-card {
+  width: 100% !important;
+  max-width: 100% !important;
+  border-radius: var(--icr-radius) !important;
+  border: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+  box-shadow: 0 14px 36px -22px rgba(15, 23, 42, .4) !important;
+  overflow: visible !important;
+}
+
+.report-page:has(#ItemCancellationExcel) .report-header {
+  padding: 18px var(--icr-pad-x) !important;
+  margin: 0 !important;
+  border-radius: var(--icr-radius) var(--icr-radius) 0 0 !important;
+  background:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, #fff 16%, transparent), transparent 55%),
+    linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+}
+
+.report-page:has(#ItemCancellationExcel) .report-header .title {
+  font-size: 1.22rem !important;
+  font-weight: 800 !important;
+  gap: 12px !important;
+}
+
+.report-page:has(#ItemCancellationExcel) .report-header .title i {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 12px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(255, 255, 255, .18) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+  font-size: 1rem !important;
+}
+
+.report-page:has(#ItemCancellationExcel) .report-header .subtitle {
+  margin: 6px 0 0 54px !important;
+  font-size: 13px !important;
+  opacity: .92 !important;
+}
+
+/* 7 filter fields: 4 on first row, 3 on second (Outlet / User / Search) */
+.report-page:has(#ItemCancellationExcel) > .report-card > form > .filter-row {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 12px 14px !important;
+  align-items: end !important;
+  padding: var(--icr-pad-y) var(--icr-pad-x) !important;
+  margin: 0 !important;
+  background: color-mix(in srgb, var(--bg) 40%, var(--surface)) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.report-page:has(#ItemCancellationExcel) > .report-card > form > .filter-row > * {
+  min-width: 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.report-page:has(#ItemCancellationExcel) > .report-card > form > .filter-row label {
+  display: block !important;
+  margin: 0 0 6px !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  letter-spacing: .05em !important;
+  text-transform: uppercase !important;
+  color: var(--text-muted) !important;
+}
+
+.report-page:has(#ItemCancellationExcel) > .report-card > form > .filter-row label + br {
+  display: none !important;
+}
+
+.report-page:has(#ItemCancellationExcel) > .report-card > form > .filter-row input,
+.report-page:has(#ItemCancellationExcel) > .report-card > form > .filter-row select,
+.report-page:has(#ItemCancellationExcel) > .report-card > form > .filter-row .form-control,
+.report-page:has(#ItemCancellationExcel) > .report-card > form > .filter-row .form-select {
+  width: 100% !important;
+  height: var(--icr-control-h) !important;
+  min-height: var(--icr-control-h) !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  border-radius: 11px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  font-size: 13.5px !important;
+  box-sizing: border-box !important;
+}
+
+.report-page:has(#ItemCancellationExcel) > .report-card > form > .filter-row input:focus,
+.report-page:has(#ItemCancellationExcel) > .report-card > form > .filter-row select:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px var(--primary-soft) !important;
+  outline: none !important;
+}
+
+.report-page:has(#ItemCancellationExcel) > .report-card > form > .filter-row > div[style*="padding-top"] {
+  padding: 0 !important;
+  display: flex !important;
+  align-items: end !important;
+  min-height: calc(var(--icr-control-h) + 22px) !important;
+}
+
+.report-page:has(#ItemCancellationExcel) .btn-search {
+  width: 100% !important;
+  height: var(--icr-control-h) !important;
+  min-height: var(--icr-control-h) !important;
+  margin: 0 !important;
+  padding: 0 14px !important;
+  border-radius: 11px !important;
+  font-weight: 800 !important;
+  background: linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+  color: #fff !important;
+  box-shadow: 0 10px 20px -14px color-mix(in srgb, var(--primary) 65%, transparent) !important;
+}
+
+.report-page:has(#ItemCancellationExcel) .report-card > .d-flex.gap-2 {
+  padding: 14px var(--icr-pad-x) !important;
+  margin: 0 !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+}
+
+.report-page:has(#ItemCancellationExcel) #ItemCancellationExcel,
+.report-page:has(#ItemCancellationExcel) #ItemCancellationPdf {
+  min-height: 38px !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 0 16px !important;
+  font-weight: 750 !important;
+  box-shadow: 0 8px 18px -14px rgba(15, 23, 42, .45) !important;
+}
+
+.report-page:has(#ItemCancellationExcel) #ItemCancellationExcel {
+  background: linear-gradient(135deg, #16a34a, #15803d) !important;
+  color: #fff !important;
+}
+
+.report-page:has(#ItemCancellationExcel) #ItemCancellationPdf {
+  background: linear-gradient(135deg, #dc2626, #b91c1c) !important;
+  color: #fff !important;
+}
+
+/* Exactly 2 summary chips ? fill full width */
+.report-page:has(#ItemCancellationExcel) .summary-row {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  padding: 4px var(--icr-pad-x) 16px !important;
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.report-page:has(#ItemCancellationExcel) .summary-chip {
+  position: relative !important;
+  margin: 0 !important;
+  padding: 16px 16px 16px 18px !important;
+  border-radius: 12px !important;
+  background: color-mix(in srgb, var(--bg) 45%, var(--surface)) !important;
+  border: 1px solid var(--border) !important;
+  overflow: hidden !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  font-size: 11.5px !important;
+  font-weight: 750 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  color: var(--text-muted) !important;
+  line-height: 1.35 !important;
+}
+
+.report-page:has(#ItemCancellationExcel) .summary-chip::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 4px !important;
+  background: var(--icr-chip-1) !important;
+}
+
+.report-page:has(#ItemCancellationExcel) .summary-chip:nth-child(2)::before {
+  background: var(--icr-chip-2) !important;
+}
+
+.report-page:has(#ItemCancellationExcel) .summary-chip b {
+  display: block !important;
+  margin-top: 8px !important;
+  font-size: 1.35rem !important;
+  font-weight: 820 !important;
+  letter-spacing: -.02em !important;
+  text-transform: none !important;
+  font-variant-numeric: tabular-nums !important;
+  line-height: 1.2 !important;
+  color: var(--text) !important;
+}
+
+.report-page:has(#ItemCancellationExcel) .summary-chip:nth-child(1) b { color: var(--icr-chip-1) !important; }
+.report-page:has(#ItemCancellationExcel) .summary-chip:nth-child(2) b { color: var(--icr-chip-2) !important; }
+
+/* Table + search wrapper */
+.report-page:has(#ItemCancellationExcel) .report-card > div[style*="overflow-x"] {
+  --report-table-inset: var(--icr-pad-x);
+  width: calc(100% - (2 * var(--icr-pad-x))) !important;
+  max-width: calc(100% - (2 * var(--icr-pad-x))) !important;
+  margin: 0 var(--icr-pad-x) 18px !important;
+  padding: 14px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  background: color-mix(in srgb, var(--bg) 28%, var(--surface)) !important;
+  overflow-x: auto !important;
+  box-sizing: border-box !important;
+}
+
+.report-page:has(#ItemCancellationExcel) .report-card > div[style*="overflow-x"] > .filter-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  padding: 0 0 12px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  grid-template-columns: none !important;
+}
+
+.report-page:has(#ItemCancellationExcel) .report-card > div[style*="overflow-x"] > .filter-row input,
+.report-page:has(#ItemCancellationExcel) .report-card > div[style*="overflow-x"] > .filter-row .form-control {
+  width: min(300px, 100%) !important;
+  max-width: 100% !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  margin: 0 !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  padding: 0 16px !important;
+}
+
+.report-page:has(#ItemCancellationExcel) #itemCancellationReportTable,
+.report-page:has(#ItemCancellationExcel) .sales-table {
+  display: table !important;
+  width: 100% !important;
+  min-width: 980px !important;
+  margin: 0 !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  background: transparent !important;
+}
+
+.report-page:has(#ItemCancellationExcel) .sales-table thead th {
+  background: var(--surface-2) !important;
+  color: var(--text-muted) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  padding: 11px 12px !important;
+  border-bottom: 1px solid var(--border) !important;
+  white-space: nowrap !important;
+}
+
+.report-page:has(#ItemCancellationExcel) .sales-table tbody td {
+  padding: 11px 12px !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 80%, transparent) !important;
+  color: var(--text) !important;
+  vertical-align: middle !important;
+  background: transparent !important;
+}
+
+.report-page:has(#ItemCancellationExcel) .sales-table tbody tr:hover td {
+  background: color-mix(in srgb, var(--primary) 6%, transparent) !important;
+}
+
+.report-page:has(#ItemCancellationExcel) .sales-table .num {
+  font-variant-numeric: tabular-nums !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+}
+
+.report-page:has(#ItemCancellationExcel) .sales-table .text-center,
+.report-page:has(#ItemCancellationExcel) .sales-table td[colspan] {
+  text-align: center !important;
+  color: var(--text-muted) !important;
+  padding: 28px 12px !important;
+}
+
+@media (max-width: 992px) {
+  .report-page:has(#ItemCancellationExcel) {
+    --icr-pad-x: 16px;
+  }
+
+  .report-page:has(#ItemCancellationExcel) > .report-card > form > .filter-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .report-page:has(#ItemCancellationExcel) .report-header .subtitle {
+    margin-left: 0 !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .report-page:has(#ItemCancellationExcel) {
+    --icr-pad-x: 14px;
+    --icr-control-h: 40px;
+  }
+
+  .report-page:has(#ItemCancellationExcel) > .report-card > form > .filter-row,
+  .report-page:has(#ItemCancellationExcel) .summary-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  .report-page:has(#ItemCancellationExcel) .report-card > div[style*="overflow-x"] > .filter-row input {
+    width: 100% !important;
+  }
+}
+
+/* ============================================================
+   Item Sales Summary Report ? layout + contrast polish
+   Scoped via #ItemSaleSummaryExcel
+   ============================================================ */
+.report-page:has(#ItemSaleSummaryExcel) {
+  --iss-pad-x: 20px;
+  --iss-pad-y: 16px;
+  --iss-radius: 16px;
+  --iss-control-h: 42px;
+  --iss-chip-1: #0ea5e9;
+  --iss-chip-2: #6366f1;
+  --iss-chip-3: #10b981;
+  --iss-chip-4: #f59e0b;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 0 0 16px !important;
+  margin: 0 !important;
+}
+
+[data-theme="dark"] .report-page:has(#ItemSaleSummaryExcel) {
+  --iss-chip-1: #38bdf8;
+  --iss-chip-2: #818cf8;
+  --iss-chip-3: #34d399;
+  --iss-chip-4: #fbbf24;
+}
+
+.report-page:has(#ItemSaleSummaryExcel) .report-card {
+  width: 100% !important;
+  max-width: 100% !important;
+  border-radius: var(--iss-radius) !important;
+  border: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+  box-shadow: 0 14px 36px -22px rgba(15, 23, 42, .4) !important;
+  overflow: visible !important;
+}
+
+/* Title + subtitle stack (markup has them as siblings) */
+.report-page:has(#ItemSaleSummaryExcel) .report-header {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  padding: 18px var(--iss-pad-x) !important;
+  margin: 0 !important;
+  border-radius: var(--iss-radius) var(--iss-radius) 0 0 !important;
+  background:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, #fff 16%, transparent), transparent 55%),
+    linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+}
+
+.report-page:has(#ItemSaleSummaryExcel) .report-header .title {
+  font-size: 1.22rem !important;
+  font-weight: 800 !important;
+  gap: 12px !important;
+  width: 100% !important;
+}
+
+.report-page:has(#ItemSaleSummaryExcel) .report-header .title i {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 12px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(255, 255, 255, .18) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+  font-size: 1rem !important;
+}
+
+.report-page:has(#ItemSaleSummaryExcel) .report-header .subtitle {
+  margin: 0 0 0 54px !important;
+  font-size: 13px !important;
+  opacity: .92 !important;
+  width: auto !important;
+}
+
+/* 8 filters: 4 on row 1, 4 on row 2 */
+.report-page:has(#ItemSaleSummaryExcel) > .report-card > form > .filter-row {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 12px 14px !important;
+  align-items: end !important;
+  padding: var(--iss-pad-y) var(--iss-pad-x) !important;
+  margin: 0 !important;
+  background: color-mix(in srgb, var(--bg) 40%, var(--surface)) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.report-page:has(#ItemSaleSummaryExcel) > .report-card > form > .filter-row > * {
+  min-width: 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.report-page:has(#ItemSaleSummaryExcel) > .report-card > form > .filter-row label {
+  display: block !important;
+  margin: 0 0 6px !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  letter-spacing: .05em !important;
+  text-transform: uppercase !important;
+  color: var(--text-muted) !important;
+}
+
+.report-page:has(#ItemSaleSummaryExcel) > .report-card > form > .filter-row label + br {
+  display: none !important;
+}
+
+.report-page:has(#ItemSaleSummaryExcel) > .report-card > form > .filter-row input,
+.report-page:has(#ItemSaleSummaryExcel) > .report-card > form > .filter-row select,
+.report-page:has(#ItemSaleSummaryExcel) > .report-card > form > .filter-row .form-control,
+.report-page:has(#ItemSaleSummaryExcel) > .report-card > form > .filter-row .form-select {
+  width: 100% !important;
+  height: var(--iss-control-h) !important;
+  min-height: var(--iss-control-h) !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  border-radius: 11px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  font-size: 13.5px !important;
+  box-sizing: border-box !important;
+}
+
+.report-page:has(#ItemSaleSummaryExcel) > .report-card > form > .filter-row input:focus,
+.report-page:has(#ItemSaleSummaryExcel) > .report-card > form > .filter-row select:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px var(--primary-soft) !important;
+  outline: none !important;
+}
+
+.report-page:has(#ItemSaleSummaryExcel) > .report-card > form > .filter-row > div[style*="padding-top"] {
+  padding: 0 !important;
+  display: flex !important;
+  align-items: end !important;
+  min-height: calc(var(--iss-control-h) + 22px) !important;
+}
+
+.report-page:has(#ItemSaleSummaryExcel) .btn-search {
+  width: 100% !important;
+  height: var(--iss-control-h) !important;
+  min-height: var(--iss-control-h) !important;
+  margin: 0 !important;
+  padding: 0 14px !important;
+  border-radius: 11px !important;
+  font-weight: 800 !important;
+  background: linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+  color: #fff !important;
+  box-shadow: 0 10px 20px -14px color-mix(in srgb, var(--primary) 65%, transparent) !important;
+}
+
+.report-page:has(#ItemSaleSummaryExcel) .report-card > .d-flex.gap-2 {
+  padding: 14px var(--iss-pad-x) !important;
+  margin: 0 !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+}
+
+.report-page:has(#ItemSaleSummaryExcel) #ItemSaleSummaryExcel,
+.report-page:has(#ItemSaleSummaryExcel) #ItemSaleSummaryPdf {
+  min-height: 38px !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 0 16px !important;
+  font-weight: 750 !important;
+  box-shadow: 0 8px 18px -14px rgba(15, 23, 42, .45) !important;
+}
+
+.report-page:has(#ItemSaleSummaryExcel) #ItemSaleSummaryExcel {
+  background: linear-gradient(135deg, #16a34a, #15803d) !important;
+  color: #fff !important;
+}
+
+.report-page:has(#ItemSaleSummaryExcel) #ItemSaleSummaryPdf {
+  background: linear-gradient(135deg, #dc2626, #b91c1c) !important;
+  color: #fff !important;
+}
+
+.report-page:has(#ItemSaleSummaryExcel) .summary-row {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  padding: 4px var(--iss-pad-x) 16px !important;
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.report-page:has(#ItemSaleSummaryExcel) .summary-chip {
+  position: relative !important;
+  margin: 0 !important;
+  padding: 14px 14px 14px 16px !important;
+  border-radius: 12px !important;
+  background: color-mix(in srgb, var(--bg) 45%, var(--surface)) !important;
+  border: 1px solid var(--border) !important;
+  overflow: hidden !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  font-size: 11.5px !important;
+  font-weight: 750 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  color: var(--text-muted) !important;
+  line-height: 1.35 !important;
+}
+
+.report-page:has(#ItemSaleSummaryExcel) .summary-chip::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 4px !important;
+  background: var(--iss-chip-1) !important;
+}
+
+.report-page:has(#ItemSaleSummaryExcel) .summary-chip:nth-child(2)::before { background: var(--iss-chip-2) !important; }
+.report-page:has(#ItemSaleSummaryExcel) .summary-chip:nth-child(3)::before { background: var(--iss-chip-3) !important; }
+.report-page:has(#ItemSaleSummaryExcel) .summary-chip:nth-child(4)::before { background: var(--iss-chip-4) !important; }
+
+.report-page:has(#ItemSaleSummaryExcel) .summary-chip b {
+  display: block !important;
+  margin-top: 8px !important;
+  font-size: 1.2rem !important;
+  font-weight: 820 !important;
+  letter-spacing: -.02em !important;
+  text-transform: none !important;
+  font-variant-numeric: tabular-nums !important;
+  line-height: 1.2 !important;
+  color: var(--text) !important;
+}
+
+.report-page:has(#ItemSaleSummaryExcel) .summary-chip:nth-child(1) b { color: var(--iss-chip-1) !important; }
+.report-page:has(#ItemSaleSummaryExcel) .summary-chip:nth-child(2) b { color: var(--iss-chip-2) !important; }
+.report-page:has(#ItemSaleSummaryExcel) .summary-chip:nth-child(3) b { color: var(--iss-chip-3) !important; }
+.report-page:has(#ItemSaleSummaryExcel) .summary-chip:nth-child(4) b { color: var(--iss-chip-4) !important; }
+
+.report-page:has(#ItemSaleSummaryExcel) .report-card > div[style*="overflow-x"] {
+  --report-table-inset: var(--iss-pad-x);
+  width: calc(100% - (2 * var(--iss-pad-x))) !important;
+  max-width: calc(100% - (2 * var(--iss-pad-x))) !important;
+  margin: 0 var(--iss-pad-x) 18px !important;
+  padding: 14px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  background: color-mix(in srgb, var(--bg) 28%, var(--surface)) !important;
+  overflow-x: auto !important;
+  box-sizing: border-box !important;
+}
+
+.report-page:has(#ItemSaleSummaryExcel) .report-card > div[style*="overflow-x"] > .filter-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  padding: 0 0 12px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  grid-template-columns: none !important;
+}
+
+.report-page:has(#ItemSaleSummaryExcel) .report-card > div[style*="overflow-x"] > .filter-row input,
+.report-page:has(#ItemSaleSummaryExcel) .report-card > div[style*="overflow-x"] > .filter-row .form-control {
+  width: min(300px, 100%) !important;
+  max-width: 100% !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  margin: 0 !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  padding: 0 16px !important;
+}
+
+.report-page:has(#ItemSaleSummaryExcel) #itemSaleSummaryReportTable,
+.report-page:has(#ItemSaleSummaryExcel) .sales-table {
+  display: table !important;
+  width: 100% !important;
+  min-width: 720px !important;
+  margin: 0 !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  background: transparent !important;
+}
+
+.report-page:has(#ItemSaleSummaryExcel) .sales-table thead th {
+  background: var(--surface-2) !important;
+  color: var(--text-muted) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  padding: 11px 12px !important;
+  border-bottom: 1px solid var(--border) !important;
+  white-space: nowrap !important;
+}
+
+.report-page:has(#ItemSaleSummaryExcel) .sales-table tbody td {
+  padding: 11px 12px !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 80%, transparent) !important;
+  color: var(--text) !important;
+  vertical-align: middle !important;
+  background: transparent !important;
+}
+
+.report-page:has(#ItemSaleSummaryExcel) .sales-table tbody tr:hover td {
+  background: color-mix(in srgb, var(--primary) 6%, transparent) !important;
+}
+
+.report-page:has(#ItemSaleSummaryExcel) .sales-table .num {
+  font-variant-numeric: tabular-nums !important;
+  font-weight: 700 !important;
+  white-space: nowrap !important;
+}
+
+/* Override inline Grand Total style="background:#fafafa" for both themes */
+.report-page:has(#ItemSaleSummaryExcel) #itemSaleSummaryReportTable tbody tr[style*="background"],
+.report-page:has(#ItemSaleSummaryExcel) #itemSaleSummaryReportTable tbody tr[style*="#fafafa"],
+.report-page:has(#ItemSaleSummaryExcel) #itemSaleSummaryReportTable tbody tr[style*="fafafa"] {
+  background: color-mix(in srgb, var(--primary) 12%, var(--surface)) !important;
+}
+
+.report-page:has(#ItemSaleSummaryExcel) #itemSaleSummaryReportTable tbody tr[style*="background"] td,
+.report-page:has(#ItemSaleSummaryExcel) #itemSaleSummaryReportTable tbody tr[style*="#fafafa"] td,
+.report-page:has(#ItemSaleSummaryExcel) #itemSaleSummaryReportTable tbody tr[style*="fafafa"] td {
+  background: color-mix(in srgb, var(--primary) 12%, var(--surface)) !important;
+  color: var(--text) !important;
+  font-weight: 800 !important;
+  border-top: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border)) !important;
+  border-bottom: none !important;
+}
+
+.report-page:has(#ItemSaleSummaryExcel) .sales-table td.text-center {
+  text-align: center !important;
+  color: var(--text-muted) !important;
+  padding: 28px 12px !important;
+}
+
+@media (max-width: 992px) {
+  .report-page:has(#ItemSaleSummaryExcel) {
+    --iss-pad-x: 16px;
+  }
+
+  .report-page:has(#ItemSaleSummaryExcel) > .report-card > form > .filter-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .report-page:has(#ItemSaleSummaryExcel) .summary-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .report-page:has(#ItemSaleSummaryExcel) .report-header .subtitle {
+    margin-left: 0 !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .report-page:has(#ItemSaleSummaryExcel) {
+    --iss-pad-x: 14px;
+    --iss-control-h: 40px;
+  }
+
+  .report-page:has(#ItemSaleSummaryExcel) > .report-card > form > .filter-row,
+  .report-page:has(#ItemSaleSummaryExcel) .summary-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  .report-page:has(#ItemSaleSummaryExcel) .report-card > div[style*="overflow-x"] > .filter-row input {
+    width: 100% !important;
+  }
+}
+/* ============================================================
+   Sales Detail / Register / Summary ? shared Family A polish
+   Plus Cashier, IRD Register, MaterializedViewMigrationData
+   ============================================================ */
+
+/* ---------- Shared Family A shell ---------- */
+.report-page:has(#SalesDetailExcel),
+.report-page:has(#SalesRegisterExcel),
+.report-page:has(#SalesSummaryExcel) {
+  --sf-pad-x: 20px;
+  --sf-pad-y: 16px;
+  --sf-radius: 16px;
+  --sf-control-h: 42px;
+  --sf-chip-1: #0ea5e9;
+  --sf-chip-2: #6366f1;
+  --sf-chip-3: #10b981;
+  --sf-chip-4: #f59e0b;
+  --sf-chip-5: #ec4899;
+  --sf-chip-6: #14b8a6;
+  --sf-chip-7: #8b5cf6;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 0 0 16px !important;
+  margin: 0 !important;
+}
+
+[data-theme="dark"] .report-page:has(#SalesDetailExcel),
+[data-theme="dark"] .report-page:has(#SalesRegisterExcel),
+[data-theme="dark"] .report-page:has(#SalesSummaryExcel) {
+  --sf-chip-1: #38bdf8;
+  --sf-chip-2: #818cf8;
+  --sf-chip-3: #34d399;
+  --sf-chip-4: #fbbf24;
+  --sf-chip-5: #f472b6;
+  --sf-chip-6: #2dd4bf;
+  --sf-chip-7: #a78bfa;
+}
+
+.report-page:has(#SalesDetailExcel) .report-card,
+.report-page:has(#SalesRegisterExcel) .report-card,
+.report-page:has(#SalesSummaryExcel) .report-card {
+  width: 100% !important;
+  max-width: 100% !important;
+  border-radius: var(--sf-radius) !important;
+  border: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+  box-shadow: 0 14px 36px -22px rgba(15, 23, 42, .4) !important;
+  overflow: visible !important;
+}
+
+.report-page:has(#SalesDetailExcel) .report-header,
+.report-page:has(#SalesRegisterExcel) .report-header,
+.report-page:has(#SalesSummaryExcel) .report-header {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  padding: 18px var(--sf-pad-x) !important;
+  margin: 0 !important;
+  border-radius: var(--sf-radius) var(--sf-radius) 0 0 !important;
+  background:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, #fff 16%, transparent), transparent 55%),
+    linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+}
+
+.report-page:has(#SalesDetailExcel) .report-header .title,
+.report-page:has(#SalesRegisterExcel) .report-header .title,
+.report-page:has(#SalesSummaryExcel) .report-header .title {
+  font-size: 1.22rem !important;
+  font-weight: 800 !important;
+  gap: 12px !important;
+  width: 100% !important;
+}
+
+.report-page:has(#SalesDetailExcel) .report-header .title i,
+.report-page:has(#SalesRegisterExcel) .report-header .title i,
+.report-page:has(#SalesSummaryExcel) .report-header .title i {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 12px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(255, 255, 255, .18) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+  font-size: 1rem !important;
+}
+
+.report-page:has(#SalesDetailExcel) .report-header .subtitle,
+.report-page:has(#SalesRegisterExcel) .report-header .subtitle,
+.report-page:has(#SalesSummaryExcel) .report-header .subtitle {
+  margin: 0 0 0 54px !important;
+  font-size: 13px !important;
+  opacity: .92 !important;
+  width: auto !important;
+}
+
+.report-page:has(#SalesDetailExcel) > .report-card > form > .filter-row,
+.report-page:has(#SalesRegisterExcel) > .report-card > form > .filter-row,
+.report-page:has(#SalesSummaryExcel) > .report-card > form > .filter-row {
+  display: grid !important;
+  gap: 12px 14px !important;
+  align-items: end !important;
+  padding: var(--sf-pad-y) var(--sf-pad-x) !important;
+  margin: 0 !important;
+  background: color-mix(in srgb, var(--bg) 40%, var(--surface)) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.report-page:has(#SalesDetailExcel) > .report-card > form > .filter-row > *,
+.report-page:has(#SalesRegisterExcel) > .report-card > form > .filter-row > *,
+.report-page:has(#SalesSummaryExcel) > .report-card > form > .filter-row > * {
+  min-width: 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.report-page:has(#SalesDetailExcel) > .report-card > form > .filter-row label,
+.report-page:has(#SalesRegisterExcel) > .report-card > form > .filter-row label,
+.report-page:has(#SalesSummaryExcel) > .report-card > form > .filter-row label {
+  display: block !important;
+  margin: 0 0 6px !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  letter-spacing: .05em !important;
+  text-transform: uppercase !important;
+  color: var(--text-muted) !important;
+}
+
+.report-page:has(#SalesDetailExcel) > .report-card > form > .filter-row label + br,
+.report-page:has(#SalesRegisterExcel) > .report-card > form > .filter-row label + br,
+.report-page:has(#SalesSummaryExcel) > .report-card > form > .filter-row label + br {
+  display: none !important;
+}
+
+.report-page:has(#SalesDetailExcel) > .report-card > form > .filter-row input,
+.report-page:has(#SalesDetailExcel) > .report-card > form > .filter-row select,
+.report-page:has(#SalesDetailExcel) > .report-card > form > .filter-row .form-control,
+.report-page:has(#SalesDetailExcel) > .report-card > form > .filter-row .form-select,
+.report-page:has(#SalesRegisterExcel) > .report-card > form > .filter-row input,
+.report-page:has(#SalesRegisterExcel) > .report-card > form > .filter-row select,
+.report-page:has(#SalesRegisterExcel) > .report-card > form > .filter-row .form-control,
+.report-page:has(#SalesRegisterExcel) > .report-card > form > .filter-row .form-select,
+.report-page:has(#SalesSummaryExcel) > .report-card > form > .filter-row input,
+.report-page:has(#SalesSummaryExcel) > .report-card > form > .filter-row select,
+.report-page:has(#SalesSummaryExcel) > .report-card > form > .filter-row .form-control,
+.report-page:has(#SalesSummaryExcel) > .report-card > form > .filter-row .form-select {
+  width: 100% !important;
+  height: var(--sf-control-h) !important;
+  min-height: var(--sf-control-h) !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  border-radius: 11px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  font-size: 13.5px !important;
+  box-sizing: border-box !important;
+}
+
+.report-page:has(#SalesDetailExcel) > .report-card > form > .filter-row input:focus,
+.report-page:has(#SalesDetailExcel) > .report-card > form > .filter-row select:focus,
+.report-page:has(#SalesRegisterExcel) > .report-card > form > .filter-row input:focus,
+.report-page:has(#SalesRegisterExcel) > .report-card > form > .filter-row select:focus,
+.report-page:has(#SalesSummaryExcel) > .report-card > form > .filter-row input:focus,
+.report-page:has(#SalesSummaryExcel) > .report-card > form > .filter-row select:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px var(--primary-soft) !important;
+  outline: none !important;
+}
+
+.report-page:has(#SalesDetailExcel) > .report-card > form > .filter-row > div[style*="padding-top"],
+.report-page:has(#SalesRegisterExcel) > .report-card > form > .filter-row > div[style*="padding-top"],
+.report-page:has(#SalesSummaryExcel) > .report-card > form > .filter-row > div[style*="padding-top"] {
+  padding: 0 !important;
+  display: flex !important;
+  align-items: end !important;
+  min-height: calc(var(--sf-control-h) + 22px) !important;
+}
+
+.report-page:has(#SalesDetailExcel) .btn-search,
+.report-page:has(#SalesRegisterExcel) .btn-search,
+.report-page:has(#SalesSummaryExcel) .btn-search {
+  width: 100% !important;
+  height: var(--sf-control-h) !important;
+  min-height: var(--sf-control-h) !important;
+  margin: 0 !important;
+  padding: 0 14px !important;
+  border-radius: 11px !important;
+  font-weight: 800 !important;
+  background: linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+  color: #fff !important;
+  box-shadow: 0 10px 20px -14px color-mix(in srgb, var(--primary) 65%, transparent) !important;
+}
+
+.report-page:has(#SalesDetailExcel) .report-card > .d-flex.gap-2,
+.report-page:has(#SalesRegisterExcel) .report-card > .d-flex.gap-2,
+.report-page:has(#SalesSummaryExcel) .report-card > .d-flex.gap-2 {
+  padding: 14px var(--sf-pad-x) !important;
+  margin: 0 !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+}
+
+.report-page:has(#SalesDetailExcel) #SalesDetailExcel,
+.report-page:has(#SalesDetailExcel) #SalesDetailPdf,
+.report-page:has(#SalesRegisterExcel) #SalesRegisterExcel,
+.report-page:has(#SalesRegisterExcel) #SalesRegisterPdf,
+.report-page:has(#SalesSummaryExcel) #SalesSummaryExcel,
+.report-page:has(#SalesSummaryExcel) #SalesSummaryPdf {
+  min-height: 38px !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 0 16px !important;
+  font-weight: 750 !important;
+  box-shadow: 0 8px 18px -14px rgba(15, 23, 42, .45) !important;
+}
+
+.report-page:has(#SalesDetailExcel) #SalesDetailExcel,
+.report-page:has(#SalesRegisterExcel) #SalesRegisterExcel,
+.report-page:has(#SalesSummaryExcel) #SalesSummaryExcel {
+  background: linear-gradient(135deg, #16a34a, #15803d) !important;
+  color: #fff !important;
+}
+
+.report-page:has(#SalesDetailExcel) #SalesDetailPdf,
+.report-page:has(#SalesRegisterExcel) #SalesRegisterPdf,
+.report-page:has(#SalesSummaryExcel) #SalesSummaryPdf {
+  background: linear-gradient(135deg, #dc2626, #b91c1c) !important;
+  color: #fff !important;
+}
+
+.report-page:has(#SalesDetailExcel) .summary-row,
+.report-page:has(#SalesRegisterExcel) .summary-row,
+.report-page:has(#SalesSummaryExcel) .summary-row {
+  display: grid !important;
+  gap: 12px !important;
+  padding: 4px var(--sf-pad-x) 16px !important;
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.report-page:has(#SalesDetailExcel) .summary-chip,
+.report-page:has(#SalesRegisterExcel) .summary-chip,
+.report-page:has(#SalesSummaryExcel) .summary-chip {
+  position: relative !important;
+  margin: 0 !important;
+  padding: 14px 14px 14px 16px !important;
+  border-radius: 12px !important;
+  background: color-mix(in srgb, var(--bg) 45%, var(--surface)) !important;
+  border: 1px solid var(--border) !important;
+  overflow: hidden !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  font-size: 11.5px !important;
+  font-weight: 750 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  color: var(--text-muted) !important;
+  line-height: 1.35 !important;
+}
+
+.report-page:has(#SalesDetailExcel) .summary-chip::before,
+.report-page:has(#SalesRegisterExcel) .summary-chip::before,
+.report-page:has(#SalesSummaryExcel) .summary-chip::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 4px !important;
+  background: var(--sf-chip-1) !important;
+}
+
+.report-page:has(#SalesDetailExcel) .summary-chip:nth-child(2)::before,
+.report-page:has(#SalesRegisterExcel) .summary-chip:nth-child(2)::before,
+.report-page:has(#SalesSummaryExcel) .summary-chip:nth-child(2)::before { background: var(--sf-chip-2) !important; }
+.report-page:has(#SalesDetailExcel) .summary-chip:nth-child(3)::before,
+.report-page:has(#SalesRegisterExcel) .summary-chip:nth-child(3)::before,
+.report-page:has(#SalesSummaryExcel) .summary-chip:nth-child(3)::before { background: var(--sf-chip-3) !important; }
+.report-page:has(#SalesDetailExcel) .summary-chip:nth-child(4)::before,
+.report-page:has(#SalesRegisterExcel) .summary-chip:nth-child(4)::before,
+.report-page:has(#SalesSummaryExcel) .summary-chip:nth-child(4)::before { background: var(--sf-chip-4) !important; }
+.report-page:has(#SalesRegisterExcel) .summary-chip:nth-child(5)::before,
+.report-page:has(#SalesSummaryExcel) .summary-chip:nth-child(5)::before { background: var(--sf-chip-5) !important; }
+.report-page:has(#SalesRegisterExcel) .summary-chip:nth-child(6)::before,
+.report-page:has(#SalesSummaryExcel) .summary-chip:nth-child(6)::before { background: var(--sf-chip-6) !important; }
+.report-page:has(#SalesSummaryExcel) .summary-chip:nth-child(7)::before { background: var(--sf-chip-7) !important; }
+
+.report-page:has(#SalesDetailExcel) .summary-chip b,
+.report-page:has(#SalesRegisterExcel) .summary-chip b,
+.report-page:has(#SalesSummaryExcel) .summary-chip b {
+  display: block !important;
+  margin-top: 8px !important;
+  font-size: 1.15rem !important;
+  font-weight: 820 !important;
+  letter-spacing: -.02em !important;
+  text-transform: none !important;
+  font-variant-numeric: tabular-nums !important;
+  line-height: 1.2 !important;
+  color: var(--text) !important;
+}
+
+.report-page:has(#SalesDetailExcel) .summary-chip:nth-child(1) b,
+.report-page:has(#SalesRegisterExcel) .summary-chip:nth-child(1) b,
+.report-page:has(#SalesSummaryExcel) .summary-chip:nth-child(1) b { color: var(--sf-chip-1) !important; }
+.report-page:has(#SalesDetailExcel) .summary-chip:nth-child(2) b,
+.report-page:has(#SalesRegisterExcel) .summary-chip:nth-child(2) b,
+.report-page:has(#SalesSummaryExcel) .summary-chip:nth-child(2) b { color: var(--sf-chip-2) !important; }
+.report-page:has(#SalesDetailExcel) .summary-chip:nth-child(3) b,
+.report-page:has(#SalesRegisterExcel) .summary-chip:nth-child(3) b,
+.report-page:has(#SalesSummaryExcel) .summary-chip:nth-child(3) b { color: var(--sf-chip-3) !important; }
+.report-page:has(#SalesDetailExcel) .summary-chip:nth-child(4) b,
+.report-page:has(#SalesRegisterExcel) .summary-chip:nth-child(4) b,
+.report-page:has(#SalesSummaryExcel) .summary-chip:nth-child(4) b { color: var(--sf-chip-4) !important; }
+.report-page:has(#SalesRegisterExcel) .summary-chip:nth-child(5) b,
+.report-page:has(#SalesSummaryExcel) .summary-chip:nth-child(5) b { color: var(--sf-chip-5) !important; }
+.report-page:has(#SalesRegisterExcel) .summary-chip:nth-child(6) b,
+.report-page:has(#SalesSummaryExcel) .summary-chip:nth-child(6) b { color: var(--sf-chip-6) !important; }
+.report-page:has(#SalesSummaryExcel) .summary-chip:nth-child(7) b { color: var(--sf-chip-7) !important; }
+
+/* Table wrappers use overflow:auto (not overflow-x) on these pages */
+.report-page:has(#SalesDetailExcel) .report-card > div[style*="overflow"],
+.report-page:has(#SalesRegisterExcel) .report-card > div[style*="overflow"],
+.report-page:has(#SalesSummaryExcel) .report-card > div[style*="overflow"] {
+  --report-table-inset: var(--sf-pad-x);
+  width: calc(100% - (2 * var(--sf-pad-x))) !important;
+  max-width: calc(100% - (2 * var(--sf-pad-x))) !important;
+  margin: 0 var(--sf-pad-x) 18px !important;
+  padding: 14px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  background: color-mix(in srgb, var(--bg) 28%, var(--surface)) !important;
+  overflow-x: auto !important;
+  box-sizing: border-box !important;
+}
+
+.report-page:has(#SalesDetailExcel) .report-card > div[style*="overflow"] > .filter-row,
+.report-page:has(#SalesRegisterExcel) .report-card > div[style*="overflow"] > .filter-row,
+.report-page:has(#SalesSummaryExcel) .report-card > div[style*="overflow"] > .filter-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  padding: 0 0 12px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  grid-template-columns: none !important;
+}
+
+.report-page:has(#SalesDetailExcel) .report-card > div[style*="overflow"] > .filter-row input,
+.report-page:has(#SalesDetailExcel) .report-card > div[style*="overflow"] > .filter-row .form-control,
+.report-page:has(#SalesRegisterExcel) .report-card > div[style*="overflow"] > .filter-row input,
+.report-page:has(#SalesRegisterExcel) .report-card > div[style*="overflow"] > .filter-row .form-control,
+.report-page:has(#SalesSummaryExcel) .report-card > div[style*="overflow"] > .filter-row input,
+.report-page:has(#SalesSummaryExcel) .report-card > div[style*="overflow"] > .filter-row .form-control {
+  width: min(300px, 100%) !important;
+  max-width: 100% !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  margin: 0 !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  padding: 0 16px !important;
+}
+
+.report-page:has(#SalesDetailExcel) .sales-table,
+.report-page:has(#SalesRegisterExcel) .sales-table,
+.report-page:has(#SalesSummaryExcel) .sales-table {
+  display: table !important;
+  width: 100% !important;
+  margin: 0 !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  background: transparent !important;
+}
+
+.report-page:has(#SalesDetailExcel) .sales-table thead th,
+.report-page:has(#SalesRegisterExcel) .sales-table thead th,
+.report-page:has(#SalesSummaryExcel) .sales-table thead th {
+  background: var(--surface-2) !important;
+  color: var(--text-muted) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  padding: 11px 12px !important;
+  border-bottom: 1px solid var(--border) !important;
+  white-space: nowrap !important;
+}
+
+.report-page:has(#SalesDetailExcel) .sales-table tbody td,
+.report-page:has(#SalesRegisterExcel) .sales-table tbody td,
+.report-page:has(#SalesSummaryExcel) .sales-table tbody td {
+  padding: 11px 12px !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 80%, transparent) !important;
+  color: var(--text) !important;
+  vertical-align: middle !important;
+  background: transparent !important;
+}
+
+.report-page:has(#SalesDetailExcel) .sales-table tbody tr:hover td,
+.report-page:has(#SalesRegisterExcel) .sales-table tbody tr:hover td,
+.report-page:has(#SalesSummaryExcel) .sales-table tbody tr:hover td {
+  background: color-mix(in srgb, var(--primary) 6%, transparent) !important;
+}
+
+/* Override inline Grand Total style="background:#fafafa" */
+.report-page:has(#SalesDetailExcel) .sales-table tbody tr[style*="background"],
+.report-page:has(#SalesDetailExcel) .sales-table tbody tr[style*="fafafa"],
+.report-page:has(#SalesRegisterExcel) .sales-table tbody tr[style*="background"],
+.report-page:has(#SalesRegisterExcel) .sales-table tbody tr[style*="fafafa"],
+.report-page:has(#SalesSummaryExcel) .sales-table tbody tr[style*="background"],
+.report-page:has(#SalesSummaryExcel) .sales-table tbody tr[style*="fafafa"] {
+  background: color-mix(in srgb, var(--primary) 12%, var(--surface)) !important;
+}
+
+.report-page:has(#SalesDetailExcel) .sales-table tbody tr[style*="background"] td,
+.report-page:has(#SalesDetailExcel) .sales-table tbody tr[style*="fafafa"] td,
+.report-page:has(#SalesRegisterExcel) .sales-table tbody tr[style*="background"] td,
+.report-page:has(#SalesRegisterExcel) .sales-table tbody tr[style*="fafafa"] td,
+.report-page:has(#SalesSummaryExcel) .sales-table tbody tr[style*="background"] td,
+.report-page:has(#SalesSummaryExcel) .sales-table tbody tr[style*="fafafa"] td {
+  background: color-mix(in srgb, var(--primary) 12%, var(--surface)) !important;
+  color: var(--text) !important;
+  font-weight: 800 !important;
+  border-top: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border)) !important;
+  border-bottom: none !important;
+}
+
+/* Per-page filter / summary grids */
+.report-page:has(#SalesDetailExcel) > .report-card > form > .filter-row {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+}
+.report-page:has(#SalesDetailExcel) > .report-card > form > .filter-row > div:last-child {
+  grid-column: 5 / 6 !important;
+}
+.report-page:has(#SalesDetailExcel) .summary-row {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+.report-page:has(#SalesDetailExcel) #saleDetailReportTable {
+  min-width: 1100px !important;
+}
+
+.report-page:has(#SalesRegisterExcel) > .report-card > form > .filter-row {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+.report-page:has(#SalesRegisterExcel) .summary-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+.report-page:has(#SalesRegisterExcel) #salesRegisterReportTable {
+  min-width: 960px !important;
+}
+
+.report-page:has(#SalesSummaryExcel) > .report-card > form > .filter-row {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+.report-page:has(#SalesSummaryExcel) .summary-row {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+.report-page:has(#SalesSummaryExcel) .summary-chip:nth-child(7) {
+  grid-column: span 1 !important;
+}
+.report-page:has(#SalesSummaryExcel) #saleSumamryReportTable {
+  min-width: 900px !important;
+}
+
+@media (max-width: 1200px) {
+  .report-page:has(#SalesDetailExcel) > .report-card > form > .filter-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  .report-page:has(#SalesRegisterExcel) .summary-row,
+  .report-page:has(#SalesSummaryExcel) .summary-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 992px) {
+  .report-page:has(#SalesDetailExcel),
+  .report-page:has(#SalesRegisterExcel),
+  .report-page:has(#SalesSummaryExcel) {
+    --sf-pad-x: 16px;
+  }
+  .report-page:has(#SalesDetailExcel) > .report-card > form > .filter-row,
+  .report-page:has(#SalesRegisterExcel) > .report-card > form > .filter-row,
+  .report-page:has(#SalesSummaryExcel) > .report-card > form > .filter-row,
+  .report-page:has(#SalesDetailExcel) .summary-row,
+  .report-page:has(#SalesRegisterExcel) .summary-row,
+  .report-page:has(#SalesSummaryExcel) .summary-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .report-page:has(#SalesDetailExcel) .report-header .subtitle,
+  .report-page:has(#SalesRegisterExcel) .report-header .subtitle,
+  .report-page:has(#SalesSummaryExcel) .report-header .subtitle {
+    margin-left: 0 !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .report-page:has(#SalesDetailExcel),
+  .report-page:has(#SalesRegisterExcel),
+  .report-page:has(#SalesSummaryExcel) {
+    --sf-pad-x: 14px;
+    --sf-control-h: 40px;
+  }
+  .report-page:has(#SalesDetailExcel) > .report-card > form > .filter-row,
+  .report-page:has(#SalesRegisterExcel) > .report-card > form > .filter-row,
+  .report-page:has(#SalesSummaryExcel) > .report-card > form > .filter-row,
+  .report-page:has(#SalesDetailExcel) .summary-row,
+  .report-page:has(#SalesRegisterExcel) .summary-row,
+  .report-page:has(#SalesSummaryExcel) .summary-row {
+    grid-template-columns: 1fr !important;
+  }
+  .report-page:has(#SalesDetailExcel) .report-card > div[style*="overflow"] > .filter-row input,
+  .report-page:has(#SalesRegisterExcel) .report-card > div[style*="overflow"] > .filter-row input,
+  .report-page:has(#SalesSummaryExcel) .report-card > div[style*="overflow"] > .filter-row input {
+    width: 100% !important;
+  }
+}
+
+/* ============================================================
+   Cashier Day Summary ? report-shell polish
+   ============================================================ */
+.report-page:has(#CashierDaySummaryExcel) {
+  --cs-pad-x: 20px;
+  --cs-radius: 16px;
+  --cs-control-h: 42px;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 0 0 16px !important;
+}
+
+.report-page:has(#CashierDaySummaryExcel) .report-shell {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.report-page:has(#CashierDaySummaryExcel) .report-card {
+  border-radius: var(--cs-radius) !important;
+  border: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+  box-shadow: 0 14px 36px -22px rgba(15, 23, 42, .4) !important;
+  overflow: visible !important;
+}
+
+.report-page:has(#CashierDaySummaryExcel) .report-header {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  padding: 18px var(--cs-pad-x) !important;
+  border-radius: var(--cs-radius) var(--cs-radius) 0 0 !important;
+  background:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, #fff 16%, transparent), transparent 55%),
+    linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+}
+
+.report-page:has(#CashierDaySummaryExcel) .report-header .title {
+  font-size: 1.22rem !important;
+  font-weight: 800 !important;
+  gap: 12px !important;
+}
+
+.report-page:has(#CashierDaySummaryExcel) .report-header .title i {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 12px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(255, 255, 255, .18) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+}
+
+.report-page:has(#CashierDaySummaryExcel) .report-header .subtitle {
+  margin: 6px 0 0 54px !important;
+  font-size: 13px !important;
+  opacity: .92 !important;
+}
+
+.report-page:has(#CashierDaySummaryExcel) .content-pad {
+  padding: 16px var(--cs-pad-x) 18px !important;
+}
+
+.report-page:has(#CashierDaySummaryExcel) .filter-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px 14px !important;
+  align-items: end !important;
+  margin: 0 0 14px !important;
+}
+
+.report-page:has(#CashierDaySummaryExcel) .filter-grid input,
+.report-page:has(#CashierDaySummaryExcel) .filter-grid select,
+.report-page:has(#CashierDaySummaryExcel) .filter-grid .form-control,
+.report-page:has(#CashierDaySummaryExcel) .filter-grid .form-select {
+  height: var(--cs-control-h) !important;
+  min-height: var(--cs-control-h) !important;
+  border-radius: 11px !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+}
+
+.report-page:has(#CashierDaySummaryExcel) form > div[style*="margin-top"] {
+  margin-top: 0 !important;
+  margin-bottom: 14px !important;
+  display: flex !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+}
+
+.report-page:has(#CashierDaySummaryExcel) .btn-search,
+.report-page:has(#CashierDaySummaryExcel) .btn-soft {
+  width: auto !important;
+  min-width: 120px !important;
+  height: var(--cs-control-h) !important;
+  min-height: var(--cs-control-h) !important;
+  border-radius: 11px !important;
+  padding: 0 16px !important;
+}
+
+.report-page:has(#CashierDaySummaryExcel) .content-pad > .d-flex.gap-2 {
+  padding: 0 0 14px !important;
+  margin: 0 !important;
+  gap: 10px !important;
+}
+
+.report-page:has(#CashierDaySummaryExcel) #CashierDaySummaryExcel,
+.report-page:has(#CashierDaySummaryExcel) #CashierDaySummaryPdf {
+  min-height: 38px !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 0 16px !important;
+  font-weight: 750 !important;
+  box-shadow: 0 8px 18px -14px rgba(15, 23, 42, .45) !important;
+}
+
+.report-page:has(#CashierDaySummaryExcel) #CashierDaySummaryExcel {
+  background: linear-gradient(135deg, #16a34a, #15803d) !important;
+  color: #fff !important;
+}
+
+.report-page:has(#CashierDaySummaryExcel) #CashierDaySummaryPdf {
+  background: linear-gradient(135deg, #dc2626, #b91c1c) !important;
+  color: #fff !important;
+}
+
+.report-page:has(#CashierDaySummaryExcel) .summary-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin: 0 0 18px !important;
+}
+
+.report-page:has(#CashierDaySummaryExcel) .summary-card {
+  position: relative !important;
+  overflow: hidden !important;
+  padding: 14px 14px 14px 16px !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--border) !important;
+  background: color-mix(in srgb, var(--bg) 45%, var(--surface)) !important;
+}
+
+.report-page:has(#CashierDaySummaryExcel) .summary-card::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 4px !important;
+  background: var(--primary) !important;
+}
+
+.report-page:has(#CashierDaySummaryExcel) .summary-card:nth-child(3n+2)::before { background: #6366f1 !important; }
+.report-page:has(#CashierDaySummaryExcel) .summary-card:nth-child(3n+3)::before { background: #10b981 !important; }
+.report-page:has(#CashierDaySummaryExcel) .summary-card:nth-child(3n+1)::before { background: #0ea5e9 !important; }
+
+.report-page:has(#CashierDaySummaryExcel) .summary-label {
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  color: var(--text-muted) !important;
+}
+
+.report-page:has(#CashierDaySummaryExcel) .summary-value {
+  margin-top: 8px !important;
+  font-size: 1.15rem !important;
+  font-weight: 820 !important;
+  color: var(--text) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+.report-page:has(#CashierDaySummaryExcel) .section-title {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 0 0 12px !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  color: var(--text) !important;
+}
+
+.report-page:has(#CashierDaySummaryExcel) .table-wrap {
+  --report-table-inset: 0;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  background: color-mix(in srgb, var(--bg) 28%, var(--surface)) !important;
+  overflow-x: auto !important;
+}
+
+.report-page:has(#CashierDaySummaryExcel) .report-table {
+  width: 100% !important;
+  min-width: 520px !important;
+}
+
+.report-page:has(#CashierDaySummaryExcel) .table-total-row td {
+  background: color-mix(in srgb, var(--primary) 12%, var(--surface)) !important;
+  color: var(--text) !important;
+  font-weight: 800 !important;
+}
+
+@media (max-width: 992px) {
+  .report-page:has(#CashierDaySummaryExcel) .filter-grid,
+  .report-page:has(#CashierDaySummaryExcel) .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .report-page:has(#CashierDaySummaryExcel) .report-header .subtitle {
+    margin-left: 0 !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .report-page:has(#CashierDaySummaryExcel) {
+    --cs-pad-x: 14px;
+  }
+  .report-page:has(#CashierDaySummaryExcel) .filter-grid,
+  .report-page:has(#CashierDaySummaryExcel) .summary-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .report-page:has(#CashierDaySummaryExcel) .btn-search,
+  .report-page:has(#CashierDaySummaryExcel) .btn-soft {
+    width: 100% !important;
+  }
+}
+
+/* ============================================================
+   IRD Transaction Register ? report-shell polish
+   ============================================================ */
+.report-page:has(#IRDTransactionRegisterExcel) {
+  --ird-pad-x: 20px;
+  --ird-radius: 16px;
+  --ird-control-h: 42px;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 0 0 16px !important;
+}
+
+.report-page:has(#IRDTransactionRegisterExcel) .report-shell {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.report-page:has(#IRDTransactionRegisterExcel) .report-card {
+  border-radius: var(--ird-radius) !important;
+  border: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+  box-shadow: 0 14px 36px -22px rgba(15, 23, 42, .4) !important;
+  overflow: visible !important;
+  margin: 0 !important;
+}
+
+.report-page:has(#IRDTransactionRegisterExcel) .report-header {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  padding: 18px var(--ird-pad-x) !important;
+  border-radius: var(--ird-radius) var(--ird-radius) 0 0 !important;
+  background:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, #fff 16%, transparent), transparent 55%),
+    linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+}
+
+.report-page:has(#IRDTransactionRegisterExcel) .report-header .title {
+  font-size: 1.22rem !important;
+  font-weight: 800 !important;
+  gap: 12px !important;
+}
+
+.report-page:has(#IRDTransactionRegisterExcel) .report-header .title i {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 12px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: rgba(255, 255, 255, .18) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+}
+
+.report-page:has(#IRDTransactionRegisterExcel) .report-header .subtitle {
+  margin: 6px 0 0 54px !important;
+  font-size: 13px !important;
+  opacity: .92 !important;
+}
+
+.report-page:has(#IRDTransactionRegisterExcel) .content-pad {
+  padding: 16px var(--ird-pad-x) 18px !important;
+}
+
+.report-page:has(#IRDTransactionRegisterExcel) .filter-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px 14px !important;
+  align-items: end !important;
+  margin: 0 0 14px !important;
+}
+
+.report-page:has(#IRDTransactionRegisterExcel) .filter-grid input,
+.report-page:has(#IRDTransactionRegisterExcel) .filter-grid select,
+.report-page:has(#IRDTransactionRegisterExcel) .filter-grid .form-control,
+.report-page:has(#IRDTransactionRegisterExcel) .filter-grid .form-select {
+  height: var(--ird-control-h) !important;
+  min-height: var(--ird-control-h) !important;
+  border-radius: 11px !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+}
+
+.report-page:has(#IRDTransactionRegisterExcel) form > div[style*="margin-top"] {
+  margin-top: 0 !important;
+  display: flex !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+}
+
+.report-page:has(#IRDTransactionRegisterExcel) .btn-search,
+.report-page:has(#IRDTransactionRegisterExcel) .btn-soft {
+  width: auto !important;
+  min-width: 120px !important;
+  height: var(--ird-control-h) !important;
+  min-height: var(--ird-control-h) !important;
+  border-radius: 11px !important;
+  padding: 0 16px !important;
+}
+
+.report-page:has(#IRDTransactionRegisterExcel) .report-shell > .d-flex.gap-2 {
+  padding: 12px 16px !important;
+  margin: 0 !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  background: var(--surface) !important;
+  box-shadow: 0 8px 18px -16px rgba(15, 23, 42, .35) !important;
+}
+
+.report-page:has(#IRDTransactionRegisterExcel) #IRDTransactionRegisterExcel,
+.report-page:has(#IRDTransactionRegisterExcel) #IRDTransactionRegisterPdf {
+  min-height: 38px !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 0 16px !important;
+  font-weight: 750 !important;
+  box-shadow: 0 8px 18px -14px rgba(15, 23, 42, .45) !important;
+}
+
+.report-page:has(#IRDTransactionRegisterExcel) #IRDTransactionRegisterExcel {
+  background: linear-gradient(135deg, #16a34a, #15803d) !important;
+  color: #fff !important;
+}
+
+.report-page:has(#IRDTransactionRegisterExcel) #IRDTransactionRegisterPdf {
+  background: linear-gradient(135deg, #dc2626, #b91c1c) !important;
+  color: #fff !important;
+}
+
+.report-page:has(#IRDTransactionRegisterExcel) .section-title {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  flex-wrap: wrap !important;
+  padding: 0 0 12px !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  color: var(--text) !important;
+}
+
+.report-page:has(#IRDTransactionRegisterExcel) .content-pad > .filter-row {
+  display: flex !important;
+  align-items: center !important;
+  padding: 0 0 12px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  grid-template-columns: none !important;
+}
+
+.report-page:has(#IRDTransactionRegisterExcel) .content-pad > .filter-row input,
+.report-page:has(#IRDTransactionRegisterExcel) .content-pad > .filter-row .form-control {
+  width: min(300px, 100%) !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  padding: 0 16px !important;
+}
+
+.report-page:has(#IRDTransactionRegisterExcel) .table-wrap {
+  --report-table-inset: 0;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  background: color-mix(in srgb, var(--bg) 28%, var(--surface)) !important;
+  overflow-x: auto !important;
+}
+
+.report-page:has(#IRDTransactionRegisterExcel) .report-table {
+  width: 100% !important;
+  min-width: 1400px !important;
+}
+
+.report-page:has(#IRDTransactionRegisterExcel) .report-table thead th {
+  background: var(--surface-2) !important;
+  color: var(--text-muted) !important;
+}
+
+.report-page:has(#IRDTransactionRegisterExcel) .report-table tbody td {
+  color: var(--text) !important;
+}
+
+@media (max-width: 992px) {
+  .report-page:has(#IRDTransactionRegisterExcel) .filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .report-page:has(#IRDTransactionRegisterExcel) .report-header .subtitle {
+    margin-left: 0 !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .report-page:has(#IRDTransactionRegisterExcel) {
+    --ird-pad-x: 14px;
+  }
+  .report-page:has(#IRDTransactionRegisterExcel) .filter-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .report-page:has(#IRDTransactionRegisterExcel) .btn-search,
+  .report-page:has(#IRDTransactionRegisterExcel) .btn-soft {
+    width: 100% !important;
+  }
+  .report-page:has(#IRDTransactionRegisterExcel) .content-pad > .filter-row input {
+    width: 100% !important;
+  }
+}
+
+/* ============================================================
+   MaterializedViewMigrationData / Bill Migration Data
+   ============================================================ */
+body:has(#IrdImportAliaReports) #content,
+body:has(#IrdImportAliaReports) .container-fluid {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+body:has(#IrdImportAliaReports) .container-fluid.mt-4 {
+  --mv-pad-x: 20px;
+  --mv-radius: 16px;
+  margin-top: 0 !important;
+  padding: 0 0 16px !important;
+}
+
+body:has(#IrdImportAliaReports) .page-header {
+  padding: 18px var(--mv-pad-x) !important;
+  border-radius: var(--mv-radius) !important;
+  margin-bottom: 14px !important;
+  background:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, #fff 16%, transparent), transparent 55%),
+    linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+  box-shadow: 0 14px 36px -22px rgba(15, 23, 42, .4) !important;
+}
+
+body:has(#IrdImportAliaReports) .page-title {
+  font-size: 1.22rem !important;
+  font-weight: 800 !important;
+  gap: 12px !important;
+}
+
+body:has(#IrdImportAliaReports) .page-header .btn,
+body:has(#IrdImportAliaReports) .page-header .btn-light {
+  min-height: 40px !important;
+  border: 1px solid rgba(255, 255, 255, .28) !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .16) !important;
+  color: #fff !important;
+  font-weight: 750 !important;
+  padding: 0 16px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+body:has(#IrdImportAliaReports) .page-header .btn:hover {
+  background: rgba(255, 255, 255, .24) !important;
+  color: #fff !important;
+}
+
+body:has(#IrdImportAliaReports) .card-custom {
+  border-radius: var(--mv-radius) !important;
+  border: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+  box-shadow: 0 14px 36px -22px rgba(15, 23, 42, .4) !important;
+  overflow: visible !important;
+}
+
+body:has(#IrdImportAliaReports) .card-custom .card-body {
+  padding: 16px var(--mv-pad-x) 18px !important;
+}
+
+body:has(#IrdImportAliaReports) .filter-section {
+  padding: 0 0 16px !important;
+  margin: 0 0 14px !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+body:has(#IrdImportAliaReports) .search-box {
+  position: relative !important;
+  padding: 0 !important;
+  max-width: 360px !important;
+}
+
+body:has(#IrdImportAliaReports) .search-box > i {
+  position: absolute !important;
+  left: 14px !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 18px !important;
+  height: 18px !important;
+  margin: auto 0 !important;
+  transform: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--text-muted) !important;
+  font-size: 13px !important;
+  line-height: 1 !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+
+body:has(#IrdImportAliaReports) .search-box .form-control {
+  height: 42px !important;
+  min-height: 42px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  padding: 0 16px 0 40px !important;
+  width: 100% !important;
+}
+
+body:has(#IrdImportAliaReports) .search-box .form-control:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px var(--primary-soft) !important;
+  outline: none !important;
+}
+
+body:has(#IrdImportAliaReports) #IrdImportAliaReports {
+  width: 100% !important;
+  min-width: 900px !important;
+  margin: 0 !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+body:has(#IrdImportAliaReports) .card-body {
+  overflow-x: auto !important;
+}
+
+body:has(#IrdImportAliaReports) #IrdImportAliaReports thead th {
+  background: var(--surface-2) !important;
+  color: var(--text-muted) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  padding: 11px 12px !important;
+  border-color: var(--border) !important;
+  white-space: nowrap !important;
+}
+
+body:has(#IrdImportAliaReports) #IrdImportAliaReports tbody td {
+  padding: 11px 12px !important;
+  color: var(--text) !important;
+  border-color: color-mix(in srgb, var(--border) 80%, transparent) !important;
+  vertical-align: middle !important;
+  background: transparent !important;
+}
+
+body:has(#IrdImportAliaReports) #IrdImportAliaReports.table-hover tbody tr:hover td {
+  background: color-mix(in srgb, var(--primary) 6%, transparent) !important;
+}
+
+body:has(#IrdImportAliaReports) #IrdImportAliaReports .badge {
+  border-radius: 999px !important;
+  font-weight: 750 !important;
+  font-size: 11px !important;
+  padding: 4px 10px !important;
+}
+
+body:has(#IrdImportAliaReports) .modal-content {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 14px !important;
+}
+
+body:has(#IrdImportAliaReports) .modal-header {
+  border-bottom: 1px solid var(--border) !important;
+}
+
+body:has(#IrdImportAliaReports) .modal-footer {
+  border-top: 1px solid var(--border) !important;
+}
+
+@media (max-width: 576px) {
+  body:has(#IrdImportAliaReports) .container-fluid.mt-4 {
+    --mv-pad-x: 14px;
+  }
+  body:has(#IrdImportAliaReports) .search-box {
+    max-width: 100% !important;
+  }
+  body:has(#IrdImportAliaReports) .page-header .btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}
+
+/* ---- Theme + performance (15k+ rows): kill lag on theme toggle ---- */
+body:has(#IrdImportAliaReports) .page-header,
+body:has(#IrdImportAliaReports) .card-custom,
+body:has(#IrdImportAliaReports) #IrdImportAliaReports,
+body:has(#IrdImportAliaReports) #IrdImportAliaReports thead,
+body:has(#IrdImportAliaReports) #IrdImportAliaReports tbody,
+body:has(#IrdImportAliaReports) #IrdImportAliaReports tr,
+body:has(#IrdImportAliaReports) #IrdImportAliaReports th,
+body:has(#IrdImportAliaReports) #IrdImportAliaReports td {
+  transition: none !important;
+  animation: none !important;
+}
+
+body:has(#IrdImportAliaReports) .card-custom {
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--text) 4%, transparent) !important;
+  color: var(--text) !important;
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  max-height: calc(100vh - var(--header-h, 62px) - 28px) !important;
+  overflow: hidden !important;
+}
+
+body:has(#IrdImportAliaReports) .card-custom .card-body {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+  flex: 1 1 auto !important;
+  overflow-x: auto !important;
+  overflow-y: auto !important;
+  padding-bottom: 12px !important;
+  overscroll-behavior: contain;
+}
+
+body:has(#IrdImportAliaReports) .filter-section {
+  flex: 0 0 auto !important;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--surface) !important;
+}
+
+body:has(#IrdImportAliaReports) #IrdImportAliaReports {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--text);
+  --bs-table-border-color: var(--border);
+  --bs-table-hover-bg: color-mix(in srgb, var(--primary) 8%, transparent);
+  --bs-table-hover-color: var(--text);
+  --bs-table-striped-bg: transparent;
+  --bs-table-striped-color: var(--text);
+  background: transparent !important;
+  color: var(--text) !important;
+}
+
+/* Virtualize off-screen rows — major paint win for huge tables */
+body:has(#IrdImportAliaReports) #IrdImportAliaReports tbody tr {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 44px;
+  contain: layout style paint;
+}
+
+body:has(#IrdImportAliaReports) #IrdImportAliaReports thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  color: var(--text-muted) !important;
+  background: var(--surface-2) !important;
+  border-color: var(--border) !important;
+}
+
+body:has(#IrdImportAliaReports) #IrdImportAliaReports tbody td,
+body:has(#IrdImportAliaReports) #IrdImportAliaReports tbody td strong {
+  color: var(--text) !important;
+  background: transparent !important;
+  border-color: var(--border) !important;
+}
+
+/* Cheaper hover — no shadow/filter on 15k rows */
+body:has(#IrdImportAliaReports) #IrdImportAliaReports.table-hover tbody tr:hover > * {
+  --bs-table-bg-state: color-mix(in srgb, var(--primary) 8%, transparent);
+  background: color-mix(in srgb, var(--primary) 8%, transparent) !important;
+  color: var(--text) !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+html[data-theme="dark"] body:has(#IrdImportAliaReports),
+html[data-theme="dark"] body:has(#IrdImportAliaReports) #content {
+  background: #0e1015 !important;
+}
+
+html[data-theme="dark"] body:has(#IrdImportAliaReports) .card-custom {
+  background: #161922 !important;
+  border-color: #272c38 !important;
+}
+
+html[data-theme="dark"] body:has(#IrdImportAliaReports) #IrdImportAliaReports thead th {
+  background: #1e222d !important;
+  color: #cfd5e0 !important;
+}
+
+html[data-theme="dark"] body:has(#IrdImportAliaReports) .search-box .form-control {
+  background: #0e1015 !important;
+  color: #e7eaf1 !important;
+  border-color: #272c38 !important;
+}
+
+html[data-theme="dark"] body:has(#IrdImportAliaReports) .search-box .form-control::placeholder {
+  color: #b8c0cf !important;
+  opacity: 1 !important;
+}
+
+html:not([data-theme="dark"]) body:has(#IrdImportAliaReports),
+html:not([data-theme="dark"]) body:has(#IrdImportAliaReports) #content {
+  background: var(--bg, #f3f5f9) !important;
+}
+
+html:not([data-theme="dark"]) body:has(#IrdImportAliaReports) .card-custom {
+  background: #fff !important;
+  border-color: var(--border, #e6e9f0) !important;
+}
+
+html:not([data-theme="dark"]) body:has(#IrdImportAliaReports) #IrdImportAliaReports thead th {
+  background: #f1f4f9 !important;
+  color: #5f6774 !important;
+}
+
+html:not([data-theme="dark"]) body:has(#IrdImportAliaReports) #IrdImportAliaReports tbody td,
+html:not([data-theme="dark"]) body:has(#IrdImportAliaReports) #IrdImportAliaReports tbody td strong {
+  color: #1f2733 !important;
+}
+
+/* Badges readable in both themes */
+body:has(#IrdImportAliaReports) #IrdImportAliaReports .badge.bg-warning {
+  background: color-mix(in srgb, #f59e0b 22%, transparent) !important;
+  color: #b45309 !important;
+  border: 1px solid color-mix(in srgb, #f59e0b 35%, transparent) !important;
+}
+
+html[data-theme="dark"] body:has(#IrdImportAliaReports) #IrdImportAliaReports .badge.bg-warning {
+  background: color-mix(in srgb, #f59e0b 20%, transparent) !important;
+  color: #fbbf24 !important;
+  border-color: color-mix(in srgb, #f59e0b 32%, transparent) !important;
+}
+
+body:has(#IrdImportAliaReports) #IrdImportAliaReports .badge.bg-success {
+  background: color-mix(in srgb, #22c55e 20%, transparent) !important;
+  color: #15803d !important;
+  border: 1px solid color-mix(in srgb, #22c55e 32%, transparent) !important;
+}
+
+html[data-theme="dark"] body:has(#IrdImportAliaReports) #IrdImportAliaReports .badge.bg-success {
+  background: color-mix(in srgb, #22c55e 18%, transparent) !important;
+  color: #4ade80 !important;
+  border-color: color-mix(in srgb, #22c55e 30%, transparent) !important;
+}
+
+/* Import modal theme */
+body:has(#IrdImportAliaReports) #importModal .modal-content {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+}
+
+body:has(#IrdImportAliaReports) #importModal .modal-header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+  color: #fff !important;
+  border-bottom: 1px solid color-mix(in srgb, #fff 18%, transparent) !important;
+}
+
+body:has(#IrdImportAliaReports) #importModal .modal-footer {
+  border-color: var(--border) !important;
+  background: var(--surface) !important;
+  color: var(--text) !important;
+}
+
+body:has(#IrdImportAliaReports) #importModal .form-control,
+body:has(#IrdImportAliaReports) #importModal .form-label {
+  color: var(--text) !important;
+}
+
+body:has(#IrdImportAliaReports) #importModal .form-control {
+  background: var(--bg) !important;
+  border-color: var(--border) !important;
+}
+
+/* ============================================================
+   Purchase Expense List ? report-page polish
+   Scoped via #PurchaseExpenseExcel
+   ============================================================ */
+.report-page:has(#PurchaseExpenseExcel) {
+  --pe-pad-x: 20px;
+  --pe-radius: 16px;
+  --pe-control-h: 42px;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 0 !important;
+  padding: 0 0 16px !important;
+  margin: 0 !important;
+  font-family: inherit !important;
+  box-sizing: border-box !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) .report-card {
+  border-radius: var(--pe-radius) !important;
+  border: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+  box-shadow: 0 14px 36px -22px rgba(15, 23, 42, .4) !important;
+  overflow: visible !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) .report-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  flex-wrap: wrap !important;
+  padding: 18px var(--pe-pad-x) !important;
+  border-radius: var(--pe-radius) var(--pe-radius) 0 0 !important;
+  background:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, #fff 16%, transparent), transparent 55%),
+    linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+  color: #fff !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) .report-header .title {
+  font-size: 1.22rem !important;
+  font-weight: 800 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin: 0 !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) .report-header .subtitle {
+  margin: 6px 0 0 !important;
+  font-size: 13px !important;
+  opacity: .92 !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) .btn-add-expense {
+  background: rgba(255, 255, 255, .16) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, .28) !important;
+  min-height: 40px !important;
+  padding: 0 16px !important;
+  border-radius: 999px !important;
+  font-size: 12.5px !important;
+  font-weight: 750 !important;
+  letter-spacing: .02em !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) .btn-add-expense:hover {
+  background: rgba(255, 255, 255, .26) !important;
+  color: #fff !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) > .report-card > form > .filter-row {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 12px 14px !important;
+  align-items: end !important;
+  padding: 16px var(--pe-pad-x) !important;
+  margin: 0 !important;
+  background: color-mix(in srgb, var(--bg) 40%, var(--surface)) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+.report-page:has(#PurchaseExpenseExcel) > .report-card > form > .filter-row > div:last-child {
+  grid-column: 4 / 5 !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) > .report-card > form > .filter-row > * {
+  min-width: 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) > .report-card > form > .filter-row label {
+  display: block !important;
+  margin: 0 0 6px !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  letter-spacing: .05em !important;
+  text-transform: uppercase !important;
+  color: var(--text-muted) !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) > .report-card > form > .filter-row label + br {
+  display: none !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) > .report-card > form > .filter-row input,
+.report-page:has(#PurchaseExpenseExcel) > .report-card > form > .filter-row select,
+.report-page:has(#PurchaseExpenseExcel) > .report-card > form > .filter-row .form-control {
+  width: 100% !important;
+  height: var(--pe-control-h) !important;
+  min-height: var(--pe-control-h) !important;
+  border-radius: 11px !important;
+  border: 1px solid var(--border) !important;
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+  padding: 0 12px !important;
+  font-size: 13.5px !important;
+  box-sizing: border-box !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) > .report-card > form > .filter-row select {
+  padding: 0 38px 0 12px !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background-image: var(--setup-select-chevron) !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: var(--setup-icon-size, 18px) var(--setup-icon-size, 18px) !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) > .report-card > form > .filter-row > div[style*="padding-top"] {
+  padding: 0 !important;
+  display: flex !important;
+  align-items: end !important;
+  min-height: calc(var(--pe-control-h) + 22px) !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) .btn-search {
+  width: 100% !important;
+  height: var(--pe-control-h) !important;
+  min-height: var(--pe-control-h) !important;
+  border: none !important;
+  border-radius: 11px !important;
+  background: linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+  color: #fff !important;
+  font-weight: 800 !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) .report-card > .d-flex.gap-2 {
+  padding: 14px var(--pe-pad-x) !important;
+  margin: 0 !important;
+  gap: 10px !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) #PurchaseExpenseExcel,
+.report-page:has(#PurchaseExpenseExcel) #PurchaseExpensePdf {
+  min-height: 38px !important;
+  border: none !important;
+  border-radius: 999px !important;
+  padding: 0 16px !important;
+  font-weight: 750 !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) #PurchaseExpenseExcel {
+  background: linear-gradient(135deg, #16a34a, #15803d) !important;
+  color: #fff !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) #PurchaseExpensePdf {
+  background: linear-gradient(135deg, #dc2626, #b91c1c) !important;
+  color: #fff !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) .summary-row {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  padding: 4px var(--pe-pad-x) 16px !important;
+  margin: 0 !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) .summary-chip {
+  position: relative !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 14px 14px 14px 16px !important;
+  border-radius: 12px !important;
+  background: color-mix(in srgb, var(--bg) 45%, var(--surface)) !important;
+  border: 1px solid var(--border) !important;
+  overflow: hidden !important;
+  font-size: 11.5px !important;
+  font-weight: 750 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  color: var(--text-muted) !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) .summary-chip::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 4px !important;
+  background: #0ea5e9 !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) .summary-chip:nth-child(2)::before { background: #10b981 !important; }
+
+.report-page:has(#PurchaseExpenseExcel) .summary-chip b {
+  display: block !important;
+  margin-top: 8px !important;
+  font-size: 1.15rem !important;
+  font-weight: 820 !important;
+  text-transform: none !important;
+  color: var(--text) !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) .sales-table {
+  width: calc(100% - 2 * var(--pe-pad-x)) !important;
+  margin: 0 var(--pe-pad-x) 18px !important;
+  display: table !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) .sales-table th {
+  background: var(--surface-2) !important;
+  color: var(--text-muted) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) .sales-table td {
+  color: var(--text) !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) .action-icons i {
+  color: var(--primary) !important;
+}
+
+@media (max-width: 992px) {
+  .report-page:has(#PurchaseExpenseExcel) > .report-card > form > .filter-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .report-page:has(#PurchaseExpenseExcel) {
+    --pe-pad-x: 14px;
+  }
+  .report-page:has(#PurchaseExpenseExcel) > .report-card > form > .filter-row,
+  .report-page:has(#PurchaseExpenseExcel) .summary-row {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Purchase Expense — table/search alignment */
+.report-page:has(#PurchaseExpenseExcel) .report-card {
+  overflow: visible !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) .report-card > div:has(table),
+.report-page:has(#PurchaseExpenseExcel) .report-card > .table-responsive,
+.report-page:has(#PurchaseExpenseExcel) .report-card form + * {
+  /* keep */
+}
+
+.report-page:has(#PurchaseExpenseExcel) .sales-table {
+  width: 100% !important;
+  min-width: 900px !important;
+  margin: 0 !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) .report-card > div[style*="overflow"],
+.report-page:has(#PurchaseExpenseExcel) .report-card .filter-row:has([data-role="table-search"]) {
+  width: calc(100% - 2 * var(--pe-pad-x)) !important;
+  max-width: calc(100% - 2 * var(--pe-pad-x)) !important;
+  margin-left: var(--pe-pad-x) !important;
+  margin-right: var(--pe-pad-x) !important;
+  box-sizing: border-box !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) .filter-row:has([data-role="table-search"]) {
+  display: flex !important;
+  align-items: center !important;
+  padding: 0 0 12px !important;
+  margin: 0 var(--pe-pad-x) 0 !important;
+  background: transparent !important;
+  border: none !important;
+  grid-template-columns: none !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) .filter-row:has([data-role="table-search"]) input {
+  width: min(300px, 100%) !important;
+  height: 40px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  padding: 0 16px !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) .report-card > div:has(> .sales-table),
+.report-page:has(#PurchaseExpenseExcel) .report-card > .px-3,
+.report-page:has(#PurchaseExpenseExcel) .report-card > div.px-3 {
+  padding-left: var(--pe-pad-x) !important;
+  padding-right: var(--pe-pad-x) !important;
+  padding-bottom: 16px !important;
+  overflow-x: auto !important;
+}
+
+/* ============================================================
+   Finance report icon + text alignment
+   Sales Return and Purchase Expense
+   ============================================================ */
+
+/* Sales Return header title and CTA. */
+body:has(#saleReturnListTable) .page-header > .d-flex {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  flex-wrap: wrap !important;
+}
+
+body:has(#saleReturnListTable) .page-title {
+  display: flex !important;
+  align-items: center !important;
+  gap: 11px !important;
+  margin: 0 !important;
+  line-height: 1.25 !important;
+}
+
+body:has(#saleReturnListTable) .page-title > i {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 11px !important;
+  background: rgba(255, 255, 255, .16) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+  line-height: 1 !important;
+}
+
+body:has(#saleReturnListTable) .page-subtitle {
+  margin: 5px 0 0 51px !important;
+  line-height: 1.35 !important;
+}
+
+body:has(#saleReturnListTable) .page-header .btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  line-height: 1 !important;
+}
+
+body:has(#saleReturnListTable) .page-header .btn > i {
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+}
+
+/* Sales Return status/sync and action buttons. */
+body:has(#saleReturnListTable) #saleReturnListTable :is(th, td) {
+  vertical-align: middle !important;
+}
+
+body:has(#saleReturnListTable) #saleReturnListTable .badge,
+body:has(#saleReturnListTable) #saleReturnListTable .btn-sync-salesreturn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  vertical-align: middle !important;
+  line-height: 1 !important;
+}
+
+body:has(#saleReturnListTable) #saleReturnListTable .btn-sync-salesreturn > i {
+  margin: 0 !important;
+  line-height: 1 !important;
+}
+
+body:has(#saleReturnListTable) #saleReturnListTable td:last-child > .d-flex {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  flex-wrap: nowrap !important;
+}
+
+body:has(#saleReturnListTable) #saleReturnListTable .btn-action {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+}
+
+body:has(#saleReturnListTable) #saleReturnListTable .btn-action > i {
+  margin: 0 !important;
+  line-height: 1 !important;
+}
+
+/* Purchase Expense header and all button icons. */
+.report-page:has(#PurchaseExpenseExcel) .report-header {
+  align-items: center !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) .report-header > div:first-child {
+  min-width: 0 !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) .report-header .title {
+  display: flex !important;
+  align-items: center !important;
+  gap: 11px !important;
+  line-height: 1.25 !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) .report-header .title > i {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 11px !important;
+  background: rgba(255, 255, 255, .16) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+  font-size: 15px !important;
+  line-height: 1 !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) .report-header .subtitle {
+  margin: 5px 0 0 51px !important;
+  line-height: 1.35 !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) :is(
+  .btn-add-expense,
+  #PurchaseExpenseExcel,
+  #PurchaseExpensePdf
+) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  line-height: 1 !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) :is(
+  .btn-add-expense,
+  #PurchaseExpenseExcel,
+  #PurchaseExpensePdf
+) > i {
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) #purchaseExpenseListTable :is(th, td) {
+  vertical-align: middle !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) #purchaseExpenseListTable td i:not(.action-icons i) {
+  vertical-align: middle !important;
+  line-height: 1 !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) #purchaseExpenseListTable .action-icons {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) #purchaseExpenseListTable .action-icons > i {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 9px !important;
+  background: var(--surface-2) !important;
+  color: var(--text-muted) !important;
+  font-size: 13px !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+}
+
+.report-page:has(#PurchaseExpenseExcel) #purchaseExpenseListTable :is(
+  th:last-child,
+  td:last-child
+) {
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+
+@media (max-width: 768px) {
+  body:has(#saleReturnListTable) .page-subtitle,
+  .report-page:has(#PurchaseExpenseExcel) .report-header .subtitle {
+    margin-left: 0 !important;
+  }
+}
+
+/* ============================================================
+   Sales Return / Purchase Expense — search + dropdown icons
+   ============================================================ */
+
+
+body:has(#saleReturnListTable) .filter-row:has(> input[data-role="table-search"])::before,
+.report-page:has(#PurchaseExpenseExcel) .filter-row:has(> input[data-role="table-search"])::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* Beat page inline styles: .filter-row input/select { padding: 5px 10px } */
+body:has(#saleReturnListTable) .filter-row input,
+body:has(#purchaseExpenseListTable) .filter-row input,
+.report-page:has(#PurchaseExpenseExcel) .filter-row input {
+  height: 42px !important;
+  padding: 0 14px !important;
+  border-radius: 10px !important;
+  background-image: none !important;
+}
+
+body:has(#saleReturnListTable) .filter-row input[data-role="table-search"],
+body:has(#purchaseExpenseListTable) .filter-row input[data-role="table-search"],
+.report-page:has(#PurchaseExpenseExcel) .filter-row input[data-role="table-search"],
+body:has(#saleReturnListTable) input[data-role="table-search"],
+body:has(#purchaseExpenseListTable) input[data-role="table-search"],
+.report-page:has(#PurchaseExpenseExcel) input[data-role="table-search"] {
+  height: 42px !important;
+  padding: 0 14px 0 42px !important;
+  border-radius: 999px !important;
+  background-color: var(--bg) !important;
+  background-image: var(--setup-search-icon) !important;
+  background-repeat: no-repeat !important;
+  background-position: 14px center !important;
+  background-size: var(--setup-icon-size, 18px) var(--setup-icon-size, 18px) !important;
+}
+
+body:has(#saleReturnListTable) .filter-row select,
+body:has(#purchaseExpenseListTable) .filter-row select,
+.report-page:has(#PurchaseExpenseExcel) .filter-row select,
+body:has(#saleReturnListTable) select:not([multiple]):not([size]),
+body:has(#purchaseExpenseListTable) select:not([multiple]):not([size]),
+.report-page:has(#PurchaseExpenseExcel) select:not([multiple]):not([size]) {
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  height: 42px !important;
+  padding: 0 38px 0 12px !important;
+  border-radius: 10px !important;
+  background-color: var(--bg) !important;
+  background-image: var(--setup-select-chevron) !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: var(--setup-icon-size, 18px) var(--setup-icon-size, 18px) !important;
+}
+
+body:has(#saleReturnListTable) select:not([multiple]):not([size]):disabled,
+body:has(#purchaseExpenseListTable) select:not([multiple]):not([size]):disabled,
+.report-page:has(#PurchaseExpenseExcel) select:not([multiple]):not([size]):disabled {
+  opacity: .68 !important;
+  cursor: not-allowed !important;
+}
+
+body:has(#saleReturnListTable) .btn-search,
+body:has(#purchaseExpenseListTable) .btn-search,
+.report-page:has(#PurchaseExpenseExcel) .btn-search {
+  min-height: 42px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  line-height: 1 !important;
+  padding: 0 20px !important;
+}
+
+body:has(#saleReturnListTable) .btn-search::before,
+body:has(#purchaseExpenseListTable) .btn-search::before,
+.report-page:has(#PurchaseExpenseExcel) .btn-search::before {
+  content: "\f002" !important;
+  font-family: "Font Awesome 6 Free", "Font Awesome 5 Free" !important;
+  font-weight: 900 !important;
+  font-size: 13px !important;
+  line-height: 1 !important;
+  width: 14px !important;
+  height: 14px !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transform: none !important;
+  position: static !important;
+}

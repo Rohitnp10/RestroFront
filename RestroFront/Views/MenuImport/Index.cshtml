@@ -1,0 +1,63 @@
+﻿@{
+    ViewData["Title"] = "Menu Import";
+}
+
+
+
+<div class="container mt-4">
+
+
+    <h3>
+        Import Menu Excel
+    </h3>
+
+
+    @if (TempData["success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["success"]
+        </div>
+    }
+
+
+    @if (TempData["error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["error"]
+        </div>
+    }
+
+
+
+
+    <form asp-action="Import"
+          method="post"
+          enctype="multipart/form-data">
+
+
+        <div class="card p-3">
+
+
+            <input type="file"
+                   name="file"
+                   class="form-control"
+                   accept=".xlsx"
+                   required />
+
+            <br />
+
+
+            <button class="btn btn-primary">
+
+                Import Excel
+
+            </button>
+
+
+        </div>
+
+
+    </form>
+
+
+</div>

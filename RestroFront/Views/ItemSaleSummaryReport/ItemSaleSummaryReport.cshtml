@@ -1,0 +1,297 @@
+@model ItemSaleSummaryReportViewModel
+
+@{
+    var totalItems = Model.Reports.Count;
+    var totalQty = Model.Reports.Sum(x => x.QtySold);
+    var totalRevenue = Model.Reports.Sum(x => x.Revenue);
+    var averageRate = Model.Reports.Any()
+        ? Model.Reports.Average(x => x.AverageRate)
+        : 0;
+}
+
+<div class="report-page">
+
+    <div class="report-card">
+
+        <div class="report-header">
+
+            <div class="title">
+                <i class="fa-solid fa-bowl-food"></i>
+                Item Sales Summary Report
+            </div>
+
+            <div class="subtitle">
+                Sales summary grouped by menu item
+            </div>
+
+        </div>
+
+        <form method="get" asp-action="ItemSaleSummaryReport">
+
+            <div class="filter-row">
+
+                @*  <div>
+
+                    <label>From Date</label><br />
+
+                    <input type="date"
+                           name="fromDate"
+                           value="@Model.FromDate.ToString("yyyy-MM-dd")" />
+
+                </div>
+
+                <div>
+
+                    <label>To Date</label><br />
+
+                    <input type="date"
+                           name="toDate"
+                           value="@Model.ToDate.ToString("yyyy-MM-dd")" />
+
+                </div>
+ *@
+                <div>
+                    <label>From Date (English)</label><br />
+                    <input asp-for="FromDate"
+                           type="text"
+                           id="FromDateEn"
+                           name="fromDate"
+                           class="form-control"
+                           data-date-sync="FromDate"
+                           data-date-role="english"
+                           value="@Model.FromDate.ToString("yyyy-MM-dd")"
+                           placeholder="YYYY-MM-DD"
+                           autocomplete="off" />
+                </div>
+
+                <div>
+                    <label>From Date (Nepali)</label><br />
+                    <input type="text"
+                           id="FromDateNp"
+                           class="form-control"
+                           data-date-sync="FromDate"
+                           data-date-role="nepali"
+                           placeholder="YYYY-MM-DD"
+                           autocomplete="off" />
+                </div>
+
+                <div>
+                    <label>To Date (English)</label><br />
+                    <input asp-for="ToDate"
+                           type="text"
+                           id="ToDateEn"
+                           name="toDate"
+                           class="form-control"
+                           data-date-sync="ToDate"
+                           data-date-role="english"
+                           value="@Model.ToDate.ToString("yyyy-MM-dd")"
+                           placeholder="YYYY-MM-DD"
+                           autocomplete="off" />
+                </div>
+
+                <div>
+                    <label>To Date (Nepali)</label><br />
+                    <input type="text"
+                           id="ToDateNp"
+                           class="form-control"
+                           data-date-sync="ToDate"
+                           data-date-role="nepali"
+                           placeholder="YYYY-MM-DD"
+                           autocomplete="off" />
+                </div>
+
+
+                <div>
+
+                    <label>Menu Category</label><br />
+
+                    <select class="form-control" asp-items="@ViewBag.MenuHeaders" value="@Model.MenuHeaderId" asp-for="@Model.MenuHeaderId"></select>
+
+
+                </div>
+
+                <div>
+
+                    <label>Outlet</label><br />
+                    <select class="form-control" asp-items="@ViewBag.Outlets" value="@Model.OutletId" asp-for="@Model.OutletId"></select>
+
+                </div>
+                <div>
+
+                    <label>User</label><br />
+                    <select class="form-control" asp-items="@ViewBag.Members" value="@Model.UserId" asp-for="@Model.UserId"></select>
+
+                </div>
+
+                <div style="padding-top:24px">
+
+                    <button class="btn-search">
+                        Search
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+        <div class="d-flex gap-2">
+            <button id="ItemSaleSummaryExcel" class="btn btn-success rounded-pill px-4">
+                <i class="fa-solid fa-file-excel me-2"></i>Excel
+            </button>
+
+            <button id="ItemSaleSummaryPdf" class="btn btn-danger rounded-pill px-4">
+                <i class="fa-solid fa-file-pdf me-2"></i>PDF
+            </button>
+        </div>
+
+        <div class="summary-row">
+
+            <div class="summary-chip">
+
+                Items
+
+                <br />
+
+                <b>@totalItems</b>
+
+            </div>
+
+            <div class="summary-chip">
+
+                Quantity Sold
+
+                <br />
+
+                <b>@totalQty</b>
+
+            </div>
+
+            <div class="summary-chip">
+
+                Revenue
+
+                <br />
+
+                <b>Rs @totalRevenue.ToString("0.00")</b>
+
+            </div>
+
+            <div class="summary-chip">
+
+                Average Rate
+
+                <br />
+
+                <b>Rs @averageRate.ToString("0.00")</b>
+
+            </div>
+
+        </div>
+
+        <div style="overflow-x:auto">
+            <div class="filter-row" style="padding: 0 15px 15px;">
+                <input type="text"
+                       class="form-control"
+                       placeholder="Search..."
+                       data-role="table-search"
+                       data-search-target="#itemSaleSummaryReportTable"
+                       style="max-width:250px;" />
+            </div>
+
+
+            <table class="table sales-table" id="itemSaleSummaryReportTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Item</th>
+                        <th>Category</th>
+                        <th class="num">Quantity Sold</th>
+                        <th class="num">Revenue</th>
+                        <th class="num">Average Rate</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @if (Model.Reports.Any())
+                    {
+                        foreach (var item in Model.Reports)
+                        {
+                            <tr>
+
+                                <td>@item.ItemName</td>
+
+                                <td>@item.Category</td>
+
+                                <td class="num">
+                                    @item.QtySold
+                                </td>
+
+                                <td class="num">
+                                    Rs @item.Revenue.ToString("0.00")
+                                </td>
+
+                                <td class="num">
+                                    Rs @item.AverageRate.ToString("0.00")
+                                </td>
+
+                            </tr>
+                        }
+
+                        <tr style="font-weight:bold;background:#fafafa;">
+
+                            <td colspan="2">
+                                Grand Total
+                            </td>
+
+                            <td class="num">
+                                @totalQty
+                            </td>
+
+                            <td class="num">
+                                Rs @totalRevenue.ToString("0.00")
+                            </td>
+
+                            <td></td>
+
+                        </tr>
+                    }
+                    else
+                    {
+                        <tr>
+
+                            <td colspan="5" class="text-center">
+
+                                No records found
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/common/table-search.js"></script>
+
+    <script>
+        $(function () {
+        ReportExport.init({ reportKey: 'ItemSaleSummary', route: '/Item-Sales-Summary-Report' });
+        NepaliDateSync.init();
+
+        });
+    </script>
+}

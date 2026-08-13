@@ -1,0 +1,319 @@
+﻿@model AddOrderViewModel
+@{
+    ViewData["Title"] = "Order POS";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/order-create.css" asp-append-version="true" />
+}
+
+@Html.AntiForgeryToken()
+<input id="orderId" type="hidden" value="@Model?.ordersDtos?.ModifyOrderDto.Order.OrdersId" />
+<input id="orderNo" type="hidden" value="@Model?.ordersDtos?.ModifyOrderDto.Order.OrderNo" />
+<div class="pos-container">
+
+    <!-- LEFT CATEGORY -->
+    <div class="category-panel">
+
+        <div class="category-header">
+            Product
+        </div>
+
+        @foreach (var menuHeader in Model.MenuHeader)
+        {
+            <div class="category-item filtermenuheader" data-filter-menuheader-id="@menuHeader.MenuHeaderId">@menuHeader.Title @* (@menuHeader.ItemCount) *@</div> 
+        }
+
+    </div>
+
+    <!-- MIDDLE MENU -->
+    <div class="menu-panel">
+
+        <div class="menu-header">
+            <div>🍴 Menu List</div>
+            <input type="text" id="menuSearch" placeholder="Search Menu"
+                   style="padding:5px; width:200px;" />
+        </div>
+
+        <!-- 🔥 THIS IS IMPORTANT -->
+       
+        <div id="menuContainer">
+            @foreach (var header in Model.MenuTree.Headers)
+            {
+                <div class="menu-section-title">
+                    @header.Title (@header.Menus.Count)
+                </div>
+
+                <div class="menu-grid">
+                    @foreach (var menu in header.Menus)
+                    {
+                        var hasOptions = (menu.Variations is not null && menu.Variations.Count > 0)
+                            || (menu.Addons is not null && menu.Addons.Count > 0);
+
+                        <div class="menu-card">
+                            <div class="imageSection">
+                                @if (!string.IsNullOrEmpty(menu.ImagePath))
+                                {
+                                    <img src="@menu.ImagePath" style="width:80px;height:80px;" />
+                                }
+                            </div>
+                            <div class="menu-title">@menu.Name</div>
+
+                            @if (hasOptions)
+                            {
+                                @if (menu.Variations is not null && menu.Variations.Count > 0)
+                                {
+                                    var prices = menu.Variations.Select(x => x.Price).ToList();
+                                    decimal min = prices.Min();
+                                    decimal max = prices.Max();
+
+                                    <div class="menu-price">
+                                        Rs @min - Rs @max
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="menu-price">
+                                        Rs @menu.Price
+                                    </div>
+                                }
+
+                                <div class="customize-order-div">
+                                    <button class="btn-customizee btn-variationandaddon-customize"
+                                            data-menuid="@menu.MenuId"
+                                            data-menuheader-id="@menu.MenuHeaderId"
+                                            data-id="@menu.MenuId"
+                                            data-name="@menu.Name"
+                                            data-price="@menu.Price">
+                                        Choose Options
+                                    </button>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="menu-price">
+                                    Rs @menu.Price
+                                </div>
+
+                                <div class="addorder2Cart-div"
+                                     id="addorder2Cart-div-@menu.MenuId">
+                                    <button class="btn-customize"
+                                            data-menuheader-id="@menu.MenuHeaderId"
+                                            data-menuid="@menu.MenuId"
+                                            data-id="@menu.MenuId"
+                                            data-name="@menu.Name"
+                                            data-price="@menu.Price">
+                                        Customize & Add New
+                                    </button>
+                                    <button class="btn-add add-to-cart-btn"
+                                            data-id="@menu.MenuId"
+                                            data-name="@menu.Name"
+                                            data-price="@menu.Price"
+                                            id="cart-btn-@menu.MenuId">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+
+    </div>
+
+    <!-- RIGHT CART -->
+    <div class="cart-panel">
+
+        <div class="cart-header">
+            🛒 Cart Items
+        </div>
+
+        @*Customize Menu*@
+        <div class="customize-menu-card"></div>
+
+        <!--  Used to Display Menuvariations and Menu Addons -->
+        <div id="menuDrawerContainer"></div>
+
+        <!-- 🔥 CART ITEMS -->
+        <div class="cart-items" id="cartItems">
+            @if (Model is not null && Model.ordersDtos is not null && Model.ordersDtos.ModifyOrderDto.OrderDetails != null && Model.ordersDtos.ModifyOrderDto.OrderDetails.Any())
+            {
+                @foreach (var item in Model.ordersDtos.ModifyOrderDto.OrderDetails)
+                {
+                    <div class="cart-item"
+                         data-orderdetail-id="@item.OrdersDetailId"
+                         data-menu-id="@item.MenuId">
+
+                        <div class="cart-item-header">
+                            <div class="menu-name">@item.MenuName</div>
+                            <div class="item-total">
+                                Rs @item.OrdersTotalAmount.ToString("0.00")
+                                @* Rs @Math.Round(item.OrdersTotalAmount / 1.13m, 2) *@
+                            </div>
+                        </div>
+
+                        <div class="option-group">
+
+                            @foreach (var variation in Model.ordersDtos.ModifyOrderDto.Variations
+                               .Where(x => x.OrdersDetailId == item.OrdersDetailId))
+                            {
+                                <span class="option-badge variation">
+                                    @variation.MenuVariationName (+Rs @variation.VariationPrice)
+                                </span>
+                            }
+
+                            @foreach (var addon in Model.ordersDtos.ModifyOrderDto.Addons
+                               .Where(x => x.OrdersDetailId == item.OrdersDetailId))
+                            {
+                                <span class="option-badge addon">
+                                    @addon.MenuAddonName (+Rs @addon.AddonPrice)
+                                </span>
+                            }
+
+                            @foreach (var topping in Model.ordersDtos.ModifyOrderDto.Toppings
+                               .Where(x => x.OrdersDetailId == item.OrdersDetailId))
+                            {
+                                <span class="option-badge topping">
+                                    @topping.ToppingName (+Rs @topping.ToppingPrice)
+                                </span>
+                            }
+
+                        </div>
+
+                        <div class="cart-footer">
+                            <div class="qty">
+                                Qty: @item.Quantity
+                            </div>
+
+                            <div class="unit-price">
+                                Unit Price: Rs @item.UnitPrice.ToString("0.00")
+                            </div>
+                        </div>
+
+                    </div>
+                }
+            }
+        </div>
+
+  
+        <!-- 🔥 CART FOOTER -->
+        @if (Model.ordersDtos is not null && Model.ordersDtos.ModifyOrderDto.Order is not null)
+        {
+            <div class="cart-summary">
+
+                <div class="summary-row">
+                    <span>Sub Total</span>
+                    <strong>Rs <span id="subTotal">@Model.ordersDtos.ModifyOrderDto.Order.OrdersNetAmount</span></strong>
+                </div>
+
+                <div class="summary-row discountdiv">
+                    <span>Discount</span>
+                    <strong class="text-danger">
+                        Rs <span id="orderedDiscount">@Model.ordersDtos.ModifyOrderDto.Order.OrdersDiscountAmount</span>
+                    </strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Total After Discount</span>
+                    <strong>
+                        @{
+                            decimal OrdersNetAmount = Model.ordersDtos.ModifyOrderDto.Order.OrdersNetAmount;
+                            decimal OrdersDiscAmount = Model.ordersDtos.ModifyOrderDto.Order.OrdersDiscountAmount;
+                            decimal totalAfterDisc = (OrdersNetAmount - OrdersDiscAmount);
+                        }
+                        Rs <span id="totalAfterDiscount">@totalAfterDisc</span>
+                    </strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Service Charge (13%)</span>
+                    <strong>
+                        Rs <span id="serviceCharge">@Model.ordersDtos.ModifyOrderDto.Order.OrdersTaxAmount</span>
+                    </strong>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row grand-total">
+                    <span>Grand Total</span>
+                    <strong>
+                        Rs <span id="grandTotal">@Model.ordersDtos.ModifyOrderDto.Order.OrdersTotalAmount</span>
+                    </strong>
+                </div>
+
+            </div>
+
+            <div class="order-form">
+
+                <div class="form-group-custom">
+                    <label>Order Remarks</label>
+                    <input id="orderRemarks"
+                           class="form-control"
+                           type="text"
+                           asp-for="@Model.ordersDtos.ModifyOrderDto.Order.Notes"
+                           placeholder="Enter remarks..." />
+                </div>
+
+                <div class="form-group-custom">
+                    <label>No. of Customers</label>
+                    <input id="noOfCustomers"
+                           asp-for="@Model.ordersDtos.ModifyOrderDto.Order.Pax"
+                           class="form-control"
+                           type="number"
+                           min="1"
+                           placeholder="Customer count" />
+                </div>
+
+                <div class="form-group-custom">
+                    <label>Select Table</label>
+                    <select asp-for="ordersDtos.ModifyOrderDto.Order.TableId"
+                            asp-items="ViewBag.tableLists"
+                            class="form-select"
+                            id="selectTable">
+                    </select>
+                </div>
+
+                <div class="order-field">
+                    <label for="selectOrderType">Order Type</label>
+                    <select asp-items="ViewBag.OrderTypeLists" id="selectOrderType"></select>
+                </div>
+
+            </div>
+
+            <button class="btn-confirm-order" id="update-order">
+                Confirm Order
+            </button>
+        }
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/common/site-helper.js"></script>
+    <script src="~/js/common/ajax-helper.js"></script>
+    <script>
+        let existingOrderDetails = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+                Model.ordersDtos?.ModifyOrderDto.OrderDetails
+                ));
+
+        let existingVariations = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+                Model.ordersDtos?.ModifyOrderDto.Variations
+                ));
+
+        let existingAddons = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+                Model.ordersDtos?.ModifyOrderDto.Addons
+                ));
+
+        let existingToppings = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+                Model.ordersDtos?.ModifyOrderDto.Toppings
+                ));
+    </script>
+    <script src="~/js/Order/order-update-ui.js"></script>
+    <script src="~/js/Order/order-update.js"></script>
+    <script src="~/js/order/menu-variation-addon-update-get.js"></script>
+    <script src="~/js/Order/menu-order-update-get.js"></script>
+
+
+}

@@ -1,0 +1,788 @@
+﻿@using RestaurantManagementSystem.Web.Helpers
+@model OrderListResponseDto
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Order List</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+            body {
+                background: var(--surface-2);
+                font-family: Arial;
+            }
+
+            .top-bar {
+                background: linear-gradient(90deg, var(--primary), var(--primary));
+                color: white;
+                padding: 15px;
+                border-radius: 10px 10px 0 0;
+            }
+
+            .card-box {
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                overflow: hidden;
+                background: var(--surface);
+            }
+
+            .order-card {
+                border: 1px solid var(--border);
+                border-radius: 10px;
+                padding: 10px;
+                margin-bottom: 10px;
+                cursor: pointer;
+            }
+
+                .order-card.active {
+                    border: 2px solid var(--primary);
+                }
+
+            .order-header {
+                background: var(--primary);
+                color: white;
+                padding: 8px;
+                border-radius: 8px 8px 0 0;
+                display: flex;
+                justify-content: space-between;
+            }
+
+            .badge-soft {
+                background: var(--border);
+                color: var(--primary);
+                padding: 3px 8px;
+                border-radius: 20px;
+                font-size: 12px;
+            }
+
+            .status-confirmed {
+                background: var(--surface-2);
+                color: var(--primary);
+                font-size: 12px;
+                padding: 2px 8px;
+                border-radius: 20px;
+            }
+
+            .status-delivered {
+                background: var(--surface-2);
+                color: var(--success);
+                font-size: 12px;
+                padding: 2px 8px;
+                border-radius: 20px;
+            }
+
+            .right-panel {
+                background: var(--surface-2);
+                border-radius: 10px;
+                padding: 15px;
+            }
+
+            .search-box input {
+                border-radius: 10px;
+                padding-left: 35px;
+            }
+
+            .btn-orange {
+                background: var(--primary);
+                color: white;
+                border: none;
+            }
+
+                .btn-orange:hover {
+                    background: var(--primary);
+                }
+
+            #global-loader {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                width: 100%;
+                height: 100%;
+                background: rgba(255,255,255,0.7);
+                z-index: 99999;
+                display: none;
+                justify-content: center;
+                align-items: center;
+                backdrop-filter: blur(2px);
+            }
+
+            /* Payment Options Css */
+            .payment-summary {
+                font-size: 14px;
+            }
+
+            .payment-calculation .row {
+                color: var(--text-muted);
+            }
+
+            .payment-summary .form-select,
+            .payment-summary .form-control {
+                border-radius: 8px;
+            }
+
+            .payment-summary .btn-primary {
+                background: var(--primary);
+                border-color: var(--primary);
+            }
+
+                .payment-summary .btn-primary:hover {
+                    background: var(--primary);
+                    border-color: var(--primary);
+                }
+
+            .payment-summary .text-primary {
+                color: var(--primary) !important;
+            }
+
+            .payment-checkout-text {
+                font-size: 20px;
+            }
+
+            .payment-calculation {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                padding: 16px;
+                background: var(--surface-2);
+                border-radius: 8px;
+                font-size: 14px;
+            }
+
+                .payment-calculation span {
+                    display: flex;
+                    justify-content: space-between;
+                    padding: 6px 0;
+                    border-bottom: 1px solid var(--border);
+                }
+
+                    .payment-calculation span:last-child {
+                        border-bottom: none;
+                        font-weight: 700;
+                        font-size: 16px;
+                        padding-top: 12px;
+                        border-top: 2px solid var(--border);
+                        margin-top: 4px;
+                    }
+
+                    .payment-calculation span::before {
+                        color: var(--text-muted);
+                    }
+
+            #modal-subtotal::before {
+                content: "Subtotal:";
+            }
+
+            #modal-discount::before {
+                content: "Discount:";
+                color: var(--danger);
+            }
+
+            #modal-tax::before {
+                content: "Tax:";
+            }
+
+            #modal-total::before {
+                content: "Total:";
+            }
+
+              .right-content {
+                padding: 14px;
+                flex: 1;
+                overflow-y: auto;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .menu-search {
+                position: relative;
+                margin-bottom: 18px;
+            }
+
+                .menu-search input {
+                    width: 100%;
+                    border: 1px solid var(--border);
+                    border-radius: 4px;
+                    padding: 12px 16px 12px 44px;
+                    background: var(--surface-2);
+                }
+
+                .menu-search i {
+                    position: absolute;
+                    top: 50%;
+                    left: 16px;
+                    transform: translateY(-50%);
+                    color: var(--text-muted);
+                }
+
+            .order-list {
+                width: 100%;
+                border-collapse: collapse;
+            }
+
+                .order-list th, .order-list td {
+                    padding: 12px 6px;
+                    border-bottom: 1px solid var(--border);
+                    vertical-align: top;
+                }
+
+            .status {
+                display: inline-block;
+                padding: 4px 10px;
+                border-radius: 999px;
+                color: #fff;
+                font-size: 12px;
+                font-weight: 700;
+                margin-left: 6px;
+            }
+
+            .confirmed {
+                background: var(--primary);
+            }
+
+            .delivered {
+                background: var(--success);
+            }
+
+            .summary {
+                margin-top: 14px;
+                font-size: 15px;
+                color: var(--text-muted);
+            }
+
+                .summary .rowline {
+                    display: flex;
+                    justify-content: space-between;
+                    padding: 4px 0;
+                }
+
+            .grand {
+                color: var(--primary);
+                font-weight: 700;
+                font-size: 18px;
+            }
+
+            .pay-area {
+                display: flex;
+                gap: 18px;
+                margin-top: auto;
+                padding-top: 15px;
+                position: sticky;
+                bottom: 0;
+                background: var(--surface-2);
+            }
+
+            .pay-btn, .add-btn {
+                flex: 1;
+                padding: 14px 0;
+                font-size: 20px;
+                border-radius: 4px;
+                font-weight: 700;
+                border: 1px solid var(--primary);
+            }
+
+            .pay-btn {
+                background: var(--success);
+                color: #fff;
+                border-color: var(--success);
+            }
+
+            .add-btn {
+                background: transparent;
+                color: var(--primary);
+            }
+
+            .menu-search {
+                position: relative;
+                margin-bottom: 10px;
+            }
+
+            #filterPosMenu {
+                width: 100%;
+                padding: 10px 40px 10px 35px;
+            }
+
+            .menu-search .fa-magnifying-glass {
+                position: absolute;
+                left: 12px;
+                top: 12px;
+                color: var(--primary);
+            }
+
+            #clearSearch {
+                position: absolute;
+                right: 10px;
+                top: 8px;
+                border: none;
+                background: transparent;
+                cursor: pointer;
+                color: var(--primary);
+                font-size: 18px;
+            }
+
+            .search-results-container {
+                margin-top: 10px;
+            }
+
+            .menu-card {
+                display: flex;
+                align-items: center;
+                background: var(--surface);
+                border-radius: 6px;
+                padding: 10px;
+                margin-bottom: 10px;
+                box-shadow: 0 1px 4px rgba(0,0,0,.15);
+            }
+
+                .menu-card img {
+                    width: 60px;
+                    height: 60px;
+                    object-fit: cover;
+                    border: 1px solid var(--border);
+                    border-radius: 4px;
+                    margin-right: 10px;
+                }
+
+            .menu-info {
+                flex: 1;
+            }
+
+            .menu-name {
+                font-weight: 600;
+                font-size: 16px;
+                margin-bottom: 5px;
+            }
+
+            .menu-price {
+                color: var(--primary);
+                font-weight: 600;
+            }
+
+            .no-data {
+                text-align: center;
+                padding: 15px;
+                color: var(--text-muted);
+            }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container-fluid p-3">
+        <input type="hidden" id="OrderBillId" value="@(Model?.OrderCalculation?.OrdersId ?? 0)" />
+        <partial id="OrderDetailUpdateModal" name="_OrderDetailCancelModal" />
+
+        <partial id="OrderReturnOrComplimentaryModal" name="_OrderReturnOrComplimentaryModal" />
+
+        <div class="row g-3">
+
+            <!-- LEFT PANEL -->
+            <div class="col-md-7">
+
+                <div class="top-bar d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-0">Order List</h5>
+                        <small>List of orders in your Restaurant</small>
+                    </div>
+                    <div class="d-flex gap-3">
+                        <div>OFFLINE</div>
+                        <div>Refresh</div>
+                        <div>Take Order</div>
+                    </div>
+                </div>
+
+                <div class="card-box p-3">
+
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div>
+                            <span class="text-danger fw-bold">Ongoing</span>
+                            <span class="badge bg-danger rounded-pill">2</span>
+                            &nbsp;&nbsp;
+                            <span class="text-success fw-bold">Completed</span>
+                        </div>
+
+                        <div class="search-box">
+                            <input type="text" class="form-control" placeholder="Search by Id, Name, Table" />
+                        </div>
+                    </div>
+
+                    <div class="alert alert-danger text-center">
+                        Your print service seems to be OFF.
+                    </div>
+
+                    @if (Model?.Orders?.Any() == true)
+                    {
+                        foreach (var order in Model.Orders)
+                        {
+                            @if (order is not null)
+                            {
+                                <div id="orderDetail_@order.OrdersId"
+                                     data-id="@order.OrdersId"
+                                     class="order-card active pos-order-info" data-pos-order-id="@order?.OrdersId">
+
+                                    <div class="order-header">
+                                        <div>@order.TableName</div>
+                                        <div>⋮</div>
+                                    </div>
+
+                                    <div class="p-2">
+                                        <div class="d-flex justify-content-between">
+                                            <div><b>Serial No:</b> @(order.OrderNo ?? "N/A")</div>
+                                            <div class="text-warning fw-bold">Rs @order.TotalAmount</div>
+                                        </div>
+
+                                        <div><small>Ordered By: Demo User</small></div>
+
+                                        <div class="mt-1">
+                                            <small>Total Items:</small>
+                                            <span class="badge-soft">@order.TotalItems</span>
+                                        </div>
+
+                                        <div class="mt-2" style="color:#d79b22;">
+                                            @(
+                                                                            Model?.Order?.OrderDate != default(DateTime)
+                                                                            ? DateTimeHelper.ToRelativeTime(@order.OrderDate)
+                                                                            : "N/A"
+                                                            )
+                                        </div>
+
+                                    </div>
+                                </div>
+                            }
+                        }
+                    }
+
+                 
+
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL -->
+            <div class="col-md-5">
+
+                <div class="top-bar d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="mb-0">
+                             <div><i class="fa-solid fa-cart-shopping me-2"></i> Serial No #<span id="pos-display-order-no">@(Model?.Order?.OrderNo ?? "N/A")</span> - Dine In - <span id="pos-display-table-name">@(Model?.Order?.TableName ?? "N/A")</span></div>
+                        </h6>
+                        <small>List of ordered items</small>
+                    </div>
+                    <div>Refresh</div>
+                </div>
+
+                <div class="right-panel">
+
+                    <div class="menu-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input type="text"
+                           placeholder="Search Menu"
+                           id="filterPosMenu" />
+
+                    <button type="button" id="clearSearch" style="display:none;">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Search Result Container -->
+                <div id="menuSearchResults" class="search-results-container"></div>
+                <div class="row">
+                     <table class="order-list">
+                    <thead>
+                        <tr>
+                            <th style="width:34px;"><input type="checkbox" style="width:22px;height:22px;" /></th>
+                            <th>Item</th>
+                            <th style="width:50px;">Qty</th>
+                            <th style="width:110px;">Amt (Rs)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="current-order-detail">
+                        @if (Model?.ModifyOrderDto?.OrderDetails?.Any() == true)
+                        {
+                            foreach (var orderDetail in Model.ModifyOrderDto.OrderDetails)
+                            {
+                                var variations = Model.ModifyOrderDto.Variations?
+                                    .Where(x => x.OrdersDetailId == orderDetail.OrdersDetailId)
+                                    .ToList();
+
+                                var addons = Model.ModifyOrderDto.Addons?
+                                    .Where(x => x.OrdersDetailId == orderDetail.OrdersDetailId)
+                                    .ToList();
+
+                                var toppings = Model.ModifyOrderDto.Toppings?
+                                    .Where(x => x.OrdersDetailId == orderDetail.OrdersDetailId)
+                                    .ToList();
+
+                                <tr class="col-md-4 pos-order-row" data-order-detail-id="@orderDetail.OrdersDetailId">
+                                    <td>
+                                        <input type="checkbox"
+                                               style="width:22px;height:22px;" />
+                                    </td>
+
+                                    <td>
+                                        <div>
+                                            <strong>@orderDetail.MenuName</strong>
+                                            <span class="status confirmed">Confirmed</span>
+                                        </div>
+
+                                        <div style="color:#7f7f7f;">
+                                            Qty : @orderDetail.Quantity
+                                        </div>
+
+                                        @* Variations *@
+                                        @if (variations?.Any() == true)
+                                        {
+                                            foreach (var variation in variations)
+                                            {
+                                                <div class="text-primary ms-3">
+                                                    <i class="fa-solid fa-circle-dot"></i>
+                                                    Variation :
+                                                    @variation.MenuVariationName
+                                                </div>
+                                            }
+                                        }
+
+                                        @* Addons *@
+                                        @if (addons?.Any() == true)
+                                        {
+                                            foreach (var addon in addons)
+                                            {
+                                                <div class="text-success ms-3">
+                                                    <i class="fa-solid fa-plus"></i>
+                                                    Addon :
+                                                    @addon.MenuAddonName
+                                                </div>
+                                            }
+                                        }
+
+                                        @* Toppings *@
+                                        @if (toppings?.Any() == true)
+                                        {
+                                            foreach (var topping in toppings)
+                                            {
+                                                <div class="text-warning ms-3">
+                                                    <i class="fa-solid fa-pizza-slice"></i>
+                                                    Topping :
+                                                    @topping.ToppingName
+                                                </div>
+                                            }
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @orderDetail.Quantity
+                                    </td>
+
+                                    <td>
+                                        @orderDetail.OrdersTotalAmount
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+                </div>
+
+                    <!-- BILL SUMMARY -->
+                    <div class="mt-3" id="bill-summary-container">
+
+                        @if (Model is not null && Model.OrderCalculation is not null)
+                        {
+                            <div class="d-flex justify-content-between">
+                                <span>Sub Total</span>
+                                <span id="OrdersNetAmount">Rs @Model.OrderCalculation.OrdersNetAmount</span>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span>Discount</span>
+                                <span id="OrdersDiscountAmount">Rs @Model.OrderCalculation.OrdersDiscountAmount</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between">
+                                <span>Service Charge (13%)</span>
+                                <span id="OrdersTaxAmount">Rs @Model.OrderCalculation.OrdersTaxAmount</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between fw-bold">
+                                <span>Total After Service</span>
+                                <span id="OrdersTotalAmount">Rs @Model.OrderCalculation.OrdersTotalAmount</span>
+                            </div>
+                        }
+
+                    </div>
+
+                    <div class="d-flex gap-2 mt-3">
+                        @*  <button class="btn btn-success w-50">PAY BILL</button> *@
+                        <button class="paymentModalPopup btn btn-success" type="button" data-current-orderid="" data-bs-toggle="modal" data-bs-target="#paymentModal">
+                            Pay Bill
+                        </button>
+                        <button class="modify-order-redirect btn btn-orange w-50" id="modify-order" data-id="@(Model?.Order?.OrdersId ?? 0)">ADD MORE</button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="global-loader">
+
+        <div class="spinner-border text-warning"
+             style="width: 4rem; height: 4rem;"
+             role="status">
+        </div>
+
+    </div>
+
+    <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+        @Html.AntiForgeryToken()
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content payment-modal">
+                <div class="modal-header payment-header">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="payment-icon">
+                            <i class="bi bi-currency-dollar"></i>
+                        </div>
+                        <h5 class="modal-title payment-title" id="paymentModalLabel">Payment</h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body p-4">
+                    <!-- your hardcoded content here -->
+                    <div class="payment-summary">
+
+                        <div class="text-center payment-checkout-text fw-bold text-primary mb-3">
+                            You are about to check out.
+                        </div>
+
+                        <!-- Order Type -->
+                        <div class="row mb-3">
+                            <div class="col-6 text-muted">
+                                Order Type:
+                            </div>
+                            <div class="col-6 text-end text-primary fw-semibold">
+                                Dine In
+                            </div>
+                        </div>
+
+                        <!-- Calculation -->
+                        <div class="payment-calculation">
+
+                            <span id="modal-subtotal">Rs 0.00</span>
+                            <span id="modal-discount">Rs 0.00</span>
+                            <span id="modal-tax">Rs 0.00</span>
+                            <span id="modal-total">Rs 0.00</span>
+
+                        </div>
+
+                        <!-- Customer -->
+                        <div class="mt-4 mb-4">
+                            <a href="#" class="text-decoration-underline fw-semibold">
+                                Add Customer Details (For Billing)
+                                <i class="bi bi-chevron-down"></i>
+                            </a>
+                        </div>
+
+                 
+
+                        <!-- Provider & Amount -->
+                        <div class="bill-detail-items">
+
+                            <div class="row g-2 align-items-end bill-detail-item">
+                                <div class="col-md-3">
+
+                                    <label class="form-label">
+                                        Select Provider *
+                                    </label>
+
+                                    <select class="form-select payment-option" id="paymentProviderSelect"></select>
+                                </div>
+                                <div class="col-md-3 creditor-container" style="display:none;">
+                                    <label class="form-label">Select Creditor</label>
+                                    <select class="form-select creditor-provider-select">
+                                        <option value="">Select Creditor</option>
+                                    </select>
+                                </div>
+
+
+                                <div class="col-md-2">
+
+                                    <label class="form-label">
+                                        Update Amount
+                                    </label>
+
+                                    <input type="number"
+                                           min="0"
+                                           class="form-control payment-amount"
+                                           placeholder="0" />
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="form-label">
+                                        Remarks
+                                    </label>
+
+                                    <input type="text" class="form-control payment-remarks" />
+                                </div>
+                                <!-- Icons -->
+                                <div class="col-md-3">
+                                    <div class="action-buttons">
+
+                                        <button class="btn btn-success add-payment-row">
+                                            <i class="bi bi-plus"></i>
+                                        </button>
+
+                                        <button class="btn btn-danger remove-payment-row">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row g-2 align-items-end alert-danger">
+                                <p>Remaining Amount: <span id="DisplayRemainingBillAmount"></span></p>
+                            </div>
+
+                        </div>
+
+                     
+
+                        <!-- Footer -->
+                        <div class="d-flex justify-content-end gap-2 mt-4">
+
+                            <button class="btn btn-outline-danger">
+                                <i class="bi bi-x-lg"></i>
+                                Close
+                            </button>
+
+                            <button class="btn btn-success" id="btnSaveBill">
+                                Close Order
+                            </button>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+@* @await Html.PartialAsync("_PaymentModal") *@
+@section Scripts {
+    <script src="~/js/common/site-helper.js"></script>
+    <script src="~/js/common/ajax-helper.js"></script>
+    <script src="~/js/order/order-detail-get.js"></script>
+    <script src="~/js/bill/bill-create-ui.js"></script>
+    <script src="~/js/bill/bill-create.js"></script>
+    <script src="~/js/POS/pos-order-get.js"></script>
+    <script src="~/js/POS/pos-menu-get.js"></script>
+    <script>
+        window.paymentOptions = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.PaymentOptionsDto));
+    </script>
+}

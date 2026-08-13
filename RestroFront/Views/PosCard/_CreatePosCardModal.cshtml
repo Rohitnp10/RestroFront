@@ -1,0 +1,106 @@
+@model PosCardDto
+
+<style>
+    .lookup-modal { border: none; border-radius: 4px; }
+
+    .lookup-modal-header {
+        background: #003566;
+        color: white;
+        border: none;
+        padding: 18px 24px;
+    }
+
+        .lookup-modal-header h4 { font-size: 34px; font-weight: 600; margin: 0; }
+        .lookup-modal-header i { font-size: 34px; }
+
+    .lookup-modal-body { background: #f3f3f3; padding: 35px; }
+
+    .lookup-input {
+        height: 56px;
+        border-radius: 4px;
+        border: 1px solid #b8b8b8;
+        font-size: 17px;
+        background: white;
+    }
+
+        .lookup-input:focus { box-shadow: none; border-color: #003566; }
+
+    .lookup-modal-footer {
+        border-top: 1px solid #ddd;
+        background: white;
+        padding: 12px 25px;
+    }
+
+    .btn-add {
+        background: #003566;
+        color: white;
+        border: none;
+        padding: 10px 28px;
+        border-radius: 4px;
+        box-shadow: 0 3px 8px rgba(0,0,0,.18);
+    }
+
+        .btn-add:hover { background: #ef8200; color: white; }
+
+    .btn-clear {
+        border: none;
+        background: transparent;
+        color: #003566;
+        font-weight: 500;
+        margin-right: 15px;
+    }
+
+    .btn-add-lookup {
+        background: white;
+        border: none;
+        color: #003566;
+        font-weight: 500;
+        letter-spacing: 2px;
+        padding: 10px 24px;
+        border-radius: 4px;
+        box-shadow: 0 2px 8px rgba(0,0,0,.15);
+    }
+</style>
+
+<form id="CreatePosCardForm">
+    <div class="modal fade" id="addPosCardModal" tabindex="-1" aria-hidden="true">
+        @Html.AntiForgeryToken()
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content lookup-modal">
+
+                <!-- HEADER -->
+                <div class="modal-header lookup-modal-header">
+                    <div class="d-flex align-items-center">
+                        <i class="fa-regular fa-credit-card me-3"></i>
+                        <h4 class="mb-0">Add POS Card</h4>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <!-- BODY -->
+                <div class="modal-body lookup-modal-body">
+
+                    <div class="row g-4">
+                        <div class="col-md-12">
+                            <input type="text" asp-for="@Model.Name" class="form-control lookup-input" placeholder="Name *">
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mt-1">
+                        <div class="col-md-12">
+                            <textarea asp-for="@Model.Description" class="form-control lookup-input" style="height:100px;" placeholder="Description"></textarea>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- FOOTER -->
+                <div class="modal-footer lookup-modal-footer">
+                    <button class="btn-clear">CLEAR</button>
+                    <button class="btn-add" id="btnPosCardSave" type="button">ADD</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</form>

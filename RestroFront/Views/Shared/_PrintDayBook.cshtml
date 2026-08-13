@@ -1,0 +1,66 @@
+@model RestroFront.Models.DayBookPrintDto
+@{
+    Layout = null;   // IMPORTANT: no site layout/nav here - this is a standalone printable document
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Day Book Report - @Model.ReportDate.ToString("yyyy-MM-dd")</title>
+    <style>
+        /* Keep styling simple/inline - DinkToPdf's webkit engine doesn't reliably
+           load external CSS files or CDN stylesheets, so no Bootstrap here. */
+        body { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: #222; margin: 20px; }
+        h2 { margin-bottom: 2px; }
+        .sub { color: #666; margin-bottom: 16px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #999; padding: 6px 8px; }
+        th { background: #f0f0f0; text-align: left; }
+        td.num, th.num { text-align: right; }
+        .summary-table { width: 60%; margin-bottom: 16px; }
+        .summary-table td:first-child { font-weight: bold; width: 60%; }
+        @@media print {
+            .no-print { display: none; }
+            body { margin: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="no-print" onclick="window.print()" style="margin-bottom:12px;">Print</button>
+
+    <h2>Day Book Report</h2>
+    <div class="sub">Branch: @Model.BranchName &nbsp;|&nbsp; Date: @Model.ReportDate.ToString("yyyy-MM-dd") (@Model.NepaliDate)</div>
+
+    <table class="summary-table">
+        <tr><td>Opening Balance</td><td class="num">Rs @Model.OpeningBalance.ToString("N2")</td></tr>
+        <tr><td>Total Cash In</td><td class="num">Rs @Model.TotalCashIn.ToString("N2")</td></tr>
+        <tr><td>Total Cash Out</td><td class="num">Rs @Model.TotalCashOut.ToString("N2")</td></tr>
+        <tr><td>Total Credit Pay</td><td class="num">Rs @Model.TotalCreditPay.ToString("N2")</td></tr>
+        <tr><td>Closing Balance</td><td class="num">Rs @Model.ClosingBalance.ToString("N2")</td></tr>
+    </table>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Description</th>
+                <th class="num">Cash In</th>
+                <th class="num">Cash Out</th>
+                <th class="num">Credit Pay</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Details)
+            {
+                <tr>
+                    <td>@item.Particulars</td>
+                    <td class="num">@(item.CashIn > 0 ? item.CashIn.ToString("N2") : "-")</td>
+                    <td class="num">@(item.CashOut > 0 ? item.CashOut.ToString("N2") : "-")</td>
+                    <td class="num">@(item.CreditPay > 0 ? item.CreditPay.ToString("N2") : "-")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</body>
+</html>

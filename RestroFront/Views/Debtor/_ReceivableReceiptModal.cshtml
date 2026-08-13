@@ -1,0 +1,259 @@
+﻿<style>
+    .payment-summary {
+        font-size: 14px;
+    }
+
+    .payment-calculation .row {
+        color: var(--text-muted);
+    }
+
+    .payment-summary .form-select,
+    .payment-summary .form-control {
+        border-radius: 8px;
+    }
+
+    .payment-summary .btn-primary {
+        background: var(--primary);
+        border-color: var(--primary);
+    }
+
+        .payment-summary .btn-primary:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+    .payment-summary .text-primary {
+        color: var(--primary) !important;
+    }
+
+    .payment-checkout-text {
+        font-size: 20px;
+    }
+</style>
+
+<div class="modal fade"
+     id="ReceivableDebtorPaymentModal"
+     tabindex="-1"
+     aria-labelledby="ReceivableDebtorPaymentModalLabel"
+     aria-hidden="true">
+
+    <input type="hidden"
+           id="MapSelectedReceivableDebtorId" />
+
+    <input type="hidden"
+           id="MapDebtorDueAmount" />
+
+    @Html.AntiForgeryToken()
+
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+
+        <div class="modal-content payment-modal">
+
+            <div class="modal-header payment-header">
+
+                <div class="d-flex align-items-center gap-2">
+
+                    <div class="payment-icon">
+                        <i class="bi bi-currency-dollar"></i>
+                    </div>
+
+                    <h5 class="modal-title payment-title"
+                        id="paymentModalLabel">
+
+                        Payment
+
+                    </h5>
+
+                </div>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body p-4">
+
+                <div class="payment-summary">
+
+                    <div class="text-center payment-checkout-text fw-bold text-primary mb-3">
+
+                        You are about to Pay receivable Bill for <b id="ReceivableDebtorName"></b>
+
+                    </div>
+
+                   
+                    <hr />
+
+                    <!-- INPUT ROW -->
+
+                    <div class="row g-2 align-items-end">
+
+                        <div class="col-md-3">
+
+                            <label class="form-label">
+
+                                Provider
+
+                            </label>
+
+                            <select class="form-select receivable-payment-option">
+
+                                <option value="">
+                                    Select Provider
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-3 receivable-creditor-container"
+                             style="display:none;">
+
+                            <label class="form-label">
+                                Creditor
+                            </label>
+
+                            <select class="form-select receivable-creditor-provider-select">
+
+                                <option value="">
+                                    Select Creditor
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-3 receivable-epay-container"
+                             style="display:none;">
+
+                            <label class="form-label">
+                                EPay
+                            </label>
+
+                            <select class="form-select receivable-epay-provider-select">
+
+                                <option value="">
+                                    Select EPay
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-3 receivable-pos-card-container"
+                             style="display:none;">
+
+                            <label class="form-label">
+                                Pos Card
+                            </label>
+
+                            <select class="form-select receivable-pos-card-provider-select">
+
+                                <option value="">
+                                    Select Card
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-2">
+
+                            <label class="form-label">
+
+                                Amount
+
+                            </label>
+
+                            <input type="number"
+                                   step="0.01"
+                                   class="form-control receivable-payment-amount">
+
+                        </div>
+
+                        <div class="col-md-2">
+
+                            <label class="form-label">
+
+                                Remarks
+
+                            </label>
+
+                            <input type="text"
+                                   class="form-control receivable-payment-remarks">
+
+                        </div>
+
+                        <div class="col-md-2">
+
+                            <button type="button"
+                                    class="btn btn-success receivable-add-payment">
+
+                                <i class="bi bi-plus-lg"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <hr />
+
+                    <!-- ADDED PAYMENTS -->
+
+                    <div class="receivable-bill-details">
+                    </div>
+
+                    <hr />
+
+                    <!-- REMAINING -->
+
+                    <div class="d-flex justify-content-between">
+
+                        <strong>
+
+                            receivable Entered Amount
+
+                        </strong>
+
+                        <span id="DisplayreceivableTotalBillAmount"
+                              class="fw-bold text-danger">
+
+                            0.00
+
+                        </span>
+
+                    </div>
+                  
+                    <!-- FOOTER -->
+
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+
+                        <button class="btn btn-outline-danger"
+                                data-bs-dismiss="modal">
+
+                            Close
+
+                        </button>
+
+                        <button class="btn btn-success"
+                                id="btnReceivablebBillSaveBtn">
+
+                            Pay
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+

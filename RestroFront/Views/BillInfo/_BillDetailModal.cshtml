@@ -1,0 +1,121 @@
+﻿<style>
+    /* Bill Detail Modal */
+    #billDetailModal .modal-content {
+        border: none;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    #billDetailModal .modal-header.masala-header {
+        background: linear-gradient(135deg, var(--primary), var(--primary));
+        color: #fff;
+        border-bottom: none;
+        padding: 1rem 1.25rem;
+    }
+
+    #billDetailModal .modal-title {
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    #billDetailModal .modal-body {
+        padding: 1.25rem;
+        background: var(--surface-2);
+    }
+
+    #billDetailModal .table {
+        margin-bottom: 0;
+        background: var(--surface);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+        #billDetailModal .table th {
+            background: var(--surface-2);
+            color: var(--text-muted);
+            font-weight: 600;
+            width: 35%;
+            vertical-align: middle;
+        }
+
+        #billDetailModal .table td {
+            color: var(--text-muted);
+            font-weight: 500;
+            vertical-align: middle;
+        }
+
+        #billDetailModal .table tr:hover {
+            background-color: var(--surface-2);
+        }
+
+    #billDetailModal .modal-footer {
+        border-top: 1px solid var(--border);
+        background: var(--surface);
+        padding: 1rem;
+    }
+
+    #billDetailModal .btn-secondary {
+        border-radius: 8px;
+        padding: 8px 20px;
+        font-weight: 500;
+    }
+
+    /* Amount Styling */
+    #billDetailAmount {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--success);
+    }
+
+    /* Remarks */
+    #billDetailRemarks {
+        font-style: italic;
+        color: var(--text-muted);
+        word-break: break-word;
+    }
+</style>
+
+
+<!-- Modal -->
+<!-- Bill Detail Modal -->
+<div class="modal fade" id="billDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-md modal-dialog-centered">
+        <div class="modal-content">
+
+            <!-- Header -->
+            <div class="modal-header masala-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-receipt"></i>
+                    Bill Payment Detail
+                </h5>
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                </button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body">
+
+                <table class="table table-bordered align-middle">
+                    <tbody id="billDetailPaymentBody">
+                    </tbody>
+                </table>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>

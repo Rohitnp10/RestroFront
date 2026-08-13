@@ -1,0 +1,498 @@
+﻿@using RestroFront.Models.Enums
+@model OrderListResponseDto
+@{
+    ViewData["Title"] = "Orders";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pos.css" asp-append-version="true" />
+    <style>
+            /* Three-dot menu icon */
+            .pos-options-display {
+                width: 34px;
+                height: 34px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 8px;
+                cursor: pointer;
+                color: #5f6368;
+                transition: all .2s ease;
+            }
+
+                .pos-options-display:hover,
+                .pos-options-display.show {
+                    background: #eef6ff;
+                    color: #268bd3;
+                }
+
+            /* Dropdown */
+            .pos-more-menu {
+                min-width: 190px;
+                margin-top: .5rem;
+                padding: .4rem;
+                border: 1px solid #e7edf5;
+                border-radius: 12px;
+                box-shadow: 0 10px 30px rgba(0,0,0,.08);
+                background: #fff;
+                overflow: hidden;
+            }
+
+                /* Menu items */
+                .pos-more-menu .dropdown-item {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    padding: .7rem .9rem;
+                    border-radius: 8px;
+                    font-size: 14px;
+                    font-weight: 500;
+                    color: #444;
+                    transition: all .2s ease;
+                    border: none;
+                    background: transparent;
+                }
+
+                    /* Icons */
+                    .pos-more-menu .dropdown-item i {
+                        width: 18px;
+                        text-align: center;
+                        font-size: 15px;
+                        color: #268bd3;
+                    }
+
+                    /* Hover */
+                    .pos-more-menu .dropdown-item:hover {
+                        background: #f4f9ff;
+                        color: #268bd3;
+                    }
+
+                    /* Active */
+                    .pos-more-menu .dropdown-item:active {
+                        background: #268bd3;
+                        color: #fff;
+                    }
+
+                        .pos-more-menu .dropdown-item:active i {
+                            color: #fff;
+                        }
+
+                /* Individual action colors */
+                .pos-more-menu .btn-estimate i {
+                    color: #268bd3;
+                }
+
+                .pos-more-menu .btn-split i {
+                    color: #f39c12;
+                }
+
+                .pos-more-menu .btn-merge i {
+                    color: #27ae60;
+                }
+
+                .pos-more-menu .btn-table i {
+                    color: #8e44ad;
+                }
+
+                /* Optional divider */
+                .pos-more-menu .dropdown-item + .dropdown-item {
+                    margin-top: 2px;
+                }
+    </style>
+}
+
+
+    @Html.AntiForgeryToken()
+    <input type="hidden" id="POSOrderId" value="@(Model?.ModifyOrderDto?.Order.OrdersId ?? 0)" />
+    <input type="hidden" id="POSOrderNo" value="@(Model?.ModifyOrderDto?.Order.OrderNo ?? "")" />
+    <input type="hidden" id="POSTableNo" value="@(Model?.ModifyOrderDto?.Order.TableId ?? 0)" />
+    <input type="hidden" id="POSOrderType" value="@(Model?.ModifyOrderDto?.Order.OrderType ?? 0)" />
+    <input type="hidden" id="POSPaxNo" value="@(Model?.ModifyOrderDto?.Order.Pax ?? 0)" />
+
+    <div class="pos-shell">
+
+    <div class="top-bar">
+        <button id="display-all-pos-orders"
+                class="tab-btn tab-orders active">
+            <i class="fa-solid fa-clipboard-list"></i> ORDERS
+        </button>
+
+        <button id="display-in-house-orders"
+                class="tab-btn tab-dinein">
+            <i class="fa-solid fa-utensils"></i> DINE-IN
+        </button>
+
+        <button id="display-takeaway-house-orders"
+                class="tab-btn tab-takeout">
+            <i class="fa-solid fa-bag-shopping"></i> TAKEOUT
+        </button>
+    </div>
+
+    <div class="d-flex page-wrap position-relative">
+        <div class="left-panel">
+          <div class="left-scroll">
+            <div class="sub-tabs">
+                <div class="sub-tab Pos-Order-Status active" data-current-selected-pos-status="Processing">Ongoing <span class="processing-badge count-badge">@(Model?.Orders?.Count() ?? 0)</span></div>
+                <div class="sub-tab Pos-Order-Status" data-current-selected-pos-status="Completed">Completed<span class="completed-badge count-badge"></span></div>
+
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="PosSearchOrderFilter" placeholder="Search by OrderNo, Table" />
+                </div>
+            </div>
+
+            <div class="print-alert mt-3">
+                <i class="fa-solid fa-print-slash me-2"></i>
+                @* Your print service seems to be OFF. *@
+            </div>
+
+            <div class="row mt-4 g-4">
+                @if (Model is not null && Model.Order is not null && Model.Orders.Any())
+                {
+                    @if (Model is not null && Model.Orders is not null && Model.Orders.Any())
+                    {
+                        foreach (var order in Model.Orders)
+                        {
+                            <div class="col-md-4 pos-order-info" data-pos-order-id="@order?.OrdersId">
+                                <div class="order-card">
+                                            <div class="card-head">
+
+                                                <span>@(@order?.TableName ?? "N/A")</span>
+
+                                                <div class="dropdown">
+
+                                                    <i class="fa-solid fa-ellipsis-vertical pos-options-display"
+                                                       data-pos-display-itemid="@order?.OrdersId"
+                                                       data-bs-toggle="dropdown"
+                                                       aria-expanded="false"></i>
+
+                                                    <div class="dropdown-menu dropdown-menu-end pos-more-menu">
+
+                                                        <button class="dropdown-item btn-estimate"
+                                                                data-order-id="@order?.OrdersId">
+                                                            <i class="fa-solid fa-file-lines me-2"></i> ESTIMATE
+                                                        </button>
+
+                                                        <button class="dropdown-item btn-split"
+                                                                data-order-split-id="@order?.OrdersId"
+                                                                data-bs-toggle="modal"
+                                                                data-bs-target="#splitOrderTable">
+                                                            <i class="fa-solid fa-scissors me-2"></i> SPLIT
+                                                        </button>
+
+                                                        <button class="dropdown-item btn-merge"
+                                                                data-order-merge-table-id="@order?.OrdersId"
+                                                                data-bs-toggle="modal"
+                                                                data-bs-target="#mergeOrderTable">
+                                                            <i class="fa-solid fa-code-branch me-2"></i> MERGE
+                                                        </button>
+
+                                                        <button class="dropdown-item btn-table"
+                                                                data-order-shift-table-id="@order?.OrdersId"
+                                                                data-bs-toggle="modal"
+                                                                data-bs-target="#shiftOrderTable">
+                                                            <i class="fa-solid fa-table me-2"></i> TABLE
+                                                        </button>
+
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                    <div class="order-body">
+                                        <div><strong style="color:#268bd3;">Serial No: #@(@order?.OrderNo ?? "N/A")</strong> <span class="value-orange">Rs @(order?.TotalAmount ?? 0)</span></div>
+                                        <div class="mt-2">Order Name:</div>
+                                        <div>Ordered By: <span style="color:#444;">@order?.CustomerName</span></div>
+                                        <div>
+                                            Total Items:
+                                            <span class="mini-badge">@order.ProcessingItems</span>
+                                            <span class="mini-badge" style="border-color:#9ccc65;color:#7cb342;">@order.ServedItems</span>
+                                            = <span class="mini-badge" style="border-color:#f0c36d;color:#d79b22;">@order.TotalItems</span>
+                                        </div>
+                                        <div class="mt-2" style="color:#d79b22;">
+                                            @(
+                                                                            Model?.Order?.OrderDate != default(DateTime)
+                                                                            ? DateTimeHelper.ToRelativeTime(@order.OrderDate)
+                                                                            : "N/A"
+                                                            )
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                }
+
+            </div>
+          </div>
+            @if (Model?.OrderCalculation?.OrdersId != null)
+            {
+                <div class="footer-actions">
+
+                    @* Hidden modals — rendered here so their triggers below keep working *@
+                    <partial id="PaymentModal" name="_PaymentModal" />
+                    <partial id="POSSplitPaymentModal" name="_POSSplitPaymentModal" />
+                    <partial id="OrderDetailUpdateModal" name="_OrderDetailCancelModal" />
+                    <partial id="OrderReturnOrComplimentaryModal" name="_OrderReturnOrComplimentaryModal" />
+                    <partial id="OrderDiscountModal" name="_OrderDiscountModal" />
+                    <partial id="SplitOrderTable" name="_SplitOrderModal" />
+                    <partial id="MergeTableModal" name="_MergeOrderModal" />
+                    <partial id="ShiftTableModal" name="_ShiftTableModal" />
+
+                    <div class="footer-actions-bar">
+
+                        @* Primary, most-used actions stay visible *@
+                        <button id="pos-order-discount-btn" class="action-btn btn-discount" data-order-discount-id="@(Model?.OrderCalculation?.OrdersId ?? 0)" data-bs-toggle="modal" data-bs-target="#posaddDiscountModal"><i class="fa-solid fa-tag"></i> DISCOUNT</button>
+
+                            <button class="action-btn btn-print" id="btn-reprint-order" data-token-order-id="@(Model?.OrderCalculation?.OrdersId ?? 0)"><i class="fa-solid fa-print"></i> PRINT TOKEN</button>
+
+                        @* Secondary actions tucked into a tidy overflow menu *@
+                        <div class="dropdown pos-more">
+                            <button type="button" class="action-btn btn-more" data-bs-toggle="dropdown" aria-expanded="false" title="More actions">
+                                <i class="fa-solid fa-ellipsis"></i> MORE
+                            </button>
+                            <div class="dropdown-menu dropdown-menu-end pos-more-menu">
+                                    <button class="action-btn btn-estimate" data-order-id="@(Model?.ModifyOrderDto?.Order.OrdersId ?? 0)" id="btn-estimate-bill"><i class="fa-solid fa-file-lines"></i> ESTIMATE</button>
+                                <button id="pos-order-split-btn" class="action-btn btn-split" data-order-split-id="@(Model?.OrderCalculation?.OrdersId ?? 0)" data-bs-toggle="modal" data-bs-target="#splitOrderTable"><i class="fa-solid fa-scissors"></i> SPLIT</button>
+                                <button id="pos-order-merge-btn" class="action-btn btn-merge" data-order-merge-table-id="@(Model?.OrderCalculation?.OrdersId ?? 0)" data-bs-toggle="modal" data-bs-target="#mergeOrderTable"><i class="fa-solid fa-code-branch"></i> MERGE</button>
+                                <button class="action-btn btn-table" data-order-shift-table-id="@(Model?.OrderCalculation?.OrdersId ?? 0)" data-bs-toggle="modal" data-bs-target="#shiftOrderTable"><i class="fa-solid fa-table"></i> TABLE</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="right-panel">
+            <div class="right-header">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div><i class="fa-solid fa-cart-shopping me-2"></i> Serial No #<span id="pos-display-order-no">@(Model?.Order?.OrderNo ?? "N/A")</span> - Dine In - <span id="pos-display-table-name">@(Model?.Order?.TableName ?? "N/A")</span></div>
+                        <div class="small-line ms-4">List of ordered items.</div>
+                    </div>
+                    <div class="text-end">
+                        <i class="fa-solid fa-rotate me-1"></i>
+                        <div class="small-line">Refresh</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-content">
+                <div class="menu-search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input type="text"
+                           placeholder="Search Menu"
+                           id="filterPosMenu" />
+
+                    <button type="button" id="clearSearch" style="display:none;">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Search Result Container -->
+                <div id="menuSearchResults" class="search-results-container"></div>
+                <div id="menuDrawerContainer"></div>
+
+
+                <table class="order-list">
+                    <thead>
+                        <tr>
+                            <th style="width:34px;"><input type="checkbox" style="width:22px;height:22px;" class="PosOrderDetailLists" /></th>
+                            <th>Item</th>
+                            <th style="width:50px;">Qty</th>
+                            <th style="width:110px;">Amt (Rs)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="current-order-detail">
+                        @if (Model?.ModifyOrderDto?.OrderDetails?.Any() == true)
+                        {
+                            foreach (var orderDetail in Model.ModifyOrderDto.OrderDetails)
+                            {
+                                var variations = Model.ModifyOrderDto.Variations?
+                                    .Where(x => x.OrdersDetailId == orderDetail.OrdersDetailId)
+                                    .ToList();
+
+                                var addons = Model.ModifyOrderDto.Addons?
+                                    .Where(x => x.OrdersDetailId == orderDetail.OrdersDetailId)
+                                    .ToList();
+
+                                var toppings = Model.ModifyOrderDto.Toppings?
+                                    .Where(x => x.OrdersDetailId == orderDetail.OrdersDetailId)
+                                    .ToList();
+
+                                <tr class="pos-order-row-details" data-order-id="@orderDetail.OrdersId" data-order-detail-id="@orderDetail.OrdersDetailId"
+                                data-order-status-id="@orderDetail.Status" 
+                                data-order-status-name="@orderDetail.StatusName">
+                                    <td>
+                                        <input type="checkbox"
+                                               disabled="@(orderDetail.Status != OrderStatus.Processing)"
+                                               style="width:22px;height:22px;" class="orders-items" id="order-item-@orderDetail.OrdersDetailId"/>
+                                    </td>
+
+                                    <td class="pos-order-row">
+                                        <div>
+                                            <strong>@orderDetail.MenuName</strong>
+                                            <span class="status confirmed">@orderDetail.Status</span>
+                                        </div>
+
+                                        <div style="color:#7f7f7f;">
+                                            Qty : @orderDetail.Quantity
+                                        </div>
+
+                                        @* Variations *@
+                                        @if (variations?.Any() == true)
+                                        {
+                                            foreach (var variation in variations)
+                                            {
+                                                <div class="text-primary ms-3">
+                                                    <i class="fa-solid fa-circle-dot"></i>
+                                                    Variation :
+                                                    @variation.MenuVariationName
+                                                </div>
+                                            }
+                                        }
+
+                                        @* Addons *@
+                                        @if (addons?.Any() == true)
+                                        {
+                                            foreach (var addon in addons)
+                                            {
+                                                <div class="text-success ms-3">
+                                                    <i class="fa-solid fa-plus"></i>
+                                                    Addon :
+                                                    @addon.MenuAddonName
+                                                </div>
+                                            }
+                                        }
+
+                                        @* Toppings *@
+                                        @if (toppings?.Any() == true)
+                                        {
+                                            foreach (var topping in toppings)
+                                            {
+                                                <div class="text-warning ms-3">
+                                                    <i class="fa-solid fa-pizza-slice"></i>
+                                                    Topping :
+                                                    @topping.ToppingName
+                                                </div>
+                                            }
+                                        }
+                                    </td>
+
+                                    <td class="pos-order-row">
+                                        @orderDetail.Quantity
+                                    </td>
+
+                                    <td class="pos-order-row">
+                                       @*  @(ViewBag.IsMenuVatInclusive
+                                            ? Math.Round(orderDetail.OrdersTotalAmount / 1.13m, 2)
+                                            : orderDetail.OrdersTotalAmount) *@
+                                        @orderDetail.OrdersTotalAmount
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+
+                <div class="calculations-summary">
+                    @if (Model is not null && Model.OrderCalculation is not null)
+                    {
+                        <div class="d-flex justify-content-between">
+                            <span>Sub Total</span>
+                            <span id="POSOrdersNetAmount">Rs @Model.OrderCalculation.OrdersNetAmount</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span>Discount</span>
+                            <span id="POSOrdersDiscountAmount">Rs @Model.OrderCalculation.OrdersDiscountAmount</span>
+                        </div>
+                      
+                        <div class="d-flex justify-content-between">
+                            <span>Service Charge (13%)</span>
+                            <span id="POSOrdersTaxAmount">Rs @Model.OrderCalculation.OrdersTaxAmount</span>
+                        </div>
+
+                          <div class="d-flex justify-content-between">
+                            <span>Taxable</span>
+                            <span id="POSOrdersTaxableAmount">Rs @(Convert.ToDecimal(@Model.OrderCalculation.OrdersNetAmount - Convert.ToDecimal(@Model.OrderCalculation.OrdersDiscountAmount)))</span>
+                        </div>
+
+
+                        <div class="d-flex justify-content-between fw-bold">
+                            <span>Total</span>
+                            <span id="POSOrdersTotalAmount">Rs @(Model.OrderCalculation.OrdersTotalAmount)</span>
+                        </div>
+                    }
+                </div>
+
+                <div class="pay-area">
+                    <button id="Pos-pay-bill-popup-btn" data-bill-page="pos" class="pay-btn" value="@(Model?.ModifyOrderDto?.Order.OrdersId ?? 0)" data-bs-toggle="modal" data-bs-target="#PaymentModal">PAY BILL</button>
+                    <button class="add-btn" value="@(Model?.ModifyOrderDto?.Order.OrdersId ?? 0)" id="Pos-add-more-order-btn">ADD MORE</button>
+                    <button class="add-deliver-items-btn" id="update-items-status">DELIVER ITEMS</button>
+                    <button class="add-pos-order-items" id="update-pos-order-items">UPDATE ORDER</button>
+                </div>
+
+            </div>
+        </div>
+
+
+    </div>
+
+    </div>
+
+@section Scripts {
+    <script src="~/js/common/ajax-helper.js"></script>
+    <script src="~/js/common/site-helper.js"></script>
+    <script src="~/js/shifttable/shifttable-get.js"></script>
+    <script src="~/js/shifttable/shifttable-create.js"></script>
+    <script src="~/js/mergetable/mergetable-get.js"></script>
+    <script src="~/js/mergetable/mergetable-create.js"></script>
+    <script src="~/js/splitorder/splitorder-get.js"></script>
+    <script src="~/js/splitorder/splitorder-create.js"></script>
+    <script src="~/js/orderdiscount/orderdiscount-get.js"></script>
+    <script src="~/js/orderdiscount/orderdiscount-create.js"></script>
+    <script src="~/js/POS/pos-order-get.js"></script>
+    <script src="~/js/POS/pos-order-ui.js"></script>
+    <script src="~/js/POS/pos-order-update-detail.js"></script>
+    <script src="~/js/orderreturn/order-return-create.js"></script>
+    <script src="~/js/orderreturn/order-complimentary-create.js"></script>
+    <script>
+        let existingOrderDetails = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+                Model.ModifyOrderDto?.OrderDetails
+                ));
+
+        let existingVariations = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+                Model.ModifyOrderDto?.Variations
+                ));
+
+        let existingAddons = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+                Model.ModifyOrderDto?.Addons
+                ));
+
+        let existingToppings = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+                Model.ModifyOrderDto?.Toppings
+                ));
+    </script>
+    <script src="~/js/POS/pos-menu-get.js"></script>
+    <script src="~/js/pos/pos-menu-variation-addon-get.js"></script>
+    <script src="~/js/pos/pos-order-cart-update.js"></script>
+    <script src="~/js/posbillpayment/pos-bill-create-ui.js"></script>
+    <script src="~/js/bill/bill-create.js"></script>
+    <script src="~/js/posbillpayment/pos-split-bill-create.js"></script>
+    <script src="~/js/posbillpayment/pos-split-bill-createpos-ui.js"></script>
+    <script src="~/js/order/order-filter.js"></script>
+    <script src="~/js/ordercancellation/ordercancel-create.js"></script>
+    <script>
+        let currentSelectedOrderId = @(Model?.ModifyOrderDto?.Order?.OrdersId ?? 0);
+
+        $(document).ready(function () {
+
+        if (currentSelectedOrderId > 0) {
+        HighlightSelectedOrder(currentSelectedOrderId);
+        }
+
+        });
+    </script>
+}

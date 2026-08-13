@@ -1,0 +1,1164 @@
+﻿@model AddOrderViewModel
+@{
+    ViewData["Title"] = "Order POS";
+}
+
+<style>
+    .pos-container {
+        display: flex;
+        height: 100vh;
+        background: var(--surface-2);
+    }
+
+    /* LEFT PANEL */
+    .category-panel {
+        width: 20%;
+        background: var(--surface);
+        border-right: 1px solid var(--border);
+        overflow-y: auto;
+    }
+
+    .category-header {
+        background: var(--primary);
+        color: white;
+        padding: 15px;
+        font-weight: bold;
+        font-size: 18px;
+    }
+
+    .category-item {
+        padding: 12px 15px;
+        border-bottom: 1px solid var(--border);
+        cursor: pointer;
+    }
+
+        .category-item:hover {
+            background: var(--surface-2);
+        }
+
+    /* MIDDLE PANEL */
+    .menu-panel {
+        width: 55%;
+        padding: 10px;
+        overflow-y: auto;
+    }
+
+    .menu-header {
+        background: var(--primary);
+        color: white;
+        padding: 12px;
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .menu-section-title {
+        background: var(--primary);
+        color: white;
+        padding: 8px 12px;
+        margin-top: 10px;
+        border-radius: 5px;
+    }
+
+    .menu-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin-top: 10px;
+    }
+
+    .menu-card {
+        background: var(--surface);
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .menu-title {
+        font-weight: bold;
+        font-size: 16px;
+    }
+
+    .menu-price {
+        color: var(--primary);
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .btn-customize {
+        width: 100%;
+        border: 1px solid var(--text);
+        padding: 5px;
+        margin-bottom: 8px;
+        background: var(--surface);
+        cursor: pointer;
+    }
+
+    .btn-add {
+        width: 100%;
+        background: var(--primary);
+        color: white;
+        padding: 8px;
+        border: none;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+
+    /* RIGHT CART PANEL */
+    .cart-panel {
+        width: 25%;
+        background: var(--surface);
+        border-left: 1px solid var(--border);
+    }
+
+    .cart-header {
+        background: var(--primary);
+        color: white;
+        padding: 15px;
+        font-weight: bold;
+    }
+
+    .cart-body {
+        text-align: center;
+        padding: 40px;
+        color: var(--text-muted);
+    }
+
+    .cart-item {
+        padding: 10px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .cart-item-name {
+        font-weight: bold;
+    }
+
+    .cart-item-price {
+        color: var(--primary);
+        font-size: 14px;
+    }
+
+    .qty-box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 8px;
+    }
+
+    .qty-btn {
+        width: 30px;
+        height: 30px;
+        border: none;
+        background: var(--primary);
+        color: white;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    .qty-input {
+        width: 40px;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    .remove-cart-item {
+        color: red;
+        cursor: pointer;
+        font-size: 13px;
+    }
+
+    .order-info-wrapper {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        background: var(--surface);
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        margin-bottom: 15px;
+    }
+
+    .order-field {
+        flex: 1;
+        min-width: 220px;
+        display: flex;
+        flex-direction: column;
+    }
+
+        .order-field label {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-muted);
+        }
+
+        .order-field input,
+        .order-field select {
+            height: 45px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0 12px;
+            font-size: 15px;
+            transition: all 0.2s ease;
+            outline: none;
+            background: var(--surface-2);
+        }
+
+            .order-field input:focus,
+            .order-field select:focus {
+                border-color: var(--primary);
+                background: var(--surface);
+                box-shadow: 0 0 0 3px rgba(255,140,0,0.15);
+            }
+
+            .order-field input::placeholder {
+                color: var(--text-muted);
+            }
+
+    .addorder2Cart-div {
+        width: 100%;
+    }
+
+    .qty-box {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 6px 10px;
+        width: 100%;
+        transition: all 0.2s ease;
+    }
+
+        .qty-box:hover {
+            border-color: var(--border);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+    .qty-btn {
+        width: 32px;
+        height: 32px;
+        border: none;
+        border-radius: 10px;
+        background: var(--surface);
+        color: var(--text);
+        font-size: 18px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+        .qty-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .qty-btn:active {
+            transform: scale(0.95);
+        }
+
+    .qty-input {
+        width: 45px;
+        height: 32px;
+        border: none;
+        background: transparent;
+        text-align: center;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text);
+    }
+
+        .qty-input:focus {
+            outline: none;
+        }
+
+    .btn-add {
+        width: 100%;
+        border: none;
+        border-radius: 14px;
+        background: linear-gradient(135deg, var(--primary), var(--primary));
+        color: white;
+        padding: 10px 14px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: all 0.25s ease;
+    }
+
+
+        .btn-add:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(13,110,253,0.25);
+        }
+
+        .btn-add:active {
+            transform: scale(0.98);
+        }
+
+    .btn-customize,.btn-customizee {
+        width: 100%;
+        border: none;
+        border-radius: 14px;
+        background: linear-gradient(120deg, var(--primary), var(--primary));
+        color: white;
+        padding: 10px 14px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: all 0.25s ease;
+    }
+
+
+        .btn-customize:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(13,110,253,0.25);
+        }
+
+        .btn-customize:active {
+            transform: scale(0.98);
+        }
+
+        .btn-customizee:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(13,110,253,0.25);
+        }
+
+        .btn-customizee:active {
+            transform: scale(0.98);
+        }
+        
+    .menu-detail-drawer {
+        width: 550px !important;
+        background: var(--surface-2);
+    }
+
+    .drawer-header {
+        background: var(--primary);
+        color: white;
+        padding: 15px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+        .drawer-header h5 {
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .drawer-header small {
+            opacity: .9;
+        }
+
+    .product-info {
+        padding: 20px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .product-image {
+        width: 100%;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+
+    .text-orange {
+        color: var(--primary);
+    }
+
+    .price-chip {
+        border: 1px solid var(--primary);
+        color: var(--primary);
+        border-radius: 8px;
+        padding: 6px 12px;
+        font-weight: 600;
+    }
+
+    .section-block {
+        padding: 18px 20px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 15px;
+    }
+
+    .required-text {
+        color: red;
+        font-size: 14px;
+        font-weight: 400;
+    }
+
+    .addon-rule {
+        font-size: 14px;
+        font-weight: 400;
+    }
+
+    .option-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+        .option-item:last-child {
+            border-bottom: none;
+        }
+
+    .price {
+        font-weight: 600;
+        color: var(--text-muted);
+    }
+
+    .drawer-footer {
+        position: sticky;
+        bottom: 0;
+        background: var(--surface);
+        padding: 15px;
+        border-top: 1px solid var(--border);
+    }
+
+    .footer-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .final-price {
+        font-size: 30px;
+        font-weight: 700;
+        color: var(--primary);
+    }
+
+    .qty-box {
+        display: flex;
+        align-items: center;
+    }
+
+    .qty-btn {
+        width: 42px;
+        height: 42px;
+        border: none;
+        background: var(--primary);
+        color: white;
+        font-size: 22px;
+        border-radius: 6px;
+    }
+
+    .qty-value {
+        width: 50px;
+        text-align: center;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .btn-orange {
+        background: var(--primary);
+        color: white;
+        border: none;
+    }
+
+        .btn-orange:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+    .customize-menu-card {
+        display: block !important;
+    }
+
+    .cart-items {
+        padding: 10px;
+        overflow-y: auto;
+    }
+
+    .cart-item {
+        background: var(--surface);
+        border-radius: 12px;
+        padding: 14px;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 10px rgba(0,0,0,.08);
+        border-left: 5px solid var(--primary);
+        transition: all .2s ease;
+    }
+
+        .cart-item:hover {
+            transform: translateY(-2px);
+        }
+
+    .cart-item-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .menu-name {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text);
+    }
+
+    .item-total {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--success);
+    }
+
+    .option-group {
+        margin-top: 8px;
+    }
+
+    .option-badge {
+        display: inline-block;
+        background: var(--surface-2);
+        border-radius: 20px;
+        padding: 4px 10px;
+        margin: 3px;
+        font-size: 12px;
+        color: var(--text-muted);
+    }
+
+        .option-badge.variation {
+            background: var(--surface-2);
+            color: var(--primary);
+        }
+
+        .option-badge.addon {
+            background: var(--surface-2);
+            color: var(--warning);
+        }
+
+        .option-badge.topping {
+            background: var(--surface-2);
+            color: var(--success);
+        }
+
+    .cart-footer {
+        margin-top: 10px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        color: var(--text-muted);
+    }
+
+    .qty {
+        font-weight: 600;
+    }
+
+    .unit-price {
+        font-weight: 600;
+    }
+
+    .cart-footer {
+        background: var(--surface);
+        border-top: 1px solid var(--border);
+        padding: 15px;
+    }
+
+    .cart-summary {
+        background: var(--surface-2);
+        border-radius: 12px;
+        padding: 15px;
+        margin-bottom: 15px;
+    }
+
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+        font-size: 15px;
+    }
+
+        .summary-row span {
+            color: var(--text-muted);
+        }
+
+        .summary-row strong {
+            color: var(--text);
+        }
+
+    .summary-divider {
+        border-top: 1px dashed var(--border);
+        margin: 12px 0;
+    }
+
+    .grand-total {
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+        .grand-total strong {
+            color: var(--success);
+        }
+
+    .order-form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .form-group-custom label {
+        display: block;
+        margin-bottom: 5px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-muted);
+    }
+
+    .form-group-custom input,
+    .form-group-custom select {
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        height: 45px;
+    }
+
+    .btn-confirm-order {
+        width: 100%;
+        margin-top: 15px;
+        border: none;
+        border-radius: 12px;
+        padding: 14px;
+        background: var(--success);
+        color: white;
+        font-size: 16px;
+        font-weight: 600;
+        transition: .2s;
+    }
+
+        .btn-confirm-order:hover {
+            background: var(--success);
+        }
+
+    .imageSection,.menu-title {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+        .menu-card img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+        }
+
+
+
+    /* Main Container Card */
+    .custom-card {
+        max-width: 450px;
+        margin: 0 auto;
+        border: none;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        background-color: var(--surface);
+        overflow: hidden;
+    }
+
+    /* Orange Header */
+    .card-header-orange {
+        background-color: var(--primary);
+        color: #ffffff;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .header-title-area {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+        .header-title-area i {
+            font-size: 1.5rem;
+        }
+
+    .header-text h5 {
+        font-size: 1rem;
+        margin: 0;
+        font-weight: 600;
+    }
+
+    .header-text p {
+        font-size: 0.75rem;
+        margin: 0;
+        opacity: 0.9;
+    }
+
+    .btn-close-white {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.1rem;
+        cursor: pointer;
+    }
+
+    /* Content Body */
+    .card-body-content {
+        padding: 16px;
+    }
+
+    .item-image {
+        width: 100%;
+        height: 75px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .item-title {
+        font-size: 1.05rem;
+        color: var(--primary);
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .price-badge {
+        border: 1px solid var(--primary);
+        color: var(--primary);
+        padding: 4px 10px;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    /* Form Controls */
+    .instruction-label {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        margin-bottom: 4px;
+        display: block;
+    }
+
+    .instruction-textarea {
+        font-size: 0.85rem;
+        resize: none;
+        border-color: var(--border);
+    }
+
+        .instruction-textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(255, 128, 0, 0.25);
+        }
+
+    .textarea-footer {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        margin-top: 2px;
+    }
+
+    /* Action Section Bottom */
+    .card-actions-area {
+        padding: 0 16px 16px 16px;
+    }
+
+    .bottom-price {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--primary);
+    }
+
+    /* Quantity Counter Selector Layout */
+    .quantity-counter {
+        display: flex;
+        align-items: center;
+        border-radius: 4px;
+        overflow: hidden;
+        height: 32px;
+    }
+
+        .quantity-counter button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            width: 32px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+            .quantity-counter button:disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+            }
+
+        .quantity-counter input {
+            width: 35px;
+            height: 100%;
+            text-align: center;
+            border: none;
+            background-color: var(--surface-2);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+    /* Action Buttons */
+    .btn-custom-close {
+        background-color: var(--danger);
+        color: white;
+        border: none;
+        font-size: 0.85rem;
+        padding: 8px 0;
+        font-weight: 500;
+    }
+
+        .btn-custom-close:hover {
+            background-color: var(--danger);
+            color: white;
+        }
+
+    .btn-custom-cart {
+        background-color: var(--primary);
+        color: white;
+        border: none;
+        font-size: 0.85rem;
+        padding: 8px 0;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+        .btn-custom-cart:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+</style>
+@Html.AntiForgeryToken()
+<input id="orderId" type="hidden" value="@Model?.ordersDtos?.ModifyOrderDto.Order.OrdersId" />
+<input id="orderNo" type="hidden" value="@Model?.ordersDtos?.ModifyOrderDto.Order.OrderNo" />
+<div class="pos-container">
+
+    <!-- LEFT CATEGORY -->
+    <div class="category-panel">
+
+        <div class="category-header">
+            Product
+        </div>
+
+        @foreach (var menuHeader in Model.MenuHeader)
+        {
+            <div class="category-item filtermenuheader" data-filter-menuheader-id="@menuHeader.MenuHeaderId">@menuHeader.Title @* (@menuHeader.ItemCount) *@</div>
+        }
+
+    </div>
+
+    <!-- MIDDLE MENU -->
+    <div class="menu-panel">
+
+        <div class="menu-header">
+            <div>🍴 Menu List</div>
+            <input type="text" id="menuSearch" placeholder="Search Menu"
+                   style="padding:5px; width:200px;" />
+        </div>
+
+        <!-- 🔥 THIS IS IMPORTANT -->
+        <div id="menuContainer">
+            @foreach (var header in Model.MenuHeader)
+            {
+                var items = Model.MenuGrouped?[header.MenuHeaderId];
+
+                <div class="menu-section-title">
+                    @header.Title (@(items?.Count() ?? 0))
+                </div>
+
+                <div class="menu-grid">
+                    @if (items != null)
+                    {
+                        foreach (var item in items)
+                        {
+                            var menuVariations = Model.Variations?
+                                .Where(x => x.MenuId == item.MenuId)
+                                .ToList();
+
+                            var menuAddons = Model.Addons?
+                                .Where(x => x.MenuId == item.MenuId)
+                                .ToList();
+
+                            var hasOptions = (menuVariations is not null && menuVariations.Any())
+                                || (menuAddons is not null && menuAddons.Any());
+
+                            <div class="menu-card">
+                                <div class="imageSection">
+                                    @if (!string.IsNullOrEmpty(item.ImagePath))
+                                    {
+                                        <img src="@item.ImagePath" style="width:80px;height:80px;" />
+                                    }
+                                </div>
+                                <div class="menu-title">@item.Name</div>
+
+                                @if (hasOptions)
+                                {
+                                    @if (menuVariations is not null && menuVariations.Any())
+                                    {
+                                        var min = menuVariations.Min(x => x.Price);
+                                        var max = menuVariations.Max(x => x.Price);
+
+                                        <div class="menu-price">
+                                            Rs @min - Rs @max
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="menu-price">
+                                            Rs @item.Price
+                                        </div>
+                                    }
+
+                                    <div class="customize-order-div">
+                                        <button class="btn-customizee btn-variationandaddon-customize"
+                                                data-menuid="@item.MenuId"
+                                                data-menuheader-id="@item.MenuHeaderId"
+                                                data-id="@item.MenuId"
+                                                data-name="@item.Name"
+                                                data-price="@item.Price">
+                                            Choose Options
+                                        </button>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="menu-price">
+                                        Rs @item.Price
+                                    </div>
+
+                                    <div class="addorder2Cart-div"
+                                         id="addorder2Cart-div-@item.MenuId">
+                                        <button class="btn-customize"
+                                                data-menuheader-id="@item.MenuHeaderId"
+                                                data-menuid="@item.MenuId"
+                                                data-id="@item.MenuId"
+                                                data-name="@item.Name"
+                                                data-price="@item.Price">
+                                            Customize & Add New
+                                        </button>
+                                        <button class="btn-add add-to-cart-btn"
+                                                data-id="@item.MenuId"
+                                                data-name="@item.Name"
+                                                data-price="@item.Price"
+                                                id="cart-btn-@item.MenuId">
+                                            Add to Cart
+                                        </button>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    }
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- RIGHT CART -->
+    <div class="cart-panel">
+
+        <div class="cart-header">
+            🛒 Cart Items
+        </div>
+
+        @*Customize Menu*@
+        <div class="customize-menu-card"></div>
+
+        <!--  Used to Display Menuvariations and Menu Addons -->
+        <div id="menuDrawerContainer"></div>
+
+        <!-- 🔥 CART ITEMS -->
+        <div class="cart-items" id="cartItems">
+            @if (Model is not null && Model.ordersDtos is not null && Model.ordersDtos.ModifyOrderDto.OrderDetails != null && Model.ordersDtos.ModifyOrderDto.OrderDetails.Any())
+            {
+                @foreach (var item in Model.ordersDtos.ModifyOrderDto.OrderDetails)
+                {
+                    <div class="cart-item"
+                         data-orderdetail-id="@item.OrdersDetailId"
+                         data-menu-id="@item.MenuId">
+
+                        <div class="cart-item-header">
+                            <div class="menu-name">@item.MenuName</div>
+                            <div class="item-total">
+                                Rs @item.OrdersTotalAmount.ToString("0.00")
+                                @* Rs @Math.Round(item.OrdersTotalAmount / 1.13m, 2) *@
+                            </div>
+                        </div>
+
+                        <div class="option-group">
+
+                            @foreach (var variation in Model.ordersDtos.ModifyOrderDto.Variations
+                               .Where(x => x.OrdersDetailId == item.OrdersDetailId))
+                            {
+                                <span class="option-badge variation">
+                                    @variation.MenuVariationName (+Rs @variation.VariationPrice)
+                                </span>
+                            }
+
+                            @foreach (var addon in Model.ordersDtos.ModifyOrderDto.Addons
+                               .Where(x => x.OrdersDetailId == item.OrdersDetailId))
+                            {
+                                <span class="option-badge addon">
+                                    @addon.MenuAddonName (+Rs @addon.AddonPrice)
+                                </span>
+                            }
+
+                            @foreach (var topping in Model.ordersDtos.ModifyOrderDto.Toppings
+                               .Where(x => x.OrdersDetailId == item.OrdersDetailId))
+                            {
+                                <span class="option-badge topping">
+                                    @topping.ToppingName (+Rs @topping.ToppingPrice)
+                                </span>
+                            }
+
+                        </div>
+
+                        <div class="cart-footer">
+                            <div class="qty">
+                                Qty: @item.Quantity
+                            </div>
+
+                            <div class="unit-price">
+                                Unit Price: Rs @item.UnitPrice.ToString("0.00")
+                            </div>
+                        </div>
+
+                    </div>
+                }
+            }
+        </div>
+
+  
+        <!-- 🔥 CART FOOTER -->
+        @if (Model.ordersDtos is not null && Model.ordersDtos.ModifyOrderDto.Order is not null)
+        {
+            <div class="cart-summary">
+
+                <div class="summary-row">
+                    <span>Sub Total</span>
+                    <strong>Rs <span id="subTotal">@Model.ordersDtos.ModifyOrderDto.Order.OrdersNetAmount</span></strong>
+                </div>
+
+                <div class="summary-row discountdiv">
+                    <span>Discount</span>
+                    <strong class="text-danger">
+                        Rs <span id="orderedDiscount">@Model.ordersDtos.ModifyOrderDto.Order.OrdersDiscountAmount</span>
+                    </strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Total After Discount</span>
+                    <strong>
+                        @{
+                            decimal OrdersNetAmount = Model.ordersDtos.ModifyOrderDto.Order.OrdersNetAmount;
+                            decimal OrdersDiscAmount = Model.ordersDtos.ModifyOrderDto.Order.OrdersDiscountAmount;
+                            decimal totalAfterDisc = (OrdersNetAmount - OrdersDiscAmount);
+                        }
+                        Rs <span id="totalAfterDiscount">@totalAfterDisc</span>
+                    </strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Service Charge (13%)</span>
+                    <strong>
+                        Rs <span id="serviceCharge">@Model.ordersDtos.ModifyOrderDto.Order.OrdersTaxAmount</span>
+                    </strong>
+                </div>
+
+                <div class="summary-divider"></div>
+
+                <div class="summary-row grand-total">
+                    <span>Grand Total</span>
+                    <strong>
+                        Rs <span id="grandTotal">@Model.ordersDtos.ModifyOrderDto.Order.OrdersTotalAmount</span>
+                    </strong>
+                </div>
+
+            </div>
+
+            <div class="order-form">
+
+                <div class="form-group-custom">
+                    <label>Order Remarks</label>
+                    <input id="orderRemarks"
+                           class="form-control"
+                           type="text"
+                           asp-for="@Model.ordersDtos.ModifyOrderDto.Order.Notes"
+                           placeholder="Enter remarks..." />
+                </div>
+
+                <div class="form-group-custom">
+                    <label>No. of Customers</label>
+                    <input id="noOfCustomers"
+                           asp-for="@Model.ordersDtos.ModifyOrderDto.Order.Pax"
+                           class="form-control"
+                           type="number"
+                           min="1"
+                           placeholder="Customer count" />
+                </div>
+
+                <div class="form-group-custom">
+                    <label>Select Table</label>
+                    <select asp-for="ordersDtos.ModifyOrderDto.Order.TableId"
+                            asp-items="ViewBag.tableLists"
+                            class="form-select"
+                            id="selectTable">
+                    </select>
+                </div>
+
+                <div class="order-field">
+                    <label for="selectOrderType">Order Type</label>
+                    <select asp-items="ViewBag.OrderTypeLists" id="selectOrderType"></select>
+                </div>
+
+            </div>
+
+            <button class="btn-confirm-order" id="update-order">
+                Confirm Order
+            </button>
+        }
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/common/site-helper.js"></script>
+    <script src="~/js/common/ajax-helper.js"></script>
+    <script>
+        let existingOrderDetails = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+                Model.ordersDtos?.ModifyOrderDto.OrderDetails
+                ));
+
+        let existingVariations = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+                Model.ordersDtos?.ModifyOrderDto.Variations
+                ));
+
+        let existingAddons = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+                Model.ordersDtos?.ModifyOrderDto.Addons
+                ));
+
+        let existingToppings = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+                Model.ordersDtos?.ModifyOrderDto.Toppings
+                ));
+    </script>
+    <script src="~/js/Order/order-update-ui.js"></script>
+    <script src="~/js/Order/order-update.js"></script>
+    <script src="~/js/order/menu-variation-addon-update-get.js"></script>
+    <script src="~/js/Order/menu-order-update-get.js"></script>
+
+
+}

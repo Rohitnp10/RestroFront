@@ -1,0 +1,1278 @@
+/* ============================================================
+   POS screen — themed to match the app shell (_Layout / Sidebar)
+   Consumes the global design tokens defined in _Layout.cshtml:
+   --surface, --surface-2, --text, --text-muted, --border,
+   --primary, --primary-strong, --primary-soft, --shadow.
+   Dark mode is inherited automatically via [data-theme="dark"].
+   ============================================================ */
+
+:root {
+    --pos-radius: 12px;
+    --pos-success: #2e9e5b;
+    --pos-success-strong: #25814a;
+    --pos-danger: #d64545;
+    --pos-warning: #c98a1e;
+    --pos-warning-soft: #fbf1dc;
+    --pos-info: #2f7fb5;
+    --pos-purple: #6f5bd0;
+    --pos-slate: #5b6b7e;
+}
+
+[data-theme="dark"] {
+    --pos-success: #3fbf75;
+    --pos-success-strong: #34a866;
+    --pos-danger: #f06a6a;
+    --pos-warning: #e8b34d;
+    --pos-warning-soft: rgba(233, 180, 77, .12);
+    --pos-info: #5aa9dd;
+    --pos-purple: #8f7ce6;
+    --pos-slate: #8090a2;
+}
+
+/* ------------------------------------------------------------
+   Shell / top bar
+   ------------------------------------------------------------ */
+/* The POS screen fills the viewport below the app header, so the two
+   panels can scroll independently instead of the whole page moving. */
+/* This page renders inside the layout's #content. Drop its padding so the
+   POS fills the viewport edge-to-edge. pos.css is only loaded on this page,
+   so this override is scoped to POS. */
+#content { padding: 0 !important; }
+
+.pos-shell {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - var(--header-h, 62px));
+    min-height: 460px;
+    overflow: hidden;
+}
+
+.top-bar {
+    flex: 0 0 auto;
+    background: var(--surface);
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-weight: 600;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 0;
+    box-shadow: none;
+    cursor: pointer;
+    transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+/* Old per-tab pastel classes collapse to the neutral base */
+.tab-orders,
+.tab-dinein,
+.tab-customer,
+.tab-takeout,
+.tab-delivery {
+    background: var(--surface-2);
+    color: var(--text-muted);
+}
+
+.tab-btn:hover {
+    color: var(--text);
+    background: var(--surface);
+    border-color: var(--primary);
+}
+
+.tab-btn.active {
+    background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+    color: #fff;
+    border-color: transparent;
+    box-shadow: var(--shadow);
+}
+
+.tab-btn.active i { color: #fff; }
+
+/* ------------------------------------------------------------
+   Page split
+   ------------------------------------------------------------ */
+.page-wrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    border: none;
+    border-radius: 0;
+    overflow: hidden;
+    background: var(--surface);
+}
+
+.left-panel {
+    width: 66%;
+    min-width: 0;
+    min-height: 0;
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+}
+
+/* Only this scrolls on the left — the action bar below stays put */
+.left-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    padding: 16px 18px;
+}
+
+.right-panel {
+    width: 34%;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* ------------------------------------------------------------
+   Sub tabs (Ongoing / Completed)
+   ------------------------------------------------------------ */
+.sub-tabs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px 22px;
+    /* Pull out to the panel edges so the sticky band covers full width,
+       then pad back in so the tabs stay visually where they were. */
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--bg);
+    margin: -16px -18px 0;
+    padding: 16px 18px 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.sub-tab {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 6px 4px;
+    position: relative;
+    cursor: pointer;
+    transition: color .15s ease;
+}
+
+.sub-tab:hover { color: var(--text); }
+
+.sub-tab.active { color: var(--primary); }
+
+.sub-tab.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -13px;
+    height: 3px;
+    background: var(--primary);
+    border-radius: 3px;
+}
+
+.count-badge {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-radius: 999px;
+    padding: 3px 11px;
+    font-weight: 700;
+    font-size: 13px;
+    margin-left: 8px;
+}
+
+/* ------------------------------------------------------------
+   Search boxes
+   ------------------------------------------------------------ */
+.search-box {
+    margin-left: auto;
+    width: min(320px, 100%);
+    max-width: 100%;
+    min-width: 0;
+    position: relative;
+    box-sizing: border-box;
+}
+
+.search-box input,
+.menu-search input {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    min-height: 42px;
+    padding: 11px 16px 11px 42px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text);
+    outline: none;
+    font-size: 13.5px;
+    transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.search-box input::placeholder,
+.menu-search input::placeholder { color: var(--text-muted); }
+
+.search-box input:hover,
+.menu-search input:hover {
+    border-color: color-mix(in srgb, var(--primary) 28%, var(--border));
+}
+
+.search-box input:focus,
+.menu-search input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+    background: var(--surface);
+}
+
+.search-box i {
+    position: absolute;
+    left: 14px;
+    top: 0;
+    bottom: 0;
+    width: 18px;
+    height: 18px;
+    margin: auto 0;
+    transform: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* ------------------------------------------------------------
+   Print alert (warning banner)
+   ------------------------------------------------------------ */
+.print-alert {
+    background: var(--pos-warning-soft);
+    color: var(--pos-warning);
+    border: 1px solid color-mix(in srgb, var(--pos-warning) 35%, transparent);
+    padding: 11px 16px;
+    border-radius: 9px;
+    margin-top: 16px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* ------------------------------------------------------------
+   Order grid — responsive, replaces Bootstrap's fixed col-md-4 so
+   cards never cramp. Also zeroes the .row gutters that caused the
+   horizontal jitter inside the padded scroll area.
+   (Container keeps its .row.mt-4.g-4 classes so the JS re-render
+   in order-filter.js still targets it.)
+   ------------------------------------------------------------ */
+.left-scroll .row.g-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 16px;
+    --bs-gutter-x: 0;
+    --bs-gutter-y: 0;
+    margin-right: 0;
+    margin-left: 0;
+}
+
+.left-scroll .row.g-4 > [class*="col-"] {
+    width: 100%;
+    max-width: 100%;
+    flex: 0 0 auto;
+    padding: 0;
+    margin: 0;
+}
+
+/* The 'No orders found' empty state spans the whole grid */
+.left-scroll .row.g-4 > .col-12 {
+    grid-column: 1 / -1;
+    color: var(--text-muted);
+}
+
+/* ------------------------------------------------------------
+   Order cards
+   ------------------------------------------------------------ */
+.order-card {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--surface);
+    min-height: 0;
+    min-width: 0;
+    box-shadow: 0 8px 22px -18px rgba(15, 23, 42, .4);
+    cursor: pointer;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.order-card:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+    box-shadow: 0 16px 30px -18px color-mix(in srgb, var(--primary) 45%, transparent);
+}
+
+.order-card:active {
+    transform: translateY(-1px);
+}
+
+.order-card .card-head {
+    background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+    color: #fff;
+    padding: 11px 14px;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: .2px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.order-card .card-head i { cursor: pointer; opacity: .9; }
+.order-card .card-head i:hover { opacity: 1; }
+
+.order-body {
+    padding: 12px 14px 14px;
+    color: var(--text-muted);
+    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* First row: serial no. on the left, amount on the right — no fragile float */
+.order-body > div:first-child {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.order-body .value-orange {
+    color: var(--primary);
+    font-weight: 700;
+    float: none;
+    white-space: nowrap;
+}
+
+/* Tame the JS-injected inline colours so they stay legible in dark mode */
+[data-theme="dark"] .order-body strong[style] { color: var(--pos-info) !important; }
+[data-theme="dark"] .order-body span[style*="#444"] { color: var(--text) !important; }
+[data-theme="dark"] .order-body div[style*="#7f7f7f"],
+[data-theme="dark"] .pos-order-row div[style*="#7f7f7f"] { color: var(--text-muted) !important; }
+
+.mini-badge {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 13px;
+    margin: 0 2px;
+}
+
+/* Clear, unmistakable selected state */
+.order-card.active-order {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft), var(--shadow);
+    transform: translateY(-2px);
+}
+
+.order-card.active-order::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--primary);
+    z-index: 1;
+}
+
+.order-card.active-order .card-head {
+    background: linear-gradient(135deg, var(--primary-strong), var(--primary));
+    color: #fff;
+}
+
+/* ------------------------------------------------------------
+   Footer actions (left panel button row)
+   ------------------------------------------------------------ */
+/* Pinned to the bottom of the left panel — never scrolls away.
+   This is the show/hide wrapper (toggled by jQuery); the inner
+   .footer-actions-bar owns the layout so the flex row survives
+   jQuery's display juggling. */
+.footer-actions {
+    flex: 0 0 auto;
+    border-top: 1px solid var(--border);
+    padding: 14px 18px;
+    background: var(--surface);
+    margin-top: auto;
+}
+
+.footer-actions-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Primary actions grow to share the width; 'More' hugs the right */
+.footer-actions-bar > .action-btn { flex: 1 1 auto; justify-content: center; }
+.footer-actions-bar > .pos-more { margin-left: auto; }
+
+.action-btn {
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 11px 18px;
+    box-shadow: 0 2px 8px rgba(20, 30, 50, .08);
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform .15s ease, filter .15s ease;
+}
+
+.action-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+
+.btn-discount { background: var(--primary); }
+.btn-print    { background: var(--pos-success); }
+.btn-estimate { background: var(--pos-info); }
+.btn-split    { background: var(--pos-slate); }
+.btn-merge    { background: var(--pos-purple); }
+.btn-table    { background: var(--primary-strong); }
+
+/* ---- 'More' overflow menu ---- */
+.pos-more { position: relative; }
+
+.btn-more {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    box-shadow: none;
+    flex: 0 0 auto !important;
+}
+.btn-more::after { display: none; } /* drop Bootstrap's caret; we use an icon */
+.btn-more:hover { border-color: var(--primary); color: var(--primary); filter: none; }
+.btn-more[aria-expanded="true"] { border-color: var(--primary); color: var(--primary); }
+
+.pos-more-menu {
+    min-width: 220px;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    background: var(--surface);
+}
+
+/* Colored action buttons become calm, left-aligned menu rows */
+.pos-more-menu .action-btn {
+    width: 100%;
+    justify-content: flex-start;
+    background: transparent !important;
+    color: var(--text) !important;
+    box-shadow: none;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin: 2px 0;
+    font-weight: 600;
+}
+.pos-more-menu .action-btn:hover { background: var(--surface-2) !important; transform: none; filter: none; }
+.pos-more-menu .action-btn i { width: 20px; text-align: center; font-size: 15px; }
+.pos-more-menu .btn-estimate i { color: var(--pos-info); }
+.pos-more-menu .btn-split i    { color: var(--pos-slate); }
+.pos-more-menu .btn-merge i    { color: var(--pos-purple); }
+.pos-more-menu .btn-table i    { color: var(--primary-strong); }
+
+/* ------------------------------------------------------------
+   Right panel — cart
+   Flex column: fixed header + fixed search + scrolling order list.
+   Avoids sticky overlap that clipped rows (e.g. "Qty : 1").
+   ------------------------------------------------------------ */
+.right-header {
+    flex: 0 0 auto;
+    background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+    color: #fff;
+    padding: 18px 16px;
+    font-weight: 650;
+    font-size: 14.5px;
+    line-height: 1.35;
+    letter-spacing: -.01em;
+}
+
+.right-header > .d-flex {
+    align-items: center !important;
+    gap: 14px;
+    width: 100%;
+}
+
+.right-header > .d-flex > div:first-child {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.right-header > .d-flex > div:first-child > div:first-child {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.right-header > .d-flex > .text-end {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    line-height: 1.15;
+    min-width: 52px;
+    padding: 2px 0;
+}
+
+.right-header .small-line {
+    font-weight: 400;
+    font-size: 12px;
+    opacity: .9;
+    margin-top: 5px;
+    line-height: 1.3;
+}
+
+.right-header .text-end .small-line {
+    margin-top: 0;
+    font-size: 11px;
+    letter-spacing: .02em;
+}
+
+.right-header .fa-rotate {
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1;
+}
+
+.right-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 14px 14px 14px;
+    overflow: hidden;
+    overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: var(--surface);
+}
+
+/* Pinned search — not sticky over scrolling rows */
+.menu-search {
+    position: relative;
+    top: auto;
+    z-index: 1;
+    flex: 0 0 auto;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+}
+
+#filterPosMenu,
+.menu-search input {
+    width: 100%;
+    height: 42px;
+    padding: 0 40px;
+    line-height: 42px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13.5px;
+    outline: none;
+}
+
+#filterPosMenu:focus,
+.menu-search input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.menu-search .fa-magnifying-glass {
+    position: absolute;
+    left: 14px;
+    top: 0;
+    bottom: 0;
+    width: 18px;
+    height: 18px;
+    margin: auto 0;
+    transform: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+#clearSearch {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 16px;
+    line-height: 1;
+}
+#clearSearch:hover { color: var(--primary); }
+
+.search-results-container {
+    flex: 0 0 auto;
+    margin-top: 0;
+    max-height: 40%;
+    overflow-y: auto;
+}
+
+#menuDrawerContainer {
+    flex: 0 0 auto;
+}
+
+/* Menu search result cards */
+.menu-card {
+    display: flex;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    transition: border-color .15s ease, transform .15s ease;
+    cursor: pointer;
+}
+.menu-card:hover { border-color: var(--primary); transform: translateY(-1px); }
+
+.menu-card img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-right: 12px;
+}
+
+.menu-info { flex: 1; }
+
+.menu-name {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 4px;
+    color: var(--text);
+}
+
+.menu-price {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.no-data {
+    text-align: center;
+    padding: 16px;
+    color: var(--text-muted);
+}
+
+/* Order list table — owns the remaining height and scrolls itself */
+.order-list {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--text);
+    flex: 1 1 auto;
+    min-height: 0;
+    display: block;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.order-list thead,
+.order-list tbody {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+}
+
+.order-list thead {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: var(--surface);
+}
+
+.order-list th {
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    background: var(--surface);
+    box-shadow: 0 1px 0 var(--border);
+    padding: 10px 8px;
+    white-space: nowrap;
+}
+
+.order-list td {
+    padding: 14px 8px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.order-list tbody tr.pos-order-row-details:hover {
+    background: color-mix(in srgb, var(--primary) 6%, transparent);
+}
+
+/* Column alignment: checkbox | item | qty | amount
+   !important overrides inline width styles in the Razor view */
+.order-list th:nth-child(1),
+.order-list td:nth-child(1) {
+    width: 40px !important;
+    text-align: center;
+    vertical-align: middle !important;
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+}
+
+.order-list th:nth-child(2),
+.order-list td:nth-child(2) {
+    width: auto !important;
+    text-align: left;
+    vertical-align: top !important;
+    padding-left: 8px !important;
+    padding-right: 10px !important;
+}
+
+.order-list th:nth-child(3),
+.order-list td:nth-child(3) {
+    width: 54px !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    font-weight: 750;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.order-list th:nth-child(4),
+.order-list td:nth-child(4) {
+    width: 88px !important;
+    text-align: right !important;
+    vertical-align: middle !important;
+    font-weight: 750;
+    font-size: 13.5px;
+    color: var(--text);
+    padding-right: 8px !important;
+    font-variant-numeric: tabular-nums;
+}
+
+.order-list th:nth-child(3) {
+    font-weight: 700 !important;
+    font-size: 11px !important;
+    color: var(--text-muted) !important;
+}
+
+.order-list th:nth-child(4) {
+    font-weight: 700 !important;
+    font-size: 11px !important;
+    color: var(--text-muted) !important;
+}
+
+.order-list input[type="checkbox"] {
+    width: 18px !important;
+    height: 18px !important;
+    margin: 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+/* Item cell content */
+.pos-order-row > div:first-child {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 2px;
+}
+
+.pos-order-row strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -.01em;
+    color: var(--text);
+}
+
+.pos-order-row div[style*="#7f7f7f"] {
+    color: var(--text-muted) !important;
+    margin-top: 6px;
+    margin-bottom: 2px;
+    font-size: 12.5px;
+    font-weight: 550;
+    line-height: 1.4;
+    padding-top: 0;
+}
+
+.pos-order-row .text-primary,
+.pos-order-row .text-success,
+.pos-order-row .text-warning {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px !important;
+    margin-left: 0 !important;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.pos-order-row .text-primary {
+    color: color-mix(in srgb, var(--primary) 85%, #fff) !important;
+}
+
+.pos-order-row .text-success {
+    color: var(--pos-success) !important;
+}
+
+.pos-order-row .text-warning {
+    color: var(--pos-warning) !important;
+}
+
+.pos-order-row .text-primary i,
+.pos-order-row .text-success i,
+.pos-order-row .text-warning i {
+    font-size: 10px;
+    width: 12px;
+    text-align: center;
+    opacity: .9;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 750;
+    letter-spacing: .02em;
+    margin-left: 0;
+    line-height: 1.2;
+}
+
+.confirmed { background: var(--pos-info); }
+.delivered { background: var(--pos-success); }
+
+/* Summary */
+.calculations-summary,
+.summary {
+    flex: 0 0 auto;
+    margin-top: 2px;
+    padding-top: 4px;
+    font-size: 13.5px;
+    color: var(--text-muted);
+}
+
+.calculations-summary > div,
+.summary .rowline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 2px;
+    gap: 12px;
+}
+
+.calculations-summary > div span:last-child,
+.summary .rowline span:last-child {
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+    font-weight: 600;
+}
+
+.calculations-summary .fw-bold {
+    color: var(--text);
+    border-top: 1px solid var(--border);
+    margin-top: 6px;
+    padding-top: 10px;
+    font-size: 15.5px;
+}
+
+.calculations-summary .fw-bold span:last-child {
+    color: var(--primary);
+    font-weight: 800;
+}
+
+.grand {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 18px;
+}
+
+/* Pay area (sticky footer of cart) */
+.pay-area {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 12px;
+    position: relative;
+    bottom: auto;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+}
+
+.pay-btn,
+.add-btn,
+.add-pos-order-items,
+.add-deliver-items-btn {
+    flex: 1 1 calc(50% - 6px);
+    min-height: 44px;
+    padding: 11px 8px;
+    font-size: 13.5px;
+    border-radius: 11px;
+    font-weight: 750;
+    letter-spacing: .02em;
+    cursor: pointer;
+    transition: transform .15s ease, filter .15s ease, background .15s ease;
+    border: 1px solid transparent;
+}
+
+.pay-btn:hover,
+.add-btn:hover,
+.add-pos-order-items:hover,
+.add-deliver-items-btn:hover { transform: translateY(-1px); filter: brightness(1.03); }
+
+.pay-btn,
+.add-pos-order-items,
+.add-deliver-items-btn {
+    background: var(--pos-success);
+    color: #fff;
+    border-color: var(--pos-success);
+}
+
+.add-btn {
+    background: color-mix(in srgb, var(--primary) 12%, var(--surface));
+    color: var(--primary);
+    border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+}
+.add-btn:hover {
+    background: var(--primary-soft);
+    color: var(--primary-strong, var(--primary));
+}
+
+.add-deliver-items-btn { display: none; }
+#update-pos-order-items { display: none; }
+
+/* ============================================================
+   Menu detail off-canvas drawer (built by JS, class names kept)
+   ============================================================ */
+.menu-detail-drawer {
+    width: 500px !important;
+    background: var(--surface);
+    color: var(--text);
+    border-left: 1px solid var(--border);
+    box-shadow: -10px 0 35px rgba(0,0,0,.18);
+}
+
+.drawer-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 18px 20px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow);
+}
+
+.drawer-header h5 { font-weight: 700; margin: 0; color: #fff; }
+.drawer-header small { opacity: .85; }
+.drawer-header .btn-link,
+.drawer-header .btn-close { color: #fff; filter: brightness(0) invert(1); }
+
+.product-info {
+    background: var(--surface-2);
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.text-orange { color: var(--primary); }
+
+.price-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.section-block {
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 15px;
+}
+
+.required-text { color: var(--pos-danger); font-size: 13px; }
+.addon-rule { color: var(--text-muted); font-size: 13px; }
+
+.option-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: all .2s ease;
+    cursor: pointer;
+}
+
+.option-item:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+    box-shadow: var(--shadow);
+}
+
+.option-item .price { color: var(--primary); font-weight: 700; }
+
+.variation-radio,
+.addon-checkbox {
+    width: 18px;
+    height: 18px;
+    margin-right: 10px;
+    cursor: pointer;
+    accent-color: var(--primary);
+}
+
+.option-item:has(input:checked) {
+    border: 2px solid var(--primary);
+    background: var(--primary-soft);
+}
+
+.form-control {
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    padding: 12px;
+    background: var(--surface-2);
+    color: var(--text);
+    transition: all .2s;
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-soft);
+    background: var(--surface);
+}
+
+.mapped-toppings-section { background: var(--surface-2); }
+
+.mapped-toppings-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.topping-chip {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.drawer-footer {
+    position: sticky;
+    bottom: 0;
+    background: var(--surface);
+    padding: 18px;
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -5px 20px rgba(0,0,0,.08);
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.final-price {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+/* Quantity control */
+.qty-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface-2);
+    padding: 6px;
+    border-radius: 12px;
+}
+
+.qty-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all .18s ease;
+    font-size: 12px;
+    box-shadow: var(--shadow);
+    background: var(--surface);
+    color: var(--text);
+}
+
+.qty-value {
+    min-width: 30px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 4px 8px;
+    background: var(--surface-2);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.pos-qty-plus { background: var(--pos-success); color: #fff; border: none; }
+.pos-qty-plus:hover { background: var(--pos-success-strong); transform: translateY(-1px); }
+
+.pos-qty-minus { background: var(--primary); color: #fff; border: none; }
+.pos-qty-minus:hover { background: var(--primary-strong); transform: translateY(-1px); }
+
+.remove-item { background: var(--pos-danger); color: #fff; border: none; }
+.remove-item:hover { filter: brightness(.92); transform: translateY(-1px); }
+
+.qty-btn:active { transform: scale(0.92); }
+
+/* Buttons in drawer */
+.btn-orange {
+    background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+    border: none;
+    color: #fff;
+    font-weight: 700;
+    padding: 12px;
+    border-radius: 12px;
+    transition: .2s;
+}
+.btn-orange:hover { transform: translateY(-2px); box-shadow: var(--shadow); color: #fff; }
+
+.updateCart-drawer-top-header {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: .3px;
+}
+
+.offcanvas.offcanvas-end { transition: transform .35s cubic-bezier(.22,1,.36,1); }
+
+/* Scrollbars */
+.left-scroll,
+.order-list,
+.search-results-container { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+
+.left-scroll::-webkit-scrollbar,
+.order-list::-webkit-scrollbar,
+.search-results-container::-webkit-scrollbar,
+.offcanvas-body::-webkit-scrollbar { width: 8px; }
+.left-scroll::-webkit-scrollbar-thumb,
+.order-list::-webkit-scrollbar-thumb,
+.search-results-container::-webkit-scrollbar-thumb,
+.offcanvas-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+.left-scroll::-webkit-scrollbar-thumb:hover,
+.order-list::-webkit-scrollbar-thumb:hover,
+.search-results-container::-webkit-scrollbar-thumb:hover,
+.offcanvas-body::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+.left-scroll::-webkit-scrollbar-track,
+.order-list::-webkit-scrollbar-track,
+.search-results-container::-webkit-scrollbar-track { background: transparent; }
+
+/* ------------------------------------------------------------
+   Responsive
+   ------------------------------------------------------------ */
+/* Stacked below this width — the page scrolls as one, panes don't clip */
+@media (max-width: 992px) {
+    .pos-shell { height: auto; min-height: 0; overflow: visible; }
+    .page-wrap { flex-direction: column; overflow: visible; }
+    .left-panel,
+    .right-panel { width: 100%; height: auto; }
+    .left-panel { border-right: none; border-bottom: 1px solid var(--border); }
+    .right-panel { border-left: none; overflow: visible; }
+    .left-scroll,
+    .right-content { overflow: visible; }
+    .order-list {
+        display: table;
+        overflow: visible;
+        flex: none;
+        min-height: 0;
+    }
+    .order-list thead,
+    .order-list tbody { display: table-row-group; }
+    .order-list thead { position: static; }
+    .sub-tabs { position: static; margin: -16px -18px 0; }
+    .menu-search { position: static; }
+    .search-box { width: 100%; margin-left: 0; }
+}
+
+@media (max-width: 768px) {
+    /* the layout drops #content padding to 18px at this width */
+    .pos-shell { height: auto; }
+    .menu-detail-drawer { width: 100% !important; }
+    .drawer-header { padding: 16px; }
+    .section-block { padding: 16px; }
+    .final-price { font-size: 22px; }
+    .top-bar { gap: 8px; }
+    .tab-btn { padding: 10px 14px; font-size: 13px; }
+}

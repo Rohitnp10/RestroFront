@@ -1,0 +1,170 @@
+﻿
+
+<style>
+    .menu-modal {
+        border-radius: 6px;
+        overflow: hidden;
+        border: none;
+    }
+
+    .menu-modal-header {
+        background: var(--primary);
+        color: white;
+        padding: 15px 20px;
+    }
+
+        .menu-modal-header h4 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .menu-modal-header small {
+            font-size: 14px;
+        }
+
+        .menu-modal-header i {
+            font-size: 28px;
+        }
+
+    .menu-modal .form-control {
+        border: 1px solid var(--border);
+        border-radius: 4px;
+    }
+
+    .btn-add-variation {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 4px;
+        box-shadow: 0 2px 5px rgba(0,0,0,.2);
+    }
+
+    .discount-link {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 24px;
+    }
+
+    .btn-cancel {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .btn-save-add {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 4px;
+    }
+
+    .btn-save {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 4px;
+    }
+
+    .VariationsSection {
+        display: none
+    }
+
+    .addon-card {
+        border-radius: 12px;
+        transition: all .2s ease;
+        cursor: pointer;
+    }
+
+        .addon-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,.15);
+        }
+
+        .addon-card .form-check {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .addon-card .form-check-input {
+            width: 20px;
+            height: 20px;
+            margin-top: 0;
+        }
+
+        .addon-card .form-check-label {
+            cursor: pointer;
+        }
+
+    .addon-checkbox:checked + .form-check-label {
+        color: var(--primary);
+    }
+</style>
+<div class="modal fade"
+     id="mapMenuandAddonModal"
+     tabindex="-1"
+     aria-hidden="true">
+    @Html.AntiForgeryToken()
+
+    <input id="MapPopupMenuId" type="hidden" />
+
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+
+        <div class="modal-content menu-modal">
+
+            <!-- HEADER -->
+            <div class="modal-header menu-modal-header">
+
+                <div class="d-flex align-items-center">
+
+                    <i class="fas fa-pencil-alt me-3"></i>
+
+                    <div>
+
+                        <h4 class="mb-0">
+                            Select Addons
+                        </h4>
+
+                    </div>
+
+                </div>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+            <div class="modal-body p-4">
+                <div class="mapandUnmappedaddonLists">
+
+
+                </div>
+            </div>
+
+            <!-- FOOTER -->
+            <div class="modal-footer justify-content-end">
+
+                <button type="button"
+                        class="btn btn-link btn-cancel">
+                    CANCEL
+                </button>
+
+
+                <button type="button"
+                        class="btn btn-save"
+                        id="SaveMenuandAddonMap">
+                    SAVE
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+

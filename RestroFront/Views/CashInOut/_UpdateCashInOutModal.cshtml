@@ -1,0 +1,243 @@
+@* NOTE / assumptions - same as _CreateCashInOutModal:
+   - CashInOutType enum assumed: CashIn, CashOut.
+   - PaymentTransactionType enum assumed: Payment, Received.
+   - ViewBag.Banks / ViewBag.Debtors / ViewBag.Suppliers populated as SelectList by the controller.
+   - SourceMode: Agent | Supplier | Customer | Other ("Customer" maps to DebtorId). *@
+@model CashInOutDto
+
+<style>
+    .cashinout-modal {
+        border: none;
+        border-radius: 4px;
+    }
+
+    .cashinout-modal-header {
+        background: #003566;
+        color: white;
+        border: none;
+        padding: 18px 24px;
+    }
+
+        .cashinout-modal-header h4 {
+            font-size: 30px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .cashinout-modal-header i {
+            font-size: 30px;
+        }
+
+    .cashinout-modal-body {
+        background: #f3f3f3;
+        padding: 35px;
+    }
+
+    .cashinout-input {
+        height: 56px;
+        border-radius: 4px;
+        border: 1px solid #b8b8b8;
+        font-size: 17px;
+        background: white;
+    }
+
+        .cashinout-input:focus {
+            box-shadow: none;
+            border-color: #003566;
+        }
+
+    .cashinout-modal-footer {
+        border-top: 1px solid #ddd;
+        background: white;
+        padding: 12px 25px;
+    }
+
+    .btn-add {
+        background: #003566;
+        color: white;
+        border: none;
+        padding: 10px 28px;
+        border-radius: 4px;
+        box-shadow: 0 3px 8px rgba(0,0,0,.18);
+    }
+
+        .btn-add:hover {
+            background: #ef8200;
+            color: white;
+        }
+
+    .btn-clear {
+        border: none;
+        background: transparent;
+        color: #003566;
+        font-weight: 500;
+        margin-right: 15px;
+    }
+</style>
+<form id="UpdateCashInOutForm">
+    @Html.AntiForgeryToken()
+
+    <input type="hidden"
+           asp-for="CashInOutId"
+           id="UpdateCashInOutId" />
+
+    <div class="modal fade"
+         id="updateCashInOutModal"
+         tabindex="-1"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+
+            <div class="modal-content">
+
+                <div class="modal-body">
+
+                    <!-- Row 1 -->
+
+                    <div class="row g-4">
+
+                        <div class="col-md-6">
+
+                            <select asp-for="CashInOutType"
+                                    id="UpdateCashInOutType"
+                                    class="form-select cashinout-input">
+
+                                <option value="">Cash In / Cash Out *</option>
+                                <option value="1">Cash In</option>
+                                <option value="2">Cash Out</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-6 d-none UpdatePaymentReceived">
+
+                            <select asp-for="PaymentTransactionType"
+                                    id="UpdateCashInOutPaymentTransactionType"
+                                    class="form-select cashinout-input">
+
+                                <option value="">Payment / Received *</option>
+                                <option value="1" data-type="Payment">Payment</option>
+                                <option value="2" data-type="Received">Received</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Row 2 -->
+
+                    <div class="row mt-3">
+
+                        <div class="col-md-6 d-none UpdateSourceMode">
+
+                            <select asp-for="SourceMode"
+                                    id="UpdateCashInOutSourceMode"
+                                    class="form-select cashinout-input">
+
+                                <option value="">Source Mode *</option>
+                                <option value="Debtor">Debtor</option>
+                                <option value="Supplier">Supplier</option>
+                                <option value="Bank">Bank</option>
+                                <option value="Other">Other</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-6 d-none UpdateBankLists">
+
+                            <select asp-for="BankId"
+                                    asp-items="ViewBag.BankLists"
+                                    id="UpdateCashInOutBankId"
+                                    class="form-select cashinout-input">
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Row 3 -->
+
+                    <div class="row mt-3">
+
+                        <div class="col-md-6 d-none"
+                             id="UpdateCashInOutDebtorWrapper">
+
+                            <select asp-for="DebtorId"
+                                    asp-items="ViewBag.DebtorLists"
+                                    class="form-select cashinout-input">
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-6 d-none"
+                             id="UpdateCashInOutSupplierWrapper">
+
+                            <select asp-for="SupplierId"
+                                    asp-items="ViewBag.SupplierLists"
+                                    class="form-select cashinout-input">
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Row 4 -->
+
+                    <div class="row mt-3">
+
+                        <div class="col-md-6">
+
+                            <input asp-for="Amount"
+                                   type="number"
+                                   step="0.01"
+                                   class="form-control cashinout-input" />
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <input asp-for="Date"
+                                   type="date"
+                                   class="form-control cashinout-input" />
+
+                        </div>
+
+                    </div>
+
+                    <!-- Row 5 -->
+
+                    <div class="row mt-3">
+
+                        <div class="col-md-12">
+
+                            <textarea asp-for="Description"
+                                      class="form-control cashinout-input"></textarea>
+
+                        </div>
+
+                    </div>
+                    <!-- FOOTER -->
+
+                    <div class="modal-footer cashinout-modal-footer">
+
+                        <button class="btn-clear">
+                            CLEAR
+                        </button>
+
+                        <button class="btn-add" id="btnCashInOutUpdate" type="button">
+                            UPDATE
+                        </button>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</form>

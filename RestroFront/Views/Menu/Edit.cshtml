@@ -1,0 +1,168 @@
+﻿@model MenuDto
+
+<form id="menuForm" enctype="multipart/form-data">
+
+    @Html.AntiForgeryToken()
+
+    <!-- Hidden Menu Id -->
+    <input asp-for="MenuId" type="hidden" />
+
+    <div class="container mt-4">
+        <div class="card shadow">
+
+            <div class="card-header bg-warning text-dark">
+                <h4>Edit Menu Item</h4>
+            </div>
+
+            <div class="card-body">
+
+                <!-- Name -->
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label"></label>
+                    <textarea asp-for="Description"
+                              class="form-control"
+                              rows="3"></textarea>
+
+                    <span asp-validation-for="Description"
+                          class="text-danger"></span>
+                </div>
+
+                <!-- Price -->
+                <div class="mb-3">
+                    <label asp-for="Price" class="form-label"></label>
+                    <input asp-for="Price"
+                           type="number"
+                           step="0.01"
+                           class="form-control" />
+
+                    <span asp-validation-for="Price"
+                          class="text-danger"></span>
+                </div>
+
+                <!-- Existing Image -->
+                @if (!string.IsNullOrEmpty(Model.ImagePath))
+                {
+                    <div class="mb-3">
+                        <label class="form-label">Current Image</label>
+                        <br />
+
+                        <img src="@Model.ImagePath"
+                             width="120"
+                             height="120"
+                             class="rounded border p-1" />
+                    </div>
+                }
+
+                <!-- New Image Upload -->
+                <div class="mb-3">
+                    <label class="form-label">
+                        Change Image
+                    </label>
+
+                    <input type="file"
+                           name="ImageFile"
+                           class="form-control" />
+                </div>
+
+                <!-- Sort Order -->
+                <div class="mb-3">
+                    <label asp-for="SortOrder"
+                           class="form-label"></label>
+
+                    <input asp-for="SortOrder"
+                           type="number"
+                           class="form-control" />
+
+                    <span asp-validation-for="SortOrder"
+                          class="text-danger"></span>
+                </div>
+
+                <!-- Menu Header -->
+                <div class="mb-3">
+                    <label asp-for="MenuHeaderId"
+                           class="form-label"></label>
+
+                    <select asp-for="MenuHeaderId"
+                            asp-items="ViewBag.MenuHeaders"
+                            class="form-select">
+
+                        <option value="">
+                            -- Select Menu Header --
+                        </option>
+                    </select>
+
+                    <span asp-validation-for="MenuHeaderId"
+                          class="text-danger"></span>
+                </div>
+
+                <!-- Token Type -->
+                <div class="mb-3">
+                    <label asp-for="TokenTypeId"
+                           class="form-label"></label>
+
+                    <select asp-for="TokenTypeId"
+                            asp-items="ViewBag.TokenTypes"
+                            class="form-select">
+
+                        <option value="">
+                            -- Select Token Type --
+                        </option>
+                    </select>
+
+                    <span asp-validation-for="TokenTypeId"
+                          class="text-danger"></span>
+                </div>
+
+                <!-- Is Popular -->
+                <div class="form-check mb-3">
+                    <input asp-for="IsPopular"
+                           class="form-check-input" />
+
+                    <label asp-for="IsPopular"
+                           class="form-check-label"></label>
+                </div>
+
+                <!-- Is Free -->
+                <div class="form-check mb-3">
+                    <input asp-for="IsFree"
+                           class="form-check-input" />
+
+                    <label asp-for="IsFree"
+                           class="form-check-label"></label>
+                </div>
+
+            </div>
+
+            <div class="card-footer text-end">
+
+                <button type="button"
+                        id="btnUpdate"
+                        class="btn btn-primary">
+                    Update Menu
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script src="~/js/common/site-helper.js"></script>
+    <script src="~/js/common/ajax-helper.js"></script>
+    <script src="~/js/setup/menu/menu-update.js"></script>
+}

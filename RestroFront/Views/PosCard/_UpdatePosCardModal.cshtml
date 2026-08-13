@@ -1,0 +1,45 @@
+@model PosCardDto
+
+<form id="UpdatePosCardForm">
+    <div class="modal fade" id="updatePosCardModal" tabindex="-1" aria-hidden="true">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="@Model.PosCardId" id="PosCardId" />
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content lookup-modal">
+
+                <!-- HEADER -->
+                <div class="modal-header lookup-modal-header">
+                    <div class="d-flex align-items-center">
+                        <i class="fa-regular fa-credit-card me-3"></i>
+                        <h4 class="mb-0">Update POS Card</h4>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <!-- BODY -->
+                <div class="modal-body lookup-modal-body">
+
+                    <div class="row g-4">
+                        <div class="col-md-12">
+                            <input type="text" asp-for="@Model.Name" class="form-control lookup-input" placeholder="Name *">
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mt-1">
+                        <div class="col-md-12">
+                            <textarea asp-for="@Model.Description" class="form-control lookup-input" style="height:100px;" placeholder="Description"></textarea>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- FOOTER -->
+                <div class="modal-footer lookup-modal-footer">
+                    <button class="btn-clear">CLEAR</button>
+                    <button class="btn-add" id="btnPosCardUpdate" type="button">UPDATE</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</form>

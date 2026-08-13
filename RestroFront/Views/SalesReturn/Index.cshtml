@@ -1,0 +1,330 @@
+﻿@model RestaurantManagementSystem.Domain.Entities.SalesReturn.SalesReturnListViewModel
+
+@{
+    ViewData["Title"] = "Sales Return";
+}
+
+<link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.css" />
+
+<style>
+
+    body {
+        background: var(--surface-2);
+    }
+
+    .page-header {
+        background: linear-gradient(135deg,var(--primary),var(--primary));
+        color: white;
+        padding: 25px;
+        border-radius: 15px;
+        margin-bottom: 25px;
+        box-shadow: 0 8px 20px rgba(0,0,0,.10);
+    }
+
+    .page-title {
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .page-subtitle {
+        opacity: .9;
+    }
+
+    .card-custom {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,.08);
+    }
+
+    .filter-row {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        padding: 15px;
+        border-bottom: 1px solid var(--border);
+    }
+
+        .filter-row input,
+        .filter-row select {
+            height: 38px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 5px 10px;
+        }
+
+    .btn-search {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 8px 20px;
+        border-radius: 5px;
+    }
+
+    .summary-row {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        padding: 15px;
+    }
+
+    .summary-chip {
+        background: var(--surface-2);
+        border: 1px solid var(--primary);
+        border-radius: 6px;
+        padding: 12px 18px;
+        min-width: 180px;
+    }
+
+    .table thead {
+        background: var(--primary);
+        color: white;
+    }
+
+    .table td,
+    .table th {
+        vertical-align: middle;
+    }
+
+    .amount {
+        font-weight: 700;
+        color: var(--success);
+    }
+
+    .badge-return {
+        background: var(--success);
+        font-size: 13px;
+        padding: 8px 12px;
+    }
+
+    .btn-action {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        border-radius: 8px;
+    }
+
+</style>
+
+<div class="container-fluid mt-4">
+
+    <div class="page-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <div class="page-title">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                    Sales Return
+                </div>
+                <div class="page-subtitle">
+                    Manage customer sales returns
+                </div>
+            </div>
+            <div>
+                <a asp-action="Create" class="btn btn-light btn-lg">
+                    <i class="bi bi-plus-circle"></i>
+                    New Sales Return
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="card card-custom">
+
+        <form method="get" asp-action="Index">
+
+            <div class="filter-row">
+
+                <!-- From Date -->
+                <div>
+                    <label>From Date</label><br />
+                    <input type="date"
+                           name="fromDate"
+                           class="form-control"
+                           value="@Model.FromDate.ToString("yyyy-MM-dd")" />
+                </div>
+
+                <!-- To Date -->
+                <div>
+                    <label>To Date</label><br />
+                    <input type="date"
+                           name="toDate"
+                           class="form-control"
+                           value="@Model.ToDate.ToString("yyyy-MM-dd")" />
+                </div>
+
+                <!-- User -->
+                <div>
+                    <label>User</label>
+
+                    <select class="form-control"
+                            name="userId"
+                            asp-items="@ViewBag.Members">
+                        <option value="">All</option>
+                    </select>
+                </div>
+
+                <!-- Bill No -->
+                <div>
+                    <label>Bill No</label>
+
+                    <input type="text"
+                           name="billNo"
+                           value="@Model.BillNo"
+                           class="form-control"
+                           placeholder="Bill No" />
+                </div>
+
+                <!-- IRD Sync -->
+                <div>
+                    <label>Is IRD Sync</label>
+
+                    <select class="form-control" name="IsIrdSync">
+
+                        <option value="">All</option>
+
+                        <option value="false"
+                                selected="@(Model.IsIrdSync == false)">
+                            Un Synced
+                        </option>
+
+                        <option value="true"
+                                selected="@(Model.IsIrdSync == true)">
+                            Synced
+                        </option>
+
+                    </select>
+                </div>
+
+                <!-- Search -->
+                <div style="padding-top:24px">
+                    <button type="submit" class="btn-search">
+                        Search
+                    </button>
+                </div>
+
+            </div>
+
+        </form>
+
+        <div class="summary-row">
+
+            <div class="summary-chip">
+                Returns
+                <br />
+                <b>@Model.Summary.TotalCount</b>
+            </div>
+
+            <div class="summary-chip">
+                Total Return Amount
+                <br />
+                <b>Rs @Model.Summary.TotalReturnAmount.ToString("N2")</b>
+            </div>
+
+         
+
+            <div class="summary-chip">
+                Pending Sync
+                <br />
+                <b>@Model.Summary.PendingSyncCount</b>
+            </div>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="filter-row" style="padding: 0 15px 15px; border-bottom:none;">
+                <input type="text"
+                       class="form-control"
+                       placeholder="Search on this page..."
+                       data-role="table-search"
+                       data-search-target="#saleReturnListTable"
+                       style="max-width:250px;" />
+            </div>
+
+            <table class="table table-hover table-bordered" id="saleReturnListTable">
+
+                <thead>
+                    <tr>
+                        <th width="70">SN</th>
+                        <th>Return Date</th>
+                        <th>Bill Id</th>
+                        <th>Bill No</th>
+                        <th>Order Id</th>
+                        <th>Remarks</th>
+                        <th>Total Amount</th>
+                        <th>Status</th>
+                        <th width="170">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @{
+                        int sn = 1;
+                    }
+
+                    @if (Model.SalesReturns.Any())
+                    {
+                        foreach (var item in Model.SalesReturns)
+                        {
+                            <tr>
+                                <td>@sn</td>
+                                <td>@item.SalesReturnDate.ToString("dd MMM yyyy")</td>
+                                <td><strong>#@item.BillId</strong></td>
+                                <td><strong>#@item.BillNo</strong></td>
+                                <td>#@item.OrdersId</td>
+                                <td>@(string.IsNullOrWhiteSpace(item.remarks) ? "-" : item.remarks)</td>
+                                <td class="amount">Rs @item.ReturnTotalAmount.ToString("N2")</td>
+                                <td>
+                                    @if (item.isIrdSync)
+                                    {
+                                        <span class="badge badge-return">Synced</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning">Pending</span>
+                                        <button type="button"
+                                                class="btn btn-sm btn-outline-primary btn-sync-salesreturn ms-1"
+                                                data-sales-return-id="@item.SalesReturnId">
+                                            <i class="fa-solid fa-rotate"></i> Sync
+                                        </button>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="d-flex gap-2">
+                                        <a asp-action="EditSaleReturn"
+                                           asp-route-SaleReturnId="@item.SalesReturnId"
+                                           asp-route-OrdersId="@item.OrdersId"
+                                           class="btn btn-warning btn-action"
+                                           title="Edit">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            sn++;
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="9" class="text-center">No records found</td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/common/site-helper.js"></script>
+    <script src="~/js/common/ajax-helper.js"></script>
+    <script src="~/js/common/table-search.js"></script>
+    <script src="~/js/salesreturn/salesreturn-sync.js"></script>
+}

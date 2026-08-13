@@ -1,0 +1,232 @@
+﻿
+
+<style>
+    .menu-modal {
+        border-radius: 6px;
+        overflow: hidden;
+        border: none;
+    }
+
+    .menu-modal-header {
+        background: #457b9d;
+        color: white;
+        padding: 15px 20px;
+    }
+
+        .menu-modal-header h4 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .menu-modal-header small {
+            font-size: 14px;
+        }
+
+        .menu-modal-header i {
+            font-size: 28px;
+        }
+
+    .menu-modal .form-control {
+        border: 1px solid var(--border);
+        border-radius: 4px;
+    }
+
+    .btn-add-variation {
+        background: #457b9d;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 4px;
+        box-shadow: 0 2px 5px rgba(0,0,0,.2);
+    }
+
+    .discount-link {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 24px;
+    }
+
+    .btn-cancel {
+        color: #457b9d;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .btn-save-add {
+        background: #457b9d;
+        color: white;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 4px;
+    }
+
+    .btn-save {
+        background: #457b9d;
+        color: white;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 4px;
+    }
+
+</style>
+
+
+<div class="modal fade"
+     id="updateMenuandVariationModal"
+     tabindex="-1"
+     aria-hidden="true">
+    <input id="UpdatePopupMenuHeaderId" type="hidden" />
+    <input id="UpdatePopupMenuId" type="hidden" />
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+
+        <div class="modal-content menu-modal">
+
+            <!-- HEADER -->
+            <div class="modal-header menu-modal-header">
+
+                <div class="d-flex align-items-center">
+
+                    <i class="fas fa-pencil-alt me-3"></i>
+
+                    <div>
+
+                        <h4 class="mb-0">
+                            Add Items (<span class="UpdateheaderTitle"></span>)
+                        </h4>
+
+                        <small>
+                            Add Product Item
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <!-- BODY -->
+            <div class="modal-body p-4">
+
+                <div class="row">
+
+                    <div class="col-md-8">
+
+                        <div class="form-floating">
+
+                            <input type="text"
+                                   class="form-control"
+                                   id="UpdateItemName"
+                                   placeholder="Item Name">
+
+                            <label>
+                                Item Name *
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4 UpdateItemPriceDiv">
+
+                        <div class="form-floating">
+
+                            <input type="number"
+                                   class="form-control"
+                                   id="UpdateMenuItemPrice"
+                                   value="0">
+
+                            <label>
+                                Item Price *
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                 <div class="row mt-4">
+
+                    <div class="col-md-8">
+                        <div class="form-floating updatetokenTypeDiv">
+                            
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="form-floating updatefileattachment">
+                            <input type="file"
+                                   class="form-control"
+                                   id="UpdateMenuFileAttachment" >
+
+                            <label>
+                               Attachment
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="mt-4">
+
+                    <div class="form-floating">
+
+                        <textarea class="form-control"
+                                  id="UpdateItemDescription"
+                                  placeholder="ItemDescription"
+                                  style="height:30px"></textarea>
+
+                        <label>
+                            Item Description
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <div class="mt-4">
+
+                    <button class="btn btn-add-variation">
+                        ADD VARIATIONS
+                    </button>
+
+                </div>
+
+
+                    
+                <div id="displayUpdateVariationSections">
+                </div>
+
+
+              
+
+            </div>
+
+            <!-- FOOTER -->
+            <div class="modal-footer justify-content-end">
+
+                <button type="button"
+                        class="btn btn-link btn-cancel">
+                    CANCEL
+                </button>
+
+                
+                <button type="button"
+                        class="btn btn-save"
+                        id="UpdateSaveMenuandVariation">
+                    SAVE
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+

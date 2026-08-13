@@ -1,0 +1,291 @@
+@model IRDTransactionRegisterFilter
+@{
+    ViewData["Title"] = "IRD Transaction Register";
+}
+
+<div class="report-page">
+    <div class="report-shell">
+
+        <!-- Filter card -->
+        <div class="report-card">
+            <div class="report-header">
+                <div>
+                    <div class="title">
+                        <i class="fa-solid fa-file-invoice"></i>
+                        Materialized View
+                    </div>
+                    <div class="subtitle">Search and review IRD synced transactions</div>
+                </div>
+            </div>
+
+            <div class="content-pad">
+                <form asp-action="IRDTransactionRegisterReport" method="post">
+                    <div class="filter-grid">
+
+                        
+                        <div>
+                            <label>From Date (English)</label><br />
+                            <input asp-for="FromDate"
+                                   type="text"
+                                   id="FromDateEn"
+                                   name="fromDate"
+                                   class="form-control"
+                                   data-date-sync="FromDate"
+                                   data-date-role="english"
+                                   value="@Model.FromDate.ToString("yyyy-MM-dd")"
+                                   placeholder="YYYY-MM-DD"
+                                   autocomplete="off" />
+                        </div>
+
+                        <div>
+                            <label>From Date (Nepali)</label><br />
+                            <input type="text"
+                                   id="FromDateNp"
+                                   class="form-control"
+                                   data-date-sync="FromDate"
+                                   data-date-role="nepali"
+                                   placeholder="YYYY-MM-DD"
+                                   autocomplete="off" />
+                        </div>
+
+                        <div>
+                            <label>To Date (English)</label><br />
+                            <input asp-for="ToDate"
+                                   type="text"
+                                   id="ToDateEn"
+                                   name="toDate"
+                                   class="form-control"
+                                   data-date-sync="ToDate"
+                                   data-date-role="english"
+                                   value="@Model.ToDate.ToString("yyyy-MM-dd")"
+                                   placeholder="YYYY-MM-DD"
+                                   autocomplete="off" />
+                        </div>
+
+                        <div>
+                            <label>To Date (Nepali)</label><br />
+                            <input type="text"
+                                   id="ToDateNp"
+                                   class="form-control"
+                                   data-date-sync="ToDate"
+                                   data-date-role="nepali"
+                                   placeholder="YYYY-MM-DD"
+                                   autocomplete="off" />
+                        </div>
+
+                        @*   <div class="filter-item">
+                            <label asp-for="FromDate">From Date</label>
+                            <input asp-for="FromDate" type="date" class="form-control" />
+                        </div>
+
+                        <div class="filter-item">
+                            <label asp-for="ToDate">To Date</label>
+                            <input asp-for="ToDate" type="date" class="form-control" />
+                        </div> *@
+
+                        <div class="filter-item">
+                            <label asp-for="FiscalYear">Fiscal Year</label>
+                            <input asp-for="FiscalYear" class="form-control" />
+                        </div>
+
+                        <div class="filter-item">
+                            <label asp-for="UserId">User</label>
+                            <select asp-for="UserId" asp-items="ViewBag.Members" class="form-select">
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+                        <button class="btn-search" type="submit">
+                            <i class="fa-solid fa-magnifying-glass"></i> Search
+                        </button>
+
+                        <button type="reset" class="btn-soft">
+                            <i class="fa-solid fa-rotate-left"></i> Reset
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="d-flex gap-2">
+            <button id="IRDTransactionRegisterExcel" class="btn btn-success rounded-pill px-4">
+                <i class="fa-solid fa-file-excel me-2"></i>Excel
+            </button>
+
+            <button id="IRDTransactionRegisterPdf" class="btn btn-danger rounded-pill px-4">
+                <i class="fa-solid fa-file-pdf me-2"></i>PDF
+            </button>
+        </div>
+
+        <!-- Results card -->
+        @if (Model.Reports != null && Model.Reports.Any())
+        {
+            <div class="report-card">
+                <div class="content-pad">
+
+                    <div class="section-title">
+                        <span><i class="fa-solid fa-table"></i> Transactions</span>
+                        <span class="badge-soft">TOTAL RECORDS: @Model.Reports.Count</span>
+                    </div>
+
+                    <div class="filter-row" style="padding: 0 15px 15px;">
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Search..."
+                               data-role="table-search"
+                               data-search-target="#irdTransactionReports"
+                               style="max-width:250px;" />
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="report-table" id="irdTransactionReports">
+                            <thead>
+                                <tr>
+                                    <th>SN</th>
+                                    <th>Fiscal Year</th>
+                                    <th>Bill No</th>
+                                    <th>Customer Name</th>
+                                    <th>Customer PAN</th>
+                                    <th>Bill Date</th>
+                                    <th class="num">Amount</th>
+                                    <th class="num">Discount</th>
+                                    <th class="num">Taxable Amount</th>
+                                    <th class="num">Tax Amount</th>
+                                    <th class="num">Total Amount</th>
+                                    <th>Sync With IRD</th>
+                                    <th>Is Bill Printed</th>
+                                    <th>Is Bill Active</th>
+                                    <th>Printed Time</th>
+                                    <th>Entered By</th>
+                                    <th>Printed By</th>
+                                    <th>Is Realtime</th>
+                                    <th>Payment Method</th>
+                                    <th class="num">VAT Refund Amount</th>
+                                    <th>Transaction Id</th>
+                                    <th>Branch Id</th>
+                                    <th>Bill Id</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{
+                                    int sn = 1;
+                                }
+
+                                @foreach (var item in Model.Reports)
+                                {
+                                    <tr>
+                                        <td>@sn</td>
+                                        <td>@item.Fiscal_Year</td>
+                                        <td><span class="badge-soft">@item.Bill_no</span></td>
+                                        <td>@(string.IsNullOrWhiteSpace(item.Customer_name) ? "-" : item.Customer_name)</td>
+                                        <td>@(string.IsNullOrWhiteSpace(item.Customer_Pan) ? "-" : item.Customer_Pan)</td>
+                                        <td>@item.Bill_Date.ToString("dd/MM/yyyy HH:mm")</td>
+                                        <td class="num">@item.Amount.ToString("N2")</td>
+                                        <td class="num">@item.Discount.ToString("N2")</td>
+                                        <td class="num">@item.Taxable_Amount.ToString("N2")</td>
+                                        <td class="num">@item.Tax_Amount.ToString("N2")</td>
+                                        <td class="num">@item.Total_Amount.ToString("N2")</td>
+                                        <td>
+                                            @if (item.Sync_with_IRD)
+                                            {
+                                                <span class="badge-success">Synced</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge-danger">Pending</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (item.Is_Bill_Printed)
+                                            {
+                                                <span class="badge-success">Yes</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge-warning">No</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (item.Is_Bill_Active)
+                                            {
+                                                <span class="badge-success">Active</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge-danger">Void</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @(item.Printed_Time.HasValue && item.Printed_Time.Value.Year > 1
+                                                ? item.Printed_Time.Value.ToString("dd/MM/yyyy HH:mm")
+                                                : "-")
+                                        </td>
+                                        <td>@(string.IsNullOrWhiteSpace(item.Entered_By) ? "-" : item.Entered_By)</td>
+                                        <td>@(string.IsNullOrWhiteSpace(item.Printed_by) ? "-" : item.Printed_by)</td>
+                                        <td>@(item.Is_realtime ? "Yes" : "No")</td>
+                                        <td>@item.Payment_Method</td>
+                                        <td class="num">@item.VAT_Refund_Amount</td>
+                                        <td>@(string.IsNullOrWhiteSpace(item.Transaction_Id) ? "-" : item.Transaction_Id)</td>
+                                        <td>@item.BranchId</td>
+                                        <td>@item.BillId</td>
+                                    </tr>
+                                    sn++;
+                                }
+
+                                <tr class="table-total-row">
+                                    <td colspan="6" class="table-total-label">Total:</td>
+                                    <td class="num">@Model.Reports.Sum(x => x.Amount).ToString("N2")</td>
+                                    <td class="num">@Model.Reports.Sum(x => x.Discount).ToString("N2")</td>
+                                    <td class="num">@Model.Reports.Sum(x => x.Taxable_Amount).ToString("N2")</td>
+                                    <td class="num">@Model.Reports.Sum(x => x.Tax_Amount).ToString("N2")</td>
+                                    <td class="num">@Model.Reports.Sum(x => x.Total_Amount).ToString("N2")</td>
+                                    <td colspan="8"></td>
+                                    <td class="num">@Model.Reports.Sum(x => x.VAT_Refund_Amount)</td>
+                                    <td colspan="3"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="report-card">
+                <div class="content-pad">
+                    <div class="empty-row">
+                        <i class="fa-solid fa-inbox" style="font-size:1.6rem; display:block; margin-bottom:8px;"></i>
+                        No records found for the selected filters
+                        @if (ViewBag.ErrorMessage != null)
+                        {
+                            <div class="alert alert-warning">
+                                @ViewBag.ErrorMessage
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+         
+        }
+
+    </div>
+</div>
+
+
+
+@section Scripts {
+
+    <script src="~/js/common/table-search.js"></script>
+    <script>
+
+        $(function () {
+        ReportExport.init({
+        reportKey: 'IRDTransactionRegister',
+        route: '/Ird-Transaction-Register_Report'
+        });
+        NepaliDateSync.init();
+
+        });
+    </script>
+}

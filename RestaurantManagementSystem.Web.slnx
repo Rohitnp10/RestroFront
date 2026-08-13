@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="RestroFront/RestroFront.csproj" />
+  <Project Path="RestrofrontReports/RestrofrontReports.csproj" Id="effb21a6-8027-44f7-ad09-f60cb7601744" />
+</Solution>

@@ -1,0 +1,57 @@
+﻿@model RestaurantManagementSystem.Web.Models.DTOs.PagedResult<TokenTypeDto>
+
+@{
+    ViewData["Title"] = "TokenTypes";
+}
+
+<div class="d-flex justify-content-between mb-3">
+    <h3>TokenTypes</h3>
+
+    <a asp-action="Create"
+       class="btn btn-primary">
+        Add TokenType
+    </a>
+</div>
+
+<table id="TokenTypeTable"
+       class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Alias</th>
+            <th>Description</th>
+            <th width="150">Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Alias</td>
+                <td>@item.Description</td>
+
+                <td>
+                    <a asp-action="Edit"
+                       asp-route-id="@item.TokenTypeId"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <button class="btn btn-danger btn-sm delete-btn"
+                            data-id="@item.TokenTypeId">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <script src="~/js/common/site-helper.js"></script>
+    <script src="~/js/common/ajax-helper.js"></script>
+    <script src="~/js/setup/tokentype/tokentype-delete.js"></script>
+
+}

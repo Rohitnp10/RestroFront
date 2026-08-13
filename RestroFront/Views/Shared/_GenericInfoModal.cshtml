@@ -1,0 +1,42 @@
+﻿<style>
+    .generic-info-modal .modal-header {
+        background-color: #003049;
+        color: #fff;
+    }
+
+    .generic-info-modal .btn-close {
+        filter: invert(1);
+    }
+
+    .generic-info-list dt {
+        color: #6c757d;
+        font-weight: 600;
+        font-size: .82rem;
+        text-transform: uppercase;
+    }
+
+    .generic-info-list dd {
+        margin-bottom: .65rem;
+        font-size: .95rem;
+    }
+</style>
+<div class="modal fade" id="genericInfoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content generic-info-modal">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fa-solid fa-circle-info me-2"></i>
+                    <span id="genericInfoModalTitleText">Details</span>
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="genericInfoModalLoader" class="text-center py-4 d-none">
+                    <div class="spinner-border" role="status"></div>
+                </div>
+                <dl class="row generic-info-list d-none" id="genericInfoModalBody"></dl>
+                <div id="genericInfoModalError" class="alert alert-danger d-none"></div>
+            </div>
+        </div>
+    </div>
+</div>

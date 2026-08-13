@@ -1,0 +1,48 @@
+@model PaymentOptionsDto
+
+<form id="UpdatePaymentOptionsForm">
+    <div class="modal fade" id="updatePaymentOptionsModal" tabindex="-1" aria-hidden="true">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="@Model.PaymentOptionsId" id="PaymentOptionsId" />
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content lookup-modal">
+
+                <!-- HEADER -->
+                <div class="modal-header lookup-modal-header">
+                    <div class="d-flex align-items-center">
+                        <i class="fa-solid fa-wallet me-3"></i>
+                        <h4 class="mb-0">Update Payment Option</h4>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <!-- BODY -->
+                <div class="modal-body lookup-modal-body">
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <input type="text" asp-for="@Model.Name" class="form-control lookup-input" placeholder="Name *">
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" asp-for="@Model.Alias" class="form-control lookup-input" placeholder="Alias">
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mt-1">
+                        <div class="col-md-12">
+                            <textarea asp-for="@Model.Description" class="form-control lookup-input" style="height:100px;" placeholder="Description"></textarea>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- FOOTER -->
+                <div class="modal-footer lookup-modal-footer">
+                    <button class="btn-clear">CLEAR</button>
+                    <button class="btn-add" id="btnPaymentOptionsUpdate" type="button">UPDATE</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</form>

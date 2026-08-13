@@ -1,0 +1,251 @@
+@model TableandOutletResponseDto
+
+@{
+    ViewData["Title"] = "Table List";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+<div class="container-fluid p-4">
+    <partial name="_CreateTableModal" model="Model.TablesDto" />
+    <partial name="_UpdateTableModal" model="Model.TablesDto" />
+
+    <partial name="_CreateOutletModal" model="Model.OutletsDto" />
+    <partial name="_UpdateOutletModal" model="Model.OutletsDto" />
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb-box">
+        <a href="#">Dashboard</a>
+        <span class="mx-3">�</span>
+
+        <a href="#">Setup</a>
+        <span class="mx-3">�</span>
+
+        <span class="text-secondary">Table List</span>
+    </div>
+
+    <div class="row">
+
+        <!-- LEFT PANEL -->
+        <div class="col-lg-8">
+
+            <div class="page-card">
+
+                <div class="card-header-orange d-flex justify-content-between align-items-center">
+
+                    <div class="d-flex align-items-center gap-3">
+
+                        <i class="fas fa-table fa-2x"></i>
+
+                        <div>
+                            <div class="header-title">
+                                Table List
+                            </div>
+
+                            <div class="header-subtitle">
+                                List of tables in your restaurant
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex gap-2">
+
+                        <button class="top-action-btn">
+                            TAKE ORDER
+                            <i class="fas fa-chair"></i>
+                        </button>
+
+                        <button class="top-action-btn" data-bs-toggle="modal" data-bs-target="#tableCreateModal">
+                            ADD TABLE +
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="filter-row">
+
+                    <div class="row align-items-center">
+
+                        <div class="col-md-6">
+
+                            <select class="form-select form-select-lg outletfilter" asp-items="@ViewBag.Outlets">
+                                
+                            </select>
+
+                        </div>
+
+                      
+
+                    </div>
+
+                </div>
+
+                <div class="table-box">
+
+                    <table class="table custom-table">
+
+                        <thead>
+                            <tr>
+                                <th>Table Name</th>
+                                <th>Outlet</th>
+                                <th>Capacity</th>
+                                <th>Remarks</th>
+                                <th>Table QR</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                          @if(Model?.Tables != null)
+                            {
+                                foreach (var table in Model.Tables)
+                                {
+                                    <tr>
+                                        <td>@table.Name</td>
+                                        <td>@table.OutletName</td>
+                                        <td>@table.Capacity</td>
+                                        <td>@table.Remarks</td>
+                                        <td><i class="fas fa-qrcode qr-icon"></i></td>
+                                        <td>
+                                            <i class="fa-regular fa-eye" data-view-info="Table" data-entity-id="@table.TableId"></i>
+
+                                            <i class="fas fa-pen action-icon-edit" data-table-id="@table.TableId" data-bs-toggle="modal" data-bs-target="#tableUpdateModal"></i>
+                                            <i class="fa-regular fa-trash-can deleteTable delete-btn"
+                                               data-table-id="@table.TableId"
+                                               data-table-name="@table.Name"></i>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+
+                    </table>
+
+                    <div class="pagination-footer">
+
+                        <span>Rows per page:</span>
+
+                        <select class="material-select">
+                            <option>10</option>
+                        </select>
+
+                        <span>1-6 of 6</span>
+
+                        <i class="fas fa-chevron-left text-secondary"></i>
+                        <i class="fas fa-chevron-right text-secondary"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="col-lg-4">
+
+            <div class="page-card">
+
+                <div class="card-header-orange d-flex justify-content-between align-items-center">
+
+                    <div class="d-flex align-items-center gap-3">
+
+                        <i class="fas fa-border-all fa-2x"></i>
+
+                        <div>
+                            <div class="header-title">
+                                Area List
+                            </div>
+
+                            <div class="header-subtitle">
+                                List of areas
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button class="top-action-btn" data-bs-toggle="modal" data-bs-target="#outletCreateModal">
+                        ADD AREA +
+                    </button>
+
+                </div>
+
+                <div class="table-box mt-4">
+
+                    <table class="table custom-table">
+
+                        <thead>
+                            <tr>
+                                <th>Area</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                           @if(Model is not null && Model.Outlets is not null)
+                            {
+                                foreach (var outlet in Model.Outlets)
+                                {
+                                    <tr>
+                                        <td>@outlet.Name</td>
+                                        <td>
+                                            <i class="fa-regular fa-eye" data-view-info="Outlet" data-entity-id="@outlet.OutletId"></i>
+                                            <i class="fas fa-pen action-icon-edit" data-outlet-id="@outlet.OutletId" data-bs-toggle="modal" data-bs-target="#outletUpdateModal"></i>
+                                            <i class="fa-regular fa-trash-can deleteOutlet delete-outlet-btn"
+                                               data-outlet-id="@outlet.OutletId"
+                                               data-outlet-name="@outlet.Name"></i>
+                                        </td>
+                                    </tr>
+                                }
+                            }   
+
+                        </tbody>
+
+                    </table>
+
+                    <div class="pagination-footer">
+
+                        <span>Rows per page:</span>
+
+                        <select class="material-select">
+                            <option>10</option>
+                        </select>
+
+                        <span>1-5 of 5</span>
+
+                        <i class="fas fa-chevron-left text-secondary"></i>
+                        <i class="fas fa-chevron-right text-secondary"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/common/site-helper.js"></script>
+    <script src="~/js/common/ajax-helper.js"></script>
+    <script src="~/js/setup/table/table-get.js"></script>
+    <script src="~/js/setup/table/table-create.js"></script>
+    <script src="~/js/setup/table/table-update.js"></script>
+    <script src="~/js/setup/outlet/outlet-get.js"></script>
+    <script src="~/js/setup/outlet/outlet-create.js"></script>
+    <script src="~/js/setup/outlet/outlet-update.js"></script>
+    <script src="~/js/setup/table/table-delete.js"></script>
+    <script src="~/js/setup/outlet/outlet-delete.js"></script>
+    <script src="~/js/setup/table/table-info-register.js"></script>
+    <script src="~/js/setup/outlet/outlet-info-register.js"></script>
+}

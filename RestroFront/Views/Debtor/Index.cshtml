@@ -1,0 +1,198 @@
+@model DebtorOperationsDto
+
+@{
+    ViewData["Title"] = "Customer List";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+<div class="container-fluid py-2">
+
+    <!-- Breadcrumb -->
+    <div class="custom-breadcrumb">
+        <a href="#">Dashboard</a>
+        &nbsp; &gt; &nbsp;
+        <a href="#">Setup</a>
+        &nbsp; &gt; &nbsp;
+        <span class="active-crumb">Customer List</span>
+    </div>
+
+    <div class="customer-card">
+        <partial name="_CreateCustomerModal" model="@Model.DebtorDto" />
+        <partial name="_ViewCustomerModal" />
+        <partial name="_ViewDebtorTransationsHistoryModal" />
+        <partial name="_AdvanceReceiptModal" />
+        <partial name="_ReceivableReceiptModal" />
+        <partial name="_UpdateCustomerModal" model="@Model.DebtorDto" />
+        <!-- Header -->
+        <div class="customer-header">
+
+            <div class="customer-header-left">
+
+                <i class="fa-regular fa-id-card customer-header-icon"></i>
+
+                <div>
+                    <h4>Customer List</h4>
+                    <p>List of customers in your restaurant</p>
+                </div>
+
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+
+                <button class="btn-add-customer"
+                        data-bs-toggle="modal"
+                        data-bs-target="#addCustomerModal">
+                    <i class="fa-solid fa-plus me-2"></i>
+                    ADD CUSTOMER
+                </button>
+
+                <i class="fa-solid fa-table-list text-white fs-3"></i>
+
+            </div>
+
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-section">
+
+            <div class="row g-4 align-items-center">
+
+                <div class="col-md-4">
+
+                    <div class="search-box">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Search..."
+                               data-role="table-search"
+                               data-search-target="#debtorListTable"
+                               />
+
+                    </div>
+
+                </div>
+
+              
+            </div>
+
+        </div>
+
+        <!-- Table -->
+        <div class="table-wrapper">
+
+            <div class="table-responsive">
+
+              
+
+                <table class="table customer-table mb-0" id="debtorListTable">
+
+                    <thead>
+                        <tr>
+                            <th>Customer Name</th>
+                            <th>Contact Number</th>
+                            <th>Address</th>
+                            <th>Credit Given</th>
+                            <th>Advance Received</th>
+                            <th>Net Balance</th>
+                            <th>Status</th>
+                            <th>Advance</th>
+                            <th>Actions</th>
+                            <th>Receivable</th>
+                            <th>History</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (Model.DebtorBalanceDto is not null && Model.DebtorBalanceDto.Count() > 0)
+                        {
+                            @foreach (var debtor in Model.DebtorBalanceDto)
+                            {
+                                <tr>
+                                    <td>
+                                        <i class="fa-solid fa-user-group customer-icon"></i>
+                                        @debtor.Name
+                                    </td>
+
+                                    <td>@debtor.ContactNumber</td>
+                                    <td>@debtor.Address</td>
+                                    <td>@debtor.TotalCreditGiven</td>
+                                    <td>@debtor.TotalAdvanceReceived</td>
+                                    <td>@debtor.NetBalance</td>
+                                    <td>@debtor.BalanceStatus</td>
+                                    <td>
+                                        <span data-debtor-id="@debtor.DebtorId" data-bs-toggle="modal" data-bs-target="#AdvanceDebtorPaymentModal"><i class="fas fa-money-bill-transfer"></i></span>
+                                    </td>
+
+                                    <td class="action-icons">
+                                        <i class="fa-regular fa-eye" data-view-info="Debtor" data-entity-id="@debtor.DebtorId"></i>
+
+                                        <i class="fa-solid fa-pen editDebtor"
+                                           data-debtor-id="@debtor.DebtorId" data-bs-toggle="modal"
+                                           data-bs-target="#updateCustomerModal"></i>
+
+                                        
+                                        <i class="fa-regular fa-trash-can deleteDebtor delete-btn"
+                                           data-debtor-id="@debtor.DebtorId"
+                                           data-debtor-name="@debtor.Name"></i>
+                                    </td>
+
+                                    <td>
+                                        <span data-debtor-name="@debtor.Name" data-debtor-id="@debtor.DebtorId" data-net-balance="@debtor.BalanceAmount" data-status="@debtor.BalanceStatus" data-bs-toggle="modal" data-bs-target="#ReceivableDebtorPaymentModal"><i class="fas fa-money-bill-wave"></i></span>
+                                    </td>
+                                    <td><span data-debtor-name="@debtor.Name" data-debtor-id="@debtor.DebtorId"  data-bs-toggle="modal" data-bs-target="#DebtorTransactionsHistoryModal">  <i class=" fa fa-history"></i></span></td>
+                                </tr>
+                            }
+                        }
+
+                      
+                    </tbody>
+
+                </table>
+
+                <div class="pagination-footer">
+
+                    <div>
+                        Rows per page:
+                        <strong>10</strong>
+                    </div>
+
+                    <div>
+                        1-6 of 6
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-chevron-left page-nav"></i>
+                        &nbsp;&nbsp;
+                        <i class="fa-solid fa-chevron-right page-nav"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/common/site-helper.js"></script>
+    <script src="~/js/common/ajax-helper.js"></script>
+    <script src="~/js/setup/debtor/debtor-get.js"></script>
+    <script src="~/js/setup/debtor/Debtor-create.js"></script>
+    <script src="~/js/setup/debtor/Debtor-update.js"></script>
+    <script src="~/js/advancepayment/debtor-advance-payment-ui.js"></script>
+    <script src="~/js/advancepayment/debtor-advance-payment-create.js"></script>
+    <script src="~/js/receivablepayment/debtor-receivable-payment-ui.js"></script>
+    <script src="~/js/receivablepayment/debtor-receivable-payment-create.js"></script>
+    <script src="~/js/setup/debtor/debtor-transactions-history-get.js"></script>
+    <script src="~/js/common/table-search.js"></script>
+    <script src="~/js/setup/debtor/debtor-delete.js"></script>
+    <script src="~/js/setup/debtor/debtor-info-register.js"></script>
+
+}

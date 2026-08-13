@@ -1,0 +1,51 @@
+﻿@model TableDto
+
+<h3>Create Table</h3>
+
+<form id="TableForm" enctype="multipart/form-data">
+
+    @Html.AntiForgeryToken()
+    <div class="mb-3">
+        <label asp-for="OutletId"
+               class="form-label"></label>
+
+        <select asp-for="OutletId" asp-items="ViewBag.Outlets" class="form-select">
+@*             <option value="">
+                -- Select Outlet --
+            </option> *@
+        </select>
+        <span asp-validation-for="OutletId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Name</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+
+    <div class="mb-3">
+        <label>Capacity</label>
+        <input asp-for="Capacity" class="form-control" />
+        <span asp-validation-for="Capacity" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+
+        <label>Remarks</label>
+        <textarea asp-for="Remarks" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Remarks" class="text-danger"></span>
+    </div>
+
+    <div class="form-check mb-3">
+        <label>IsOccupied</label>
+        <input asp-for="IsOccupied" class="form-check-input" />
+    </div>
+
+
+    <button class="btn btn-success" type="button" id="btnSave">
+        Save
+    </button>
+
+</form>
+

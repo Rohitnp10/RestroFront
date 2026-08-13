@@ -1,0 +1,66 @@
+@model IEnumerable<RestroFront.Models.DTOs.Setup.SettingDto>
+@{
+    ViewData["Title"] = "Settings";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+<div class="container-fluid py-2">
+    @Html.AntiForgeryToken()
+    <div class="custom-breadcrumb mb-3" style="background:#f7f0eb;padding:12px 15px;border-radius:4px;">
+        <a href="#" style="text-decoration:none;color:#003566;font-weight:500;">Dashboard</a>
+        &nbsp;&gt;&nbsp;
+        <span class="text-muted">Settings</span>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-white">
+            <h5 class="mb-0"><i class="fa-solid fa-gear me-2"></i>System Settings</h5>
+        </div>
+
+        <div class="card-body">
+            <table class="table table-hover align-middle" id="settingsTable">
+                <thead>
+                    <tr>
+                        <th style="width:5%;">Enabled</th>
+                        <th style="width:25%;">Key</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var setting in Model)
+                    {
+                        var isChecked = string.Equals(setting.Value, "true", StringComparison.OrdinalIgnoreCase);
+                        <tr data-setting-id="@setting.SettingId">
+                            <td>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input setting-toggle"
+                                           type="checkbox"
+                                           role="switch"
+                                           data-setting-id="@setting.SettingId"
+                                    @(isChecked ? "checked" : "") />
+                                </div>
+                            </td>
+                            <td><strong>@setting.Key</strong></td>
+                            <td class="text-muted">@setting.Description</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+      <script>
+        (function () {
+        const systemSetting = @Html.Raw(ViewBag.SystemSetting);
+        localStorage.setItem('systemSetting', JSON.stringify(systemSetting));
+
+        })();
+    </script>
+
+    <script src="~/js/common/site-helper.js"></script>
+    <script src="~/js/common/ajax-helper.js"></script>
+    <script src="~/js/setup/setting/setting-update.js"></script>
+}

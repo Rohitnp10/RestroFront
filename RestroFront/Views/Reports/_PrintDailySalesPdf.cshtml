@@ -1,0 +1,178 @@
+@model DailySalesReportFilter
+@{ Layout = null; }
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; color:#1f2937; margin:0; padding:0; }
+    .report-header { background: linear-gradient(135deg, #0f3d3e 0%, #1a5c5e 100%); color:#fff; padding:18px 24px; margin-bottom:16px; border-radius:6px; }
+    .report-header h1 { margin:0; font-size:20px; font-weight:700; letter-spacing:.3px; }
+    .report-header .meta { margin-top:8px; font-size:11px; opacity:.9; display:flex; justify-content:space-between; }
+    .section-title { font-size:12.5px; font-weight:700; color:#0f3d3e; margin:18px 0 6px; padding-bottom:4px; border-bottom:2px solid #0f3d3e; }
+    table { width:100%; border-collapse:collapse; margin-top:4px; }
+    thead th { background:#0f3d3e; color:#fff; padding:6px 8px; text-align:left; font-size:10.3px; text-transform:uppercase; letter-spacing:.3px; }
+    tbody td { padding:6px 8px; border-bottom:1px solid #e5e7eb; font-size:10.3px; }
+    tbody tr:nth-child(even) { background:#f8fafa; }
+    .text-end { text-align:right; }
+    .text-center { text-align:center; }
+    .totals-row td { font-weight:700; background:#eef6f6; border-top:2px solid #0f3d3e; }
+    .footer-note { margin-top:14px; font-size:9.5px; color:#6b7280; text-align:right; }
+    .empty-state { text-align:center; padding:14px; color:#9ca3af; font-style:italic; font-size:10.5px; }
+</style>
+</head>
+<body>
+    <div class="report-header">
+        <h1>Daily Sales Report</h1>
+        <div class="meta">
+            <span>@Model.ReportDate.ToString("dd MMM yyyy")</span>
+            <span>Branch: @Model.BranchId @(Model.OutletId.HasValue ? $" | Outlet: {Model.OutletId}" : "")</span>
+        </div>
+    </div>
+
+    @{ var d = Model.DailySalesReport; }
+
+    <div class="section-title">Sales Overview</div>
+    @if (d.salesStatusAmountInfo != null && d.salesStatusAmountInfo.Any())
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th class="text-end">Total Sales</th>
+                    <th class="text-end">Cancelled</th>
+                    <th class="text-end">Complimentary</th>
+                    <th class="text-end">Returned</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in d.salesStatusAmountInfo)
+                {
+                    <tr>
+                        <td>@row.ReportDate.ToString("dd MMM yyyy")</td>
+                        <td class="text-end">@row.TotalSales.ToString("N2")</td>
+                        <td class="text-end">@row.Cancelled.ToString("N2")</td>
+                        <td class="text-end">@row.Complimentary.ToString("N2")</td>
+                        <td class="text-end">@row.Returned.ToString("N2")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="empty-state">No sales overview data.</div>
+    }
+
+    <div class="section-title">Payment Method Breakdown</div>
+    @if (d.salesPaymentInfos != null && d.salesPaymentInfos.Any())
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th>Payment Method</th>
+                    <th class="text-center">Bills</th>
+                    <th class="text-end">Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in d.salesPaymentInfos)
+                {
+                    <tr>
+                        <td>@row.PaymentName</td>
+                        <td class="text-center">@row.Bills</td>
+                        <td class="text-end">@row.Amount.ToString("N2")</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr class="totals-row">
+                    <td>Total</td>
+                    <td class="text-center">@d.salesPaymentInfos.Sum(x => x.Bills)</td>
+                    <td class="text-end">@d.salesPaymentInfos.Sum(x => x.Amount).ToString("N2")</td>
+                </tr>
+            </tfoot>
+        </table>
+    }
+    else
+    {
+        <div class="empty-state">No payment data.</div>
+    }
+
+    <div class="section-title">Order Type Breakdown</div>
+    @if (d.salesOrderTypeAmountInfo != null && d.salesOrderTypeAmountInfo.Any())
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th>Order Type</th>
+                    <th class="text-center">Orders</th>
+                    <th class="text-end">Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in d.salesOrderTypeAmountInfo)
+                {
+                    <tr>
+                        <td>@row.OrderType</td>
+                        <td class="text-center">@row.Orders</td>
+                        <td class="text-end">@row.Amount.ToString("N2")</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr class="totals-row">
+                    <td>Total</td>
+                    <td class="text-center">@d.salesOrderTypeAmountInfo.Sum(x => x.Orders)</td>
+                    <td class="text-end">@d.salesOrderTypeAmountInfo.Sum(x => x.Amount).ToString("N2")</td>
+                </tr>
+            </tfoot>
+        </table>
+    }
+    else
+    {
+        <div class="empty-state">No order type data.</div>
+    }
+
+    <div class="section-title">Token Type Breakdown</div>
+    @if (d.salesTokenTypeAmountInfo != null && d.salesTokenTypeAmountInfo.Any())
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th>Token Type</th>
+                    <th class="text-end">Total Items</th>
+                    <th class="text-end">Total Quantity</th>
+                    <th class="text-end">Total Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in d.salesTokenTypeAmountInfo)
+                {
+                    <tr>
+                        <td>@row.TokenType</td>
+                        <td class="text-end">@row.TotalItems.ToString("N2")</td>
+                        <td class="text-end">@row.TotalQuantity.ToString("N2")</td>
+                        <td class="text-end">@row.TotalAmount.ToString("N2")</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr class="totals-row">
+                    <td>Total</td>
+                    <td class="text-end">@d.salesTokenTypeAmountInfo.Sum(x => x.TotalItems).ToString("N2")</td>
+                    <td class="text-end">@d.salesTokenTypeAmountInfo.Sum(x => x.TotalQuantity).ToString("N2")</td>
+                    <td class="text-end">@d.salesTokenTypeAmountInfo.Sum(x => x.TotalAmount).ToString("N2")</td>
+                </tr>
+            </tfoot>
+        </table>
+    }
+    else
+    {
+        <div class="empty-state">No token type data.</div>
+    }
+
+    <div class="footer-note">Generated on @DateTime.Now.ToString("dd MMM yyyy, hh:mm tt")</div>
+</body>
+</html>

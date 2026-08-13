@@ -1,0 +1,244 @@
+@model ItemCancellationReportViewModel
+
+@{
+    var totalItems = Model.Reports.Sum(x => x.Quantity);
+    var totalOrders = Model.Reports.Select(x => x.OrdersId).Distinct().Count();
+}
+
+<div class="report-page">
+
+    <div class="report-card">
+
+        <div class="report-header">
+
+            <div>
+
+                <div class="title">
+                    <i class="fa-solid fa-ban"></i>
+                    Item Cancellation Report
+                </div>
+
+                <div class="subtitle">
+                    Cancelled item transactions
+                </div>
+
+            </div>
+
+        </div>
+
+        <form method="get" asp-action="ItemCancellationReport">
+
+            <div class="filter-row">
+
+                <div>
+                    <label>From Date (English)</label><br />
+                    <input type="text"
+                           id="FromDateEn"
+                           name="fromDate"
+                           class="form-control"
+                           data-date-sync="FromDate"
+                           data-date-role="english"
+                           value="@Model.FromDate.ToString("yyyy-MM-dd")"
+                           placeholder="YYYY-MM-DD"
+                           autocomplete="off" />
+                </div>
+
+                <div>
+                    <label>From Date (Nepali)</label><br />
+                    <input type="text"
+                           id="FromDateNp"
+                           class="form-control"
+                           data-date-sync="FromDate"
+                           data-date-role="nepali"
+                           placeholder="YYYY-MM-DD"
+                           autocomplete="off" />
+                </div>
+
+                <div>
+                    <label>To Date (English)</label><br />
+                    <input type="text"
+                           id="ToDateEn"
+                           name="toDate"
+                           class="form-control"
+                           data-date-sync="ToDate"
+                           data-date-role="english"
+                           value="@Model.ToDate.ToString("yyyy-MM-dd")"
+                           placeholder="YYYY-MM-DD"
+                           autocomplete="off" />
+                </div>
+
+                <div>
+                    <label>To Date (Nepali)</label><br />
+                    <input type="text"
+                           id="ToDateNp"
+                           class="form-control"
+                           data-date-sync="ToDate"
+                           data-date-role="nepali"
+                           placeholder="YYYY-MM-DD"
+                           autocomplete="off" />
+                </div>
+                <div>
+
+                    <label>Outlet</label><br />
+
+                    <select asp-items="@ViewBag.Outlets" value="@Model.OutletId" asp-for="@Model.OutletId"></select>
+
+                </div>
+                <div>
+
+                    <label>User</label><br />
+
+                    <select asp-items="@ViewBag.Members" value="@Model.UserId" asp-for="@Model.UserId"></select>
+
+                </div>
+
+                <div style="padding-top:24px">
+
+                    <button class="btn-search">
+                        Search
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+        <div class="d-flex gap-2">
+            <button id="ItemCancellationExcel" class="btn btn-success rounded-pill px-4">
+                <i class="fa-solid fa-file-excel me-2"></i>Excel
+            </button>
+
+            <button id="ItemCancellationPdf" class="btn btn-danger rounded-pill px-4">
+                <i class="fa-solid fa-file-pdf me-2"></i>PDF
+            </button>
+        </div>
+
+
+        <div class="summary-row">
+
+            <div class="summary-chip">
+
+                Cancelled Quantity
+
+                <br />
+
+                <b>@totalItems</b>
+
+            </div>
+
+          
+
+            <div class="summary-chip">
+
+                Orders Affected
+
+                <br />
+
+                <b>@totalOrders</b>
+
+            </div>
+
+        </div>
+
+        <div style="overflow-x:auto">
+
+            <div class="filter-row" style="padding: 0 15px 15px;">
+                <input type="text"
+                       class="form-control"
+                       placeholder="Search..."
+                       data-role="table-search"
+                       data-search-target="#itemCancellationReportTable"
+                       style="max-width:250px;" />
+            </div>
+
+            <table class="table sales-table" id="itemCancellationReportTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Order No</th>
+                        <th>Date</th>
+                        <th>Outlet</th>
+                        <th>Table</th>
+                        <th>Item</th>
+                        <th class="num">Qty</th>
+                        <th class="num">Unit Price</th>
+                        <th>Cancellation Type</th>
+                        <th>Remarks</th>
+                        <th>Cancelled By</th>
+                        <th>Cancelled Date</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @if (Model.Reports.Any())
+                    {
+                        foreach (var item in Model.Reports)
+                        {
+                            <tr>
+
+                                <td>@item.OrderNo</td>
+
+                                <td>@item.OrderDate.ToString("dd-MMM-yyyy")</td>
+
+                                <td>@item.OutletName</td>
+
+                                <td>@item.TableName</td>
+
+                                <td>@item.ItemName</td>
+
+                                <td class="num">@item.Quantity</td>
+
+                                <td class="num">
+                                    Rs @item.UnitPrice.ToString("0.00")
+                                </td>
+
+                                <td>@item.CancellationType</td>
+
+                                <td>@item.CancellationRemarks</td>
+
+                                <td>@item.CancelledBy</td>
+
+                                <td>
+                                    @(item.CancelledDate?.ToString("dd-MMM-yyyy HH:mm") ?? "-")
+                                </td>
+
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+
+                            <td colspan="12" class="text-center">
+
+                                No records found
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/common/table-search.js"></script>
+    <script>
+        $(function () { ReportExport.init({ reportKey: 'ItemCancellation', route: '/Items-Cancellation-Report' }); 
+        NepaliDateSync.init();
+        });
+    </script>
+}

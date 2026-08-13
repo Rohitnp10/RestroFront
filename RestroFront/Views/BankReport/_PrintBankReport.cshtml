@@ -1,0 +1,81 @@
+@model RestroFront.Models.BankReportPrintDto
+@{
+    Layout = null;   // no site layout/nav - standalone printable document
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Bank Report - @Model.ReportDate.ToString("yyyy-MM-dd")</title>
+    <style>
+        body { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: #222; margin: 20px; }
+        h2 { margin-bottom: 2px; }
+        h4 { margin: 18px 0 4px 0; }
+        .sub { color: #666; margin-bottom: 16px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+        th, td { border: 1px solid #999; padding: 6px 8px; }
+        th { background: #f0f0f0; text-align: left; }
+        td.num, th.num { text-align: right; }
+        .bank-summary td:first-child { font-weight: bold; width: 25%; }
+        .bank-block { margin-bottom: 22px; page-break-inside: avoid; }
+        @@media print {
+            .no-print { display: none; }
+            body { margin: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="no-print" onclick="window.print()" style="margin-bottom:12px;">Print</button>
+
+    <h2>Bank Report</h2>
+    <div class="sub">Branch: @Model.BranchName &nbsp;|&nbsp; Date: @Model.ReportDate.ToString("yyyy-MM-dd")</div>
+
+    @foreach (var bank in Model.Summary)
+    {
+        var bankTxns = Model.Transactions.Where(t => t.BankId == bank.BankId).ToList();
+
+        <div class="bank-block">
+            <h4>@bank.BankName</h4>
+            <table class="bank-summary">
+                <tr>
+                    <td>Opening: Rs @bank.OpeningBalance.ToString("N2")</td>
+                    <td>Bank In: Rs @bank.TotalBankIn.ToString("N2")</td>
+                    <td>Bank Out: Rs @bank.TotalBankOut.ToString("N2")</td>
+                    <td>Closing: Rs @bank.ClosingBalance.ToString("N2")</td>
+                </tr>
+            </table>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Particulars</th>
+                        <th class="num">Bank In</th>
+                        <th class="num">Bank Out</th>
+                        <th>Remarks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!bankTxns.Any())
+                    {
+                        <tr><td colspan="4" style="text-align:center;">No transactions.</td></tr>
+                    }
+                    else
+                    {
+                        @foreach (var t in bankTxns)
+                        {
+                            <tr>
+                                <td>@t.Particulars</td>
+                                <td class="num">@(t.BankIn > 0 ? t.BankIn.ToString("N2") : "-")</td>
+                                <td class="num">@(t.BankOut > 0 ? t.BankOut.ToString("N2") : "-")</td>
+                                <td>@t.Remarks</td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+</body>
+</html>

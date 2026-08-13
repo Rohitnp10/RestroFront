@@ -1,0 +1,261 @@
+@model AddOrderViewModel
+@{
+    ViewData["Title"] = "Order POS";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/order-create.css" asp-append-version="true" />
+}
+
+@Html.AntiForgeryToken()
+<div class="pos-container">
+
+    <!-- LEFT CATEGORY -->
+    <div class="category-panel">
+
+        <div class="category-header">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>CATEGORIES</span>
+        </div>
+
+        <div class="category-item filtermenuheader active" data-filter-menuheader-id="">
+            <i class="fa-solid fa-border-all cat-icon"></i>
+            <span>All Items</span>
+        </div>
+
+        @foreach (var header in Model.MenuTree.Headers)
+        {
+            <div class="category-item filtermenuheader" data-filter-menuheader-id="@header.MenuHeaderId">
+                <i class="fa-solid fa-utensils cat-icon"></i>
+                <span>@header.Title</span>
+            </div>
+        }
+
+    </div>
+
+    <!-- MIDDLE MENU -->
+    <div class="menu-panel">
+
+        <div class="menu-header">
+            <div class="menu-header-title">
+                <i class="fa-solid fa-utensils"></i>
+                <span>Menu List</span>
+            </div>
+
+            <div class="menu-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="menuSearch" placeholder="Search menu…" />
+            </div>
+        </div>
+
+        <div id="menuContainer">
+
+            @foreach (var header in Model.MenuTree.Headers)
+            {
+                <div class="menu-section">
+                    <div class="menu-section-title">
+                        <span>@header.Title</span>
+                        <span class="section-count">(@header.Menus.Count)</span>
+                    </div>
+
+                    <div class="menu-grid">
+
+                    @foreach (var menu in header.Menus)
+                    {
+                        var hasOptions = (menu.Variations is not null && menu.Variations.Count > 0)
+                            || (menu.Addons is not null && menu.Addons.Count > 0);
+
+                        <div class="menu-card">
+                            <div class="tile-image @(string.IsNullOrEmpty(menu.ImagePath) ? "is-empty" : "")">
+                                @if (!string.IsNullOrEmpty(menu.ImagePath))
+                                {
+                                    <img src="@menu.ImagePath" alt="@menu.Name" loading="lazy"
+                                         onerror="this.parentNode.classList.add('is-empty');this.remove();" />
+                                }
+
+                                @if (hasOptions)
+                                {
+                                    @if (menu.Variations is not null && menu.Variations.Count > 0)
+                                    {
+                                        var prices = menu.Variations.Select(x => x.Price).ToList();
+                                        decimal max = prices.Max();
+                                        decimal min = prices.Min();
+
+                                        <div class="tile-price">
+                                            Rs @min <span class="range-sep">–</span> Rs @max
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="tile-price">Rs @menu.Price</div>
+                                    }
+                                }
+                                else
+                                {
+                                    <div class="tile-price">Rs @menu.Price</div>
+                                }
+                            </div>
+
+                            <div class="tile-name" title="@menu.Name">@menu.Name</div>
+
+                            @if (hasOptions)
+                            {
+                                <div class="tile-actions tile-actions--single">
+                                    <button class="btn-add btn-variationandaddon-customize"
+                                            data-menuheader-id="@menu.MenuHeaderId"
+                                            data-id="@menu.MenuId"
+                                            data-name="@menu.Name"
+                                            data-price="@menu.Price">
+                                        <i class="fa-solid fa-sliders"></i>
+                                        CHOOSE OPTIONS
+                                    </button>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="tile-actions">
+                                    <button class="btn-note btn-customize"
+                                            title="Add a note for this item"
+                                            data-menuheader-id="@menu.MenuHeaderId"
+                                            data-id="@menu.MenuId"
+                                            data-name="@menu.Name"
+                                            data-price="@menu.Price">
+                                        <i class="fa-solid fa-pen-to-square"></i>
+                                        CUSTOMIZE
+                                    </button>
+
+                                    <!-- ADD (becomes an in-place stepper once in cart) -->
+                                    <div class="addorder2Cart-div"
+                                         id="addorder2Cart-div-@menu.MenuId"
+                                         data-menu-id="@menu.MenuId"
+                                         data-name="@menu.Name"
+                                         data-price="@menu.Price">
+                                        <button class="btn-add add-to-cart-btn"
+                                                id="cart-btn-@menu.MenuId"
+                                                data-id="@menu.MenuId"
+                                                data-name="@menu.Name"
+                                                data-price="@menu.Price">
+                                            <i class="fa-solid fa-cart-plus"></i>
+                                            ADD TO CART
+                                        </button>
+                                    </div>
+                                </div>
+                            }
+
+                        </div>
+                    }
+
+                    </div>
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT CART -->
+    <div class="cart-panel">
+
+        <div class="cart-header">
+            <span class="cart-header-title">
+                <i class="fa-solid fa-cart-shopping"></i>
+                Order Items
+            </span>
+            <span class="cart-count-badge" id="cartCount">0</span>
+        </div>
+
+        <!-- ORDER CONTEXT (pinned at the top — set this first) -->
+        <div class="order-info-wrapper">
+
+            <!-- TABLE SELECT -->
+            <div class="order-field">
+                <label for="selectTable">Table</label>
+                <select asp-items="ViewBag.tableLists" id="selectTable">
+                    <option value="">-- Select Table --</option>
+                </select>
+            </div>
+
+            <!-- ORDERTYPE SELECT -->
+            <div class="order-field">
+                <label for="selectOrderType">Order Type</label>
+                <select asp-items="ViewBag.OrderTypeLists" id="selectOrderType"></select>
+            </div>
+
+            <!-- NO OF CUSTOMERS -->
+            <div class="order-field">
+                <label for="noOfCustomers">No. of Customers</label>
+                <input id="noOfCustomers" type="number" min="1" placeholder="e.g. 2" />
+            </div>
+
+            <!-- ORDER REMARK -->
+            <div class="order-field order-field--full">
+                <label for="orderRemarks">Order Remarks</label>
+                <input id="orderRemarks" type="text" placeholder="Enter order remarks…" />
+            </div>
+
+        </div>
+
+        @* Inline customize card + variation/addon drawer target (built by JS) *@
+        <div class="customize-menu-card"></div>
+        <div id="menuDrawerContainer"></div>
+
+        <!-- CART ITEMS (scrolls) -->
+        <div class="cart-items" id="cartItems">
+
+            <div class="cart-empty text-center" id="emptyCart">
+                <div class="cart-empty-icon">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                </div>
+                <p class="cart-empty-title">No items in cart</p>
+                <p class="cart-empty-sub">Tap <b>Add</b> on a product to start the order.</p>
+            </div>
+
+        </div>
+
+        <!-- CART FOOTER (totals + confirm, pinned) -->
+        <div class="cart-footer">
+
+            <div class="totals-row">
+                <span>Sub Total</span>
+                <span>Rs <strong id="subTotal">0.00</strong></span>
+            </div>
+
+            <div class="totals-row discountdiv">
+                <span>Discount</span>
+                <span><input type="number" id="orderedDiscount" /></span>
+            </div>
+
+            <div class="totals-row afterdiscountdiv">
+                <span>Total After Discount</span>
+                <span>Rs <strong id="totalAfterDiscount">0.00</strong></span>
+            </div>
+
+            <div class="totals-row">
+                <span>Service Charge (13%)</span>
+                <span>Rs <strong id="serviceCharge">0.00</strong></span>
+            </div>
+
+            <div class="totals-row grand">
+                <span>Grand Total</span>
+                <span>Rs <strong id="grandTotal">0.00</strong></span>
+            </div>
+
+            <button class="btn-confirm-order" id="confirm-order">
+                <i class="fa-solid fa-circle-check"></i>
+                Confirm Order
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/common/site-helper.js"></script>
+    <script src="~/js/common/ajax-helper.js"></script>
+    <script src="~/js/Order/menu-order-get.js"></script>
+    <script src="~/js/Order/order-ui.js"></script>
+    <script src="~/js/Order/order-create.js"></script>
+    <script src="~/js/order/menu-variation-addon-get.js"></script>
+}

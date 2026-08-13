@@ -1,0 +1,201 @@
+@using RestaurantManagementSystem.Application.DTOs.Printer
+@model PrinterDto
+
+<style>
+    .printer-modal {
+        border: none;
+        border-radius: 4px;
+    }
+
+    .printer-modal-header {
+        background: #003566;
+        color: white;
+        border: none;
+        padding: 18px 24px;
+    }
+
+        .printer-modal-header h4 {
+            font-size: 30px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .printer-modal-header i {
+            font-size: 30px;
+        }
+
+    .printer-modal-body {
+        background: #f3f3f3;
+        padding: 35px;
+    }
+
+    .printer-input {
+        height: 56px;
+        border-radius: 4px;
+        border: 1px solid #b8b8b8;
+        font-size: 17px;
+        background: white;
+    }
+
+        .printer-input:focus {
+            box-shadow: none;
+            border-color: #003566;
+        }
+
+    .form-check-label {
+        font-size: 18px;
+        color: #666;
+    }
+
+    .form-check-input {
+        width: 24px;
+        height: 24px;
+    }
+
+    .printer-modal-footer {
+        border-top: 1px solid #ddd;
+        background: white;
+        padding: 12px 25px;
+    }
+
+    .btn-add {
+        background: #003566;
+        color: white;
+        border: none;
+        padding: 10px 28px;
+        border-radius: 4px;
+        box-shadow: 0 3px 8px rgba(0,0,0,.18);
+    }
+
+        .btn-add:hover {
+            background: #ef8200;
+            color: white;
+        }
+
+    .btn-clear {
+        border: none;
+        background: transparent;
+        color: #003566;
+        font-weight: 500;
+        margin-right: 15px;
+    }
+</style>
+
+<form id="UpdatePrinterForm">
+    @Html.AntiForgeryToken()
+
+    <div class="modal fade"
+         id="updatePrinterModal"
+         tabindex="-1"
+         aria-hidden="true">
+        <input type="hidden" asp-for="PrinterId" id="UpdatePrinterId" />
+
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content printer-modal">
+
+                <div class="modal-header printer-modal-header">
+                    <div class="d-flex align-items-center">
+                        <i class="fa-solid fa-print me-3"></i>
+                        <h4 class="mb-0">Update Printer</h4>
+                    </div>
+
+                    <button type="button"
+                            class="btn-close btn-close-white"
+                            data-bs-dismiss="modal"
+                            aria-label="Close">
+                    </button>
+                </div>
+
+                <div class="modal-body printer-modal-body">
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <input type="text"
+                                   asp-for="Name"
+                                   class="form-control printer-input"
+                                   id="UpdatePrinterDisplayName"
+                                   placeholder="Printer Name *" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <select asp-for="ConnectionType"
+                                    class="form-select printer-input"
+                                    id="UpdatePrinterConnectionType">
+                                <option value="">Connection Type *</option>
+                                <option value="1">Network</option>
+                                <option value="2">USB</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mt-1 d-none" id="UpdatePrinterNetworkWrapper">
+                        <div class="col-md-6">
+                            <input type="text"
+                                   asp-for="IpAddress"
+                                   class="form-control printer-input"
+                                   id="UpdatePrinterIpAddress"
+                                   placeholder="IP Address" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <input type="number"
+                                   asp-for="Port"
+                                   class="form-control printer-input"
+                                   id="UpdatePrinterPort"
+                                   placeholder="Port (default 9100)" />
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mt-1 d-none" id="UpdatePrinterUsbWrapper">
+                        <div class="col-md-12">
+                            <input type="text"
+                                   asp-for="PrinterName"
+                                   class="form-control printer-input"
+                                   id="UpdatePrinterDeviceName"
+                                   placeholder="Windows Printer Name (as in Devices and Printers) *" />
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mt-1">
+                        <div class="col-md-6">
+                            <select asp-for="TokenTypeId"
+                                    asp-items="@ViewBag.TokenTypes"
+                                    class="form-select printer-input"
+                                    id="UpdateTokenTypeId">
+                            </select>
+                        </div>
+
+                        <div class="col-md-6">
+                            <select asp-for="OutletId"
+                                    asp-items="@ViewBag.Outlets"
+                                    class="form-select printer-input"
+                                    id="UpdateOutletId">
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mt-5">
+                        <div class="form-check mb-3">
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   asp-for="IsActive"
+                                   id="UpdatePrinterIsActive" />
+
+                            <label class="form-check-label"
+                                   for="UpdatePrinterIsActive">
+                                Is Active
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer printer-modal-footer">
+                    <button type="button" class="btn-clear" id="btnPrinterUpdateClear">CLEAR</button>
+                    <button class="btn-add" id="btnPrinterUpdate" type="button">UPDATE</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,198 @@
+﻿@model TableDto
+
+<style>
+    .table-modal {
+        border-radius: 6px;
+        overflow: hidden;
+        border: none;
+    }
+
+    .table-modal-header {
+        background: var(--primary);
+        color: white;
+        padding: 15px 20px;
+    }
+
+        .table-modal-header h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 0;
+        }
+
+    .table-modal .form-control,
+    .table-modal .form-select {
+        border: 1px solid var(--border);
+        border-radius: 4px;
+    }
+
+    .btn-cancel {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .btn-save {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 4px;
+    }
+</style>
+
+<div class="modal fade"
+     id="tableCreateModal"
+     tabindex="-1"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content table-modal">
+
+            <!-- Header -->
+            <div class="modal-header table-modal-header">
+
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-chair me-3 fs-3"></i>
+
+                    <div>
+                        <h4>Create Table</h4>
+                    </div>
+                </div>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body p-4">
+
+                <form id="TableForm" enctype="multipart/form-data">
+
+                    @Html.AntiForgeryToken()
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <label asp-for="OutletId" class="form-label">
+                                Outlet
+                            </label>
+
+                            <select asp-for="OutletId"
+                                    asp-items="ViewBag.Outlets"
+                                    class="form-select">
+                            </select>
+
+                            <span asp-validation-for="OutletId"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label asp-for="Name" class="form-label">
+                                Table Name
+                            </label>
+
+                            <input asp-for="Name"
+                                   class="form-control" />
+
+                            <span asp-validation-for="Name"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <label asp-for="Capacity"
+                                   class="form-label">
+                                Capacity
+                            </label>
+
+                            <input asp-for="Capacity"
+                                   class="form-control" />
+
+                            <span asp-validation-for="Capacity"
+                                  class="text-danger">
+                            </span>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3 d-flex align-items-end">
+
+                            <div class="form-check">
+
+                                <input asp-for="IsOccupied"
+                                       class="form-check-input" />
+
+                                <label asp-for="IsOccupied"
+                                       class="form-check-label">
+                                    Is Occupied
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label asp-for="Remarks"
+                               class="form-label">
+                            Remarks
+                        </label>
+
+                        <textarea asp-for="Remarks"
+                                  class="form-control"
+                                  rows="3">
+                        </textarea>
+
+                        <span asp-validation-for="Remarks"
+                              class="text-danger">
+                        </span>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-link btn-cancel"
+                        data-bs-dismiss="modal">
+                    CANCEL
+                </button>
+
+                <button type="button"
+                        class="btn btn-save"
+                        id="btnSave">
+                    SAVE
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/common/site-helper.js"></script>
+    <script src="~/js/common/ajax-helper.js"></script>
+}

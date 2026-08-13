@@ -1,0 +1,378 @@
+@using RestroFront.Models.DTOs.Bill
+@model BillInfoViewModel
+
+
+@{
+    var bills = Model.Bill ?? new List<BillDto>();
+
+    var totalSub = bills.Sum(x => x.SubTotalAmount);
+    var totalDiscount = bills.Sum(x => x.DiscountAmount);
+    var totalVat = bills.Sum(x => x.VatAmount);
+    var totalAmount = bills.Sum(x => x.TotalAmount);
+}
+
+
+<partial id="BillDetailModal" name="_BillDetailModal" />
+
+
+<div class="report-card">
+
+
+
+    <form method="get"
+          asp-action="BillInfo">
+
+
+        <div class="filter-row">
+
+            <div>
+                <label>From Date (English)</label><br />
+                <input asp-for="FromDate"
+                       type="text"
+                       id="FromDateEn"
+                       name="fromDate"
+                       class="form-control"
+                       data-date-sync="FromDate"
+                       data-date-role="english"
+                       value="@Model.FromDate.ToString("yyyy-MM-dd")"
+                       placeholder="YYYY-MM-DD"
+                       autocomplete="off" />
+            </div>
+
+            <div>
+                <label>From Date (Nepali)</label><br />
+                <input type="text"
+                       id="FromDateNp"
+                       class="form-control"
+                       data-date-sync="FromDate"
+                       data-date-role="nepali"
+                       placeholder="YYYY-MM-DD"
+                       autocomplete="off" />
+            </div>
+
+            <div>
+                <label>To Date (English)</label><br />
+                <input asp-for="ToDate"
+                       type="text"
+                       id="ToDateEn"
+                       name="toDate"
+                       class="form-control"
+                       data-date-sync="ToDate"
+                       data-date-role="english"
+                       value="@Model.ToDate.ToString("yyyy-MM-dd")"
+                       placeholder="YYYY-MM-DD"
+                       autocomplete="off" />
+            </div>
+
+            <div>
+                <label>To Date (Nepali)</label><br />
+                <input type="text"
+                       id="ToDateNp"
+                       class="form-control"
+                       data-date-sync="ToDate"
+                       data-date-role="nepali"
+                       placeholder="YYYY-MM-DD"
+                       autocomplete="off" />
+            </div>
+
+
+            <div>
+
+                <label>
+                    User
+                </label>
+
+                <select class="form-control" asp-items="@ViewBag.Members" value="@Model.UserId" asp-for="@Model.UserId"></select>
+
+            </div>
+
+            <div>
+                <label>
+                    Bill NO
+                </label>
+
+                <input type="text"
+                       value="@Model.BillNo"
+                       asp-for="@Model.BillNo"
+                       class="form-control"
+                       placeholder="Bill No" />
+            </div>
+
+
+            <div>
+
+                <label>
+                    IsIrdSync
+                </label>
+
+                <select class="form-control" value="@Model.IsIrdSync" asp-for="@Model.IsIrdSync">
+                    <option value="null">All</option>
+                    <option value="0">Un Synced</option>
+                    <option value="1">Synced</option>
+                </select>
+
+            </div>
+
+
+            <div style="padding-top:25px">
+
+                <button class="btn btn-primary">
+                    Search
+                </button>
+
+            </div>
+
+
+        </div>
+
+
+    </form>
+    <div class="d-flex gap-2">
+        <button id="BillInfoExcel" class="btn btn-success rounded-pill px-4">
+            <i class="fa-solid fa-file-excel me-2"></i>Excel
+        </button>
+
+        <button id="BillInfoPdf" class="btn btn-danger rounded-pill px-4">
+            <i class="fa-solid fa-file-pdf me-2"></i>PDF
+        </button>
+    </div>
+
+
+
+
+
+    <div class="summary-row">
+
+
+        <div class="summary-chip">
+            Bills:
+            <b>@bills.Count</b>
+        </div>
+
+
+        <div class="summary-chip">
+            Sub Total:
+            <b>
+                Rs @totalSub.ToString("0.00")
+            </b>
+        </div>
+
+
+        <div class="summary-chip">
+            Discount:
+            <b>
+                Rs @totalDiscount.ToString("0.00")
+            </b>
+        </div>
+
+
+        <div class="summary-chip">
+            VAT:
+            <b>
+                Rs @totalVat.ToString("0.00")
+            </b>
+        </div>
+
+
+        <div class="summary-chip">
+            Total:
+            <b>
+                Rs @totalAmount.ToString("0.00")
+            </b>
+        </div>
+
+
+    </div>
+
+
+
+    <div class="filter-row" style="padding: 0 15px 15px;">
+        <input type="text"
+               class="form-control"
+               placeholder="Search..."
+               data-role="table-search"
+               data-search-target="#billReportTable"
+               style="max-width:250px;" />
+    </div>
+
+    <table class="table sales-table" id="billReportTable">
+
+
+        <thead>
+
+            <tr>
+
+                <th>Bill No</th>
+                <th>Date</th>
+                <th>Order</th>
+                <th>Sub Total</th>
+                <th>Discount</th>
+                <th>VAT</th>
+                <th>Total</th>
+                <th>Ird Sync Status</th>
+                <th>Print</th>
+                <th>View</th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+
+            @if (bills.Any())
+            {
+
+
+                foreach (var bill in bills)
+                {
+
+
+                    <tr class="bill-row"
+                        data-id="@bill.BillId">
+
+
+                        <td>
+                            @bill.BillNo
+                        </td>
+
+
+                        <td>
+                            @bill.BillDate.ToString("yyyy-MM-dd HH:mm")
+                        </td>
+
+
+                        <td>
+                            @bill.OrdersId
+                        </td>
+
+
+                        <td class="num">
+                            @bill.SubTotalAmount.ToString("0.00")
+                        </td>
+
+
+                        <td class="num">
+                            @bill.DiscountAmount.ToString("0.00")
+                        </td>
+
+
+                        <td class="num">
+                            @bill.VatAmount.ToString("0.00")
+                        </td>
+
+
+                        <td class="num">
+
+                            <b>
+                                @bill.TotalAmount.ToString("0.00")
+                            </b>
+
+                        </td>
+
+
+                        <td>
+                            @if (bill.isIrdSync)
+                            {
+                                <span class="badge bg-success">Synced</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning">Pending</span>
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-primary btn-sync-bill ms-1"
+                                        data-bill-id="@bill.BillId">
+                                    <i class="fa-solid fa-rotate"></i> Sync
+                                </button>
+                            }
+                        </td>
+
+                        <td>
+                            <button type="button"
+                                    class="btn btn-sm btn-secondary btn-print-bill"
+                                    data-bill-id="@bill.BillId"
+                                    data-order-id="@bill.OrdersId">
+                                <i class="fa-solid fa-print"></i>
+                            </button>
+                        </td>
+                        <td>
+                            <button type="button" class="btn btn-primary" onclick="printBill(@bill.BillId, @bill.OrdersId, [1])">
+                                Print Tax Invoice
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="printBill(@bill.BillId, @bill.OrdersId, [2])">
+                                Print Abbreviated
+                            </button>
+                            <button type="button"
+                                    class="btn btn-outline-primary"
+                                    onclick="printBill(@bill.BillId, @bill.OrdersId, [1, 2])">
+                                Print Both
+                            </button>
+                        </td>
+
+
+                        @*      <td>
+                            <i class="bi bi-eye" data-bill-id="@bill.BillId"
+                               data-bs-toggle="modal"
+                               data-bs-target="#billDetailModal"></i>
+                        </td> *@
+
+                    </tr>
+
+
+
+
+                  
+
+
+                }
+
+
+            }
+            else
+            {
+
+
+                <tr>
+
+                    <td colspan="8"
+                        class="text-center">
+
+                        No records found
+
+                    </td>
+
+                </tr>
+
+
+            }
+
+
+        </tbody>
+
+
+    </table>
+
+
+</div>
+
+
+                            
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/common/site-helper.js"></script>
+    <script src="~/js/common/ajax-helper.js"></script>
+    <script src="~/js/common/table-search.js"></script>
+
+    <script src="~/js/reports/bill/billdetail-get.js"></script>
+    <script src="~/js/bill/bill-get.js"></script>
+    <script>
+        $(function () {
+        ReportExport.init({ reportKey: 'BillInfo', route: '/Bill-Report' });
+        NepaliDateSync.init();
+        });
+    </script>
+
+}

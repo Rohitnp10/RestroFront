@@ -1,0 +1,109 @@
+@model BillInfoViewModel
+@{ Layout = null; }
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; color:#1f2937; margin:0; padding:0; }
+    .report-header { background: linear-gradient(135deg, #0f3d3e 0%, #1a5c5e 100%); color:#fff; padding:18px 24px; margin-bottom:16px; border-radius:6px; }
+    .report-header h1 { margin:0; font-size:20px; font-weight:700; letter-spacing:.3px; }
+    .report-header .meta { margin-top:8px; font-size:11px; opacity:.9; display:flex; justify-content:space-between; }
+    .summary-row { display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap; }
+    .summary-chip { background:#f8fafa; border:1px solid #e5e7eb; border-radius:8px; padding:8px 14px; font-size:10.5px; }
+    .summary-chip b { display:block; font-size:13px; color:#0f3d3e; margin-top:2px; }
+    table { width:100%; border-collapse:collapse; margin-top:8px; }
+    thead th { background:#0f3d3e; color:#fff; padding:6px 8px; text-align:left; font-size:10.3px; text-transform:uppercase; letter-spacing:.3px; }
+    tbody td { padding:6px 8px; border-bottom:1px solid #e5e7eb; font-size:10.3px; }
+    tbody tr:nth-child(even) { background:#f8fafa; }
+    .text-end { text-align:right; }
+    .text-center { text-align:center; }
+    .badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:9px; font-weight:600; }
+    .badge-success { background:#d1fae5; color:#065f46; }
+    .badge-warning { background:#fef3c7; color:#92400e; }
+    .totals-row td { font-weight:700; background:#eef6f6; border-top:2px solid #0f3d3e; }
+    .footer-note { margin-top:14px; font-size:9.5px; color:#6b7280; text-align:right; }
+    .empty-state { text-align:center; padding:30px; color:#9ca3af; font-style:italic; }
+</style>
+</head>
+<body>
+    @{
+        var bills = Model.Bill ?? new List<RestroFront.Models.DTOs.Bill.BillDto>();
+        var totalSub = bills.Sum(x => x.SubTotalAmount);
+        var totalDiscount = bills.Sum(x => x.DiscountAmount);
+        var totalVat = bills.Sum(x => x.VatAmount);
+        var totalAmount = bills.Sum(x => x.TotalAmount);
+    }
+
+    <div class="report-header">
+        <h1>Bill Report</h1>
+        <div class="meta">
+            <span>@Model.FromDate.ToString("dd MMM yyyy") &ndash; @Model.ToDate.ToString("dd MMM yyyy")</span>
+            <span>@(Model.BillId.HasValue ? $"Bill Id: {Model.BillId}" : "")</span>
+        </div>
+    </div>
+
+    <div class="summary-row">
+        <div class="summary-chip">Bills<b>@bills.Count</b></div>
+        <div class="summary-chip">Sub Total<b>Rs @totalSub.ToString("N2")</b></div>
+        <div class="summary-chip">Discount<b>Rs @totalDiscount.ToString("N2")</b></div>
+        <div class="summary-chip">VAT<b>Rs @totalVat.ToString("N2")</b></div>
+        <div class="summary-chip">Total<b>Rs @totalAmount.ToString("N2")</b></div>
+    </div>
+
+    @if (bills.Any())
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th>Bill No</th>
+                    <th>Date</th>
+                    <th>Order</th>
+                    <th class="text-end">Sub Total</th>
+                    <th class="text-end">Discount</th>
+                    <th class="text-end">VAT</th>
+                    <th class="text-end">Total</th>
+                    <th class="text-center">IRD Sync</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var bill in bills)
+                {
+                    <tr>
+                        <td>@bill.BillNo</td>
+                        <td>@bill.BillDate.ToString("dd MMM yyyy HH:mm")</td>
+                        <td>@bill.OrdersId</td>
+                        <td class="text-end">@bill.SubTotalAmount.ToString("N2")</td>
+                        <td class="text-end">@bill.DiscountAmount.ToString("N2")</td>
+                        <td class="text-end">@bill.VatAmount.ToString("N2")</td>
+                        <td class="text-end">@bill.TotalAmount.ToString("N2")</td>
+                        <td class="text-center">
+                            @if (bill.isIrdSync)
+                            { <span class="badge badge-success">Synced</span> }
+                            else
+                            { <span class="badge badge-warning">Pending</span> }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr class="totals-row">
+                    <td colspan="3">Total (@bills.Count bills)</td>
+                    <td class="text-end">@totalSub.ToString("N2")</td>
+                    <td class="text-end">@totalDiscount.ToString("N2")</td>
+                    <td class="text-end">@totalVat.ToString("N2")</td>
+                    <td class="text-end">@totalAmount.ToString("N2")</td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+    }
+    else
+    {
+        <div class="empty-state">No records found for the selected filters.</div>
+    }
+
+    <div class="footer-note">Generated on @DateTime.Now.ToString("dd MMM yyyy, hh:mm tt")</div>
+</body>
+</html>

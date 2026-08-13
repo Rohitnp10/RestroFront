@@ -1,0 +1,152 @@
+<style>
+
+    .view-customer-label {
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: 5px;
+    }
+
+    .view-customer-value {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 12px;
+        min-height: 50px;
+    }
+
+</style>
+
+<div class="modal fade"
+     id="SupplierTransactionsHistoryModal"
+     tabindex="-1"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+
+        <div class="modal-content customer-modal">
+
+            <!-- HEADER -->
+
+            <div class="modal-header customer-modal-header">
+
+                <div class="d-flex align-items-center">
+
+                    <i class="fa-regular fa-address-card me-3"></i>
+
+                    <h4 class="mb-0">
+                        Supplier Details
+                    </h4>
+
+                </div>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <!-- BODY -->
+
+            <div class="modal-body">
+
+                <!-- Header -->
+                <div class="border rounded p-3 mb-3">
+
+                    <div class="fw-bold fs-5" id="lblSupplierName">
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+
+                            <div class="border rounded p-3">
+
+                                <div class="text-muted small">
+                                    Payable Amount
+                                </div>
+
+                                <div class="fs-3 fw-bold text-danger"
+                                     id="lblPayableAmount">
+
+                                    Rs 0
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <div class="border rounded p-3">
+
+                                <div class="text-muted small">
+                                    Advance Balance
+                                </div>
+
+                                <div class="fs-3 fw-bold text-success"
+                                     id="lblAdvanceAmount">
+
+                                    Rs 0
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Transaction Table -->
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover align-middle">
+
+                        <thead class="table-light">
+
+                            <tr>
+
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Reference</th>
+                                <th class="text-end">Purchase</th>
+                                <th class="text-end">Payment</th>
+                                <th class="text-end">Balance</th>
+                                <th>Payment Method</th>
+                                <th>Remarks</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="tblSupplierHistoryBody">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+
+            <div class="modal-footer customer-modal-footer">
+
+                <button type="button"
+                        class="btn-add"
+                        data-bs-dismiss="modal">
+
+                    Close
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

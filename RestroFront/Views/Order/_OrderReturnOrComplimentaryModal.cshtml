@@ -1,0 +1,105 @@
+﻿<style>
+    .modal-header.masala-header {
+        background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+        color: #fff;
+    }
+
+        .modal-header.masala-header .btn-close { filter: brightness(0) invert(1); }
+
+    .modal-header .modal-title i {
+        margin-right: 0.5rem;
+    }
+
+    .table-light th {
+        font-weight: 600;
+    }
+
+    .modal-body .form-label {
+        margin-bottom: 0.5rem;
+    }
+
+    .modal-footer button {
+        min-width: 80px;
+    }
+
+    .badge.bg-primary {
+        font-weight: 500;
+        background-color: var(--primary) !important;
+    }
+</style>
+
+
+<!-- Modal -->
+<div class="modal fade" id="orderStatusReturnComplimentaryModal" tabindex="-1" aria-hidden="true">
+    <input type="hidden" id="OrderReturnDetailItemId" />
+    <input type="hidden" id="OrderComplimentaryDetailItemId" />
+    <input type="hidden" id="OrderComplimentaryOrderId" />
+
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-md">
+        <div class="modal-content">
+            @Html.AntiForgeryToken()
+            <input id="MapPopupReturnComplimentaryOrderDetailId" type="hidden" />
+
+            <!-- Header -->
+            <div class="modal-header masala-header">
+                <h5 class="modal-title">
+                    <i class="bi bi-cart3"></i> 
+                    <span class="orderDetailModalMenuName"></span>
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body">
+
+                <!-- Status Table -->
+                <div class="table-responsive">
+                    <table class="table table-bordered text-center align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Status</th>
+                                <th>Date Time</th>
+                                <th>User</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="background:#fff3ec;">
+                                <td>
+                                    <span class="badge bg-primary orderDetailModalStatus"> </span>
+                                </td>
+                                <td class="orderDetailModalCreatedDate"></td>
+                                <td class="orderDetailModalUser"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="amount-quantity-calculate">
+
+                </div>
+
+                <!-- Dropdown -->
+                <div class="mt-3">
+                    <label class="form-label fw-semibold">
+                        Select Return Reason <span class="text-danger">*</span>
+                    </label>
+
+                    <select class="form-select" id="orderDetailReturnReason">
+                        <option value="" selected >Select Return Reason</option>
+                        <option value="Customer Request">Customer Request</option>
+                        <option value="Item Not Available">Item Not Available</option>
+                        <option value="Kitchen Delay">Kitchen Delay</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="orderDetailItemReturn">RETURN</button>
+                <button class="btn btn-success" id="orderDetailItemComplimentary">COMPLIMENTARY</button>
+            </div>
+
+        </div>
+    </div>
+</div>

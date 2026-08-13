@@ -1,0 +1,172 @@
+@model BillPreviewDto
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Bill Preview - @Model.OrderNo</title>
+    <style>
+            @@page {
+                size: 80mm auto;
+                margin: 0;
+            }
+
+            body {
+                width: 80mm;
+                font-family: 'Courier New', monospace;
+                font-size: 12px;
+                margin: 0 auto;
+                padding: 8px;
+                color: #000;
+            }
+
+            .center {
+                text-align: center;
+            }
+
+            .bold {
+                font-weight: 700;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 6px;
+                table-layout: fixed;
+            }
+
+            th, td {
+                font-size: 11px;
+                padding: 2px 4px;
+                vertical-align: top;
+            }
+
+                th:first-child, td:first-child {
+                    padding-left: 0;
+                }
+
+                th:last-child, td:last-child {
+                    padding-right: 0;
+                }
+
+            th {
+                text-align: left;
+                border-bottom: 1px dashed #000;
+            }
+
+            .col-item {
+                width: 46%;
+            }
+
+            .col-qty {
+                width: 14%;
+            }
+
+            .col-rate {
+                width: 20%;
+            }
+
+            .col-amt {
+                width: 20%;
+            }
+
+            .text-end {
+                text-align: right;
+            }
+
+            hr {
+                border: none;
+                border-top: 1px dashed #000;
+                margin: 6px 0;
+            }
+
+            .totals td {
+                padding: 1px 0;
+            }
+
+            .extra-line {
+                font-size: 10px;
+                color: #333;
+                padding-left: 8px;
+                line-height: 1.3;
+            }
+    </style>
+</head>
+<body>
+    <div class="center bold">@Model.CompanyName</div>
+    @if (!string.IsNullOrEmpty(Model.CompanyAddress))
+    {
+        <div class="center">@Model.CompanyAddress</div>
+    }
+    @if (!string.IsNullOrEmpty(Model.CompanyContact))
+    {
+        <div class="center">Contact: @Model.CompanyContact</div>
+    }
+
+    <div class="center bold" style="margin-top:6px;">BILL PREVIEW</div>
+    <div>Order No: @Model.OrderNo</div>
+    @if (!string.IsNullOrEmpty(Model.OutletName))
+    {
+        <div>Outlet: @Model.OutletName</div>
+    }
+    @if (!string.IsNullOrEmpty(Model.TableName))
+    {
+        <div>Table: @Model.TableName</div>
+    }
+    <div>@Model.TransDate</div>
+    <hr />
+
+    <table>
+        <thead>
+            <tr>
+                <th class="col-item">Item</th>
+                <th class="col-qty text-end">Qty</th>
+                <th class="col-rate text-end">Rate</th>
+                <th class="col-amt text-end">Amt</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Items)
+            {
+                // If a variation exists, it stands in for the menu name (e.g. "Chicken" instead of "Non Veg Momo")
+                var hasVariation = item.Variations.Any();
+                var displayName = hasVariation ? item.Variations.First() : item.Description;
+
+                <tr>
+                    <td>
+                        @displayName
+                        @if (item.Addons.Any())
+                        {
+                            <div class="extra-line">+ @string.Join(", ", item.Addons)</div>
+                        }
+                        @if (item.Toppings.Any())
+                        {
+                            <div class="extra-line">Toppings: @string.Join(", ", item.Toppings)</div>
+                        }
+                    </td>
+                    <td class="text-end">@Math.Round(item.Quantity, 2).ToString("0.##")</td>
+                    <td class="text-end">@Math.Round(item.Rate, 2).ToString("0.00")</td>
+                    <td class="text-end">@Math.Round(item.Amount, 2).ToString("0.00")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <hr />
+
+    <table class="totals">
+        <tr><td>Sub Total</td><td class="text-end">@Math.Round(Model.SubTotal, 2).ToString("0.00")</td></tr>
+        <tr><td>Discount</td><td class="text-end">@Math.Round(Model.Discount, 2).ToString("0.00")</td></tr>
+        <tr><td>Taxable</td><td class="text-end">@Math.Round(Model.Taxable, 2).ToString("0.00")</td></tr>
+        <tr><td>Vat</td><td class="text-end">@Math.Round(Model.Vat, 2).ToString("0.00")</td></tr>
+        <tr class="bold"><td>Total (so far)</td><td class="text-end">@Math.Round(Model.Total, 2).ToString("0.00")</td></tr>
+    </table>
+
+    <div class="center" style="margin-top:8px; font-size:10px;">-- Not a final bill --</div>
+
+    <script>
+            window.onload = function () { window.print(); };
+    </script>
+</body>
+</html>

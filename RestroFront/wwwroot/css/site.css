@@ -1,0 +1,2821 @@
+/* ============================================================
+   Anti white-flash on navigation / theme restore
+   html background is painted first; body inherits theme tokens.
+   ============================================================ */
+html {
+  font-size: 14px;
+  background-color: var(--bg, #f3f5f9);
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  background-color: #0e1015;
+  color-scheme: dark;
+}
+
+html,
+body {
+  transition: none !important;
+}
+
+body {
+  margin-bottom: 60px;
+  background-color: var(--bg, #f3f5f9) !important;
+  color: var(--text, #1f2733);
+  /* Override Bootstrap / page inline cream-white body flashes */
+  --bs-body-bg: var(--bg, #f3f5f9);
+  --bs-body-color: var(--text, #1f2733);
+}
+
+html[data-theme="dark"] body {
+  background-color: #0e1015 !important;
+  --bs-body-bg: #0e1015;
+  --bs-body-color: #e7eaf1;
+}
+
+.app-shell,
+#wrapper,
+#content {
+  background-color: transparent !important;
+}
+
+.app-header,
+#sidebar {
+  background-color: var(--surface, #ffffff);
+}
+
+html[data-theme="dark"] .app-header,
+html[data-theme="dark"] #sidebar {
+  background-color: var(--surface, #161922);
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+/* ============================================================
+   Dark-mode support for Bootstrap components.
+   The app drives dark mode via [data-theme="dark"] on <html>
+   (see _Layout.cshtml). Bootstrap components don't know about it,
+   so remap their surfaces/text to the app design tokens here.
+   ============================================================ */
+html[data-theme="dark"],
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Brighter readable muted text on dark surfaces
+     (must beat layout html[data-theme="dark"] token) */
+  --text-muted: #cfd5e0;
+
+  /* Bootstrap still ships light-theme secondary/emphasis (near-black).
+     Remap so utilities like .text-muted / .form-text stay visible. */
+  --bs-body-color: var(--text);
+  --bs-body-color-rgb: 231, 234, 241;
+  --bs-secondary-color: var(--text-muted);
+  --bs-secondary-color-rgb: 207, 213, 224;
+  --bs-tertiary-color: #b4bccb;
+  --bs-tertiary-color-rgb: 180, 188, 203;
+  --bs-emphasis-color: var(--text);
+  --bs-emphasis-color-rgb: 231, 234, 241;
+  --bs-heading-color: var(--text);
+  --bs-link-color: var(--primary);
+  --bs-link-hover-color: var(--primary-strong);
+  --bs-border-color: var(--border);
+}
+
+[data-theme="dark"] .modal-content,
+[data-theme="dark"] .offcanvas,
+[data-theme="dark"] .dropdown-menu {
+  background-color: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .modal-header,
+[data-theme="dark"] .modal-footer,
+[data-theme="dark"] .card-header,
+[data-theme="dark"] .card-footer {
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .card {
+  background-color: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+  background-color: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .form-control::placeholder { color: var(--text-muted); }
+
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .form-select:focus {
+  background-color: var(--surface);
+  color: var(--text);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.2rem var(--primary-soft);
+}
+
+[data-theme="dark"] .form-control:disabled,
+[data-theme="dark"] .form-select:disabled {
+  background-color: var(--surface);
+  color: var(--text-muted);
+}
+
+/* Tables */
+[data-theme="dark"] .table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--text);
+  --bs-table-border-color: var(--border);
+  color: var(--text);
+}
+
+[data-theme="dark"] .table > :not(caption) > * > * {
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .table-light,
+[data-theme="dark"] .table-light > th,
+[data-theme="dark"] .table-light > td,
+[data-theme="dark"] .table > thead.table-light th {
+  --bs-table-bg: var(--surface-2);
+  background-color: var(--surface-2) !important;
+  color: var(--text) !important;
+  border-color: var(--border);
+}
+
+/* Muted "light" surfaces */
+[data-theme="dark"] .bg-light {
+  background-color: var(--surface-2) !important;
+  color: var(--text) !important;
+}
+
+/* Highlighted rows some modals set inline (e.g. background:#fff3ec) */
+[data-theme="dark"] tr[style*="#fff3ec"],
+[data-theme="dark"] tr[style*="fff3ec"] {
+  background: var(--surface-2) !important;
+}
+
+/* Close buttons on dark surfaces (not brand-colored modal headers) */
+[data-theme="dark"] .btn-close:not(.btn-close-white) {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+[data-theme="dark"] .modal-header .btn-close,
+[data-theme="dark"] .lookup-modal-header .btn-close,
+[data-theme="dark"] .customer-modal-header .btn-close,
+[data-theme="dark"] .printer-modal-header .btn-close,
+[data-theme="dark"] .bank-modal-header .btn-close,
+[data-theme="dark"] .supplier-modal-header .btn-close,
+[data-theme="dark"] .expense-modal-header .btn-close,
+[data-theme="dark"] .menu-modal-header .btn-close,
+[data-theme="dark"] .discount-modal-header .btn-close,
+[data-theme="dark"] .payment-header .btn-close,
+[data-theme="dark"] .generic-info-modal .btn-close,
+[data-theme="dark"] .btn-close-white {
+  filter: none !important;
+}
+
+/* Chosen selects, if used inside dark modals */
+[data-theme="dark"] .chosen-container-single .chosen-single,
+[data-theme="dark"] .chosen-container .chosen-drop,
+[data-theme="dark"] .chosen-container .chosen-results {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border);
+}
+[data-theme="dark"] .chosen-container .chosen-results li.highlighted {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ============================================================
+   Extra semantic tokens (used app-wide by the global layer)
+   ============================================================ */
+:root {
+  --success: #2e9e5b;
+  --danger: #d64545;
+  --warning: #c98a1e;
+  --info: #2f7fb5;
+}
+[data-theme="dark"] {
+  --success: #3fbf75;
+  --danger: #f06a6a;
+  --warning: #e8b34d;
+  --info: #5aa9dd;
+}
+
+/* ============================================================
+   Brand alignment for Bootstrap (applies in light AND dark)
+   Maps Bootstrap accents to the app --primary token.
+   ============================================================ */
+.btn-primary {
+  --bs-btn-bg: var(--primary);
+  --bs-btn-border-color: var(--primary);
+  --bs-btn-hover-bg: var(--primary-strong);
+  --bs-btn-hover-border-color: var(--primary-strong);
+  --bs-btn-active-bg: var(--primary-strong);
+  --bs-btn-active-border-color: var(--primary-strong);
+  --bs-btn-disabled-bg: var(--primary);
+  --bs-btn-disabled-border-color: var(--primary);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--primary);
+  --bs-btn-border-color: var(--primary);
+  --bs-btn-hover-bg: var(--primary);
+  --bs-btn-hover-border-color: var(--primary);
+  --bs-btn-active-bg: var(--primary);
+  --bs-btn-active-border-color: var(--primary);
+}
+
+.text-primary { color: var(--primary) !important; }
+.bg-primary,
+.badge.bg-primary,
+.badge.text-bg-primary { background-color: var(--primary) !important; }
+.border-primary { border-color: var(--primary) !important; }
+
+.page-link { color: var(--primary); }
+.page-item.active .page-link {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.nav-tabs .nav-link.active { color: var(--primary); }
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link { background-color: var(--primary); }
+
+.form-check-input:checked {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.2rem var(--primary-soft);
+}
+
+/* ============================================================
+   Shared modal / header vocabulary used across many views.
+   These pages hardcode brand colours (#2563EB, #003459, #1d3557,
+   #4ecdc4 …) inside <style> blocks — the !important here rebrands
+   them to the primary token in one place, in both themes.
+   ============================================================ */
+.menu-modal,
+.discount-modal,
+.payment-modal,
+.custom-card {
+  border: 1px solid var(--border) !important;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.menu-modal-header,
+.masala-header,
+.modal-header.masala-header,
+.discount-modal-header,
+.payment-header,
+.card-header-orange,
+.drawer-header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+  color: #fff !important;
+}
+.menu-modal-header .btn-close,
+.masala-header .btn-close,
+.discount-modal-header .btn-close,
+.payment-header .btn-close,
+.card-header-orange .btn-close,
+.card-header-orange .btn-close-white,
+.drawer-header .btn-close {
+  filter: brightness(0) invert(1) !important;
+}
+
+.btn-save,
+.btn-save-add,
+.btn-add-variation,
+.btn-add-discount.active {
+  background: var(--primary) !important;
+  color: #fff !important;
+  border: none !important;
+}
+.btn-save:hover,
+.btn-save-add:hover,
+.btn-add-variation:hover,
+.btn-add-discount.active:hover {
+  background: var(--primary-strong) !important;
+  color: #fff !important;
+}
+.btn-save:disabled,
+.btn-add-discount:disabled {
+  background: var(--surface-2) !important;
+  color: var(--text-muted) !important;
+}
+
+.btn-cancel,
+.btn-close-text,
+.discount-link { color: var(--text-muted) !important; }
+.btn-cancel:hover,
+.btn-close-text:hover { color: var(--text) !important; }
+
+.menu-modal .form-control,
+.discount-modal .form-control {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* Generic "text-orange"/price accents that some views hardcode */
+.text-orange { color: var(--primary) !important; }
+
+/* ============================================================
+   Broader dark-mode coverage for remaining Bootstrap surfaces
+   ============================================================ */
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select,
+[data-theme="dark"] textarea.form-control {
+  background-color: var(--surface-2) !important;
+  color: var(--text) !important;
+}
+
+[data-theme="dark"] .bg-white,
+[data-theme="dark"] .bg-body,
+[data-theme="dark"] .bg-body-tertiary { background-color: var(--surface) !important; color: var(--text); }
+
+[data-theme="dark"] .text-dark { color: var(--text) !important; }
+[data-theme="dark"] .text-muted,
+[data-theme="dark"] .text-secondary { color: var(--text-muted) !important; }
+[data-theme="dark"] .border,
+[data-theme="dark"] .border-top,
+[data-theme="dark"] .border-bottom,
+[data-theme="dark"] .border-start,
+[data-theme="dark"] .border-end { border-color: var(--border) !important; }
+
+[data-theme="dark"] .table-striped > tbody > tr:nth-of-type(odd) > * {
+  --bs-table-bg-type: var(--surface-2);
+  color: var(--text);
+}
+[data-theme="dark"] .table-hover > tbody > tr:hover > * {
+  --bs-table-bg-state: var(--surface-2);
+  color: var(--text);
+}
+[data-theme="dark"] .table-bordered > :not(caption) > * > * { border-color: var(--border); }
+
+[data-theme="dark"] .list-group-item {
+  background-color: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+[data-theme="dark"] .list-group-item-action:hover { background-color: var(--surface-2); color: var(--text); }
+
+[data-theme="dark"] .dropdown-item { color: var(--text); }
+[data-theme="dark"] .dropdown-item:hover,
+[data-theme="dark"] .dropdown-item:focus { background-color: var(--surface-2); color: var(--text); }
+[data-theme="dark"] .dropdown-divider { border-color: var(--border); }
+
+[data-theme="dark"] .nav-tabs { border-bottom-color: var(--border); }
+[data-theme="dark"] .nav-tabs .nav-link { color: var(--text-muted); }
+[data-theme="dark"] .nav-tabs .nav-link.active {
+  background-color: var(--surface);
+  border-color: var(--border) var(--border) var(--surface);
+  color: var(--primary);
+}
+
+[data-theme="dark"] .page-link {
+  background-color: var(--surface);
+  border-color: var(--border);
+  color: var(--primary);
+}
+[data-theme="dark"] .page-item.disabled .page-link { background-color: var(--surface); color: var(--text-muted); }
+[data-theme="dark"] .page-item.active .page-link { background-color: var(--primary); border-color: var(--primary); color: #fff; }
+
+[data-theme="dark"] .input-group-text {
+  background-color: var(--surface-2);
+  color: var(--text-muted);
+  border-color: var(--border);
+}
+
+[data-theme="dark"] .accordion-item { background-color: var(--surface); border-color: var(--border); }
+[data-theme="dark"] .accordion-button { background-color: var(--surface); color: var(--text); }
+[data-theme="dark"] .accordion-button:not(.collapsed) { background-color: var(--surface-2); color: var(--primary); }
+
+[data-theme="dark"] .btn-light {
+  --bs-btn-bg: var(--surface-2);
+  --bs-btn-border-color: var(--border);
+  --bs-btn-color: var(--text);
+  --bs-btn-hover-bg: var(--surface);
+  --bs-btn-hover-border-color: var(--primary);
+  --bs-btn-hover-color: var(--text);
+}
+[data-theme="dark"] .btn-close { filter: invert(1) grayscale(100%) brightness(200%); }
+
+[data-theme="dark"] hr { border-color: var(--border); opacity: .5; }
+
+/* DataTables in dark mode */
+[data-theme="dark"] .dataTables_wrapper,
+[data-theme="dark"] .dataTables_wrapper .dataTables_info,
+[data-theme="dark"] .dataTables_wrapper .dataTables_length,
+[data-theme="dark"] .dataTables_wrapper .dataTables_filter { color: var(--text); }
+[data-theme="dark"] .dataTables_wrapper .dataTables_length select,
+[data-theme="dark"] .dataTables_wrapper .dataTables_filter input {
+  background-color: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border);
+}
+[data-theme="dark"] .dataTables_wrapper .dataTables_paginate .paginate_button {
+  color: var(--text) !important;
+}
+[data-theme="dark"] .dataTables_wrapper .dataTables_paginate .paginate_button.current,
+[data-theme="dark"] .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: #fff !important;
+}
+[data-theme="dark"] table.dataTable tbody tr { background-color: transparent; }
+
+/* ============================================================
+   Dark-mode overrides for pages that use inline <style> blocks
+   (Bank / CashInOut / BankInOut / PurchaseExpense / PaymentOptions
+   / PosCard / Epay)
+   ============================================================ */
+[data-theme="dark"] body {
+  background: var(--bg) !important;
+}
+
+[data-theme="dark"] .custom-breadcrumb {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+}
+
+[data-theme="dark"] .custom-breadcrumb a {
+  color: var(--primary) !important;
+}
+
+[data-theme="dark"] .active-crumb {
+  color: var(--text-muted) !important;
+}
+
+[data-theme="dark"] .filter-section {
+  background: var(--surface) !important;
+}
+
+[data-theme="dark"] .search-box input,
+[data-theme="dark"] .search-box input.form-control {
+  background: var(--surface-2) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+}
+
+[data-theme="dark"] .search-box i {
+  color: var(--text-muted) !important;
+}
+
+[data-theme="dark"] .bank-card,
+[data-theme="dark"] .cashinout-card,
+[data-theme="dark"] .bankinout-card,
+[data-theme="dark"] .expense-card,
+[data-theme="dark"] .lookup-card {
+  background: var(--surface) !important;
+  box-shadow: none !important;
+}
+
+[data-theme="dark"] .bank-header,
+[data-theme="dark"] .cashinout-header,
+[data-theme="dark"] .bankinout-header,
+[data-theme="dark"] .expense-header,
+[data-theme="dark"] .lookup-header {
+  background: var(--primary-strong) !important;
+  color: #fff !important;
+}
+
+[data-theme="dark"] .btn-add-bank,
+[data-theme="dark"] .btn-add-bankinout,
+[data-theme="dark"] .btn-add-cashinout,
+[data-theme="dark"] .btn-add-expense,
+[data-theme="dark"] .btn-add-lookup {
+  background: var(--surface) !important;
+  color: var(--primary) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+
+[data-theme="dark"] .bank-table,
+[data-theme="dark"] .cashinout-table,
+[data-theme="dark"] .bankinout-table,
+[data-theme="dark"] .expense-table,
+[data-theme="dark"] .lookup-table {
+  background: transparent !important;
+}
+
+[data-theme="dark"] .bank-table thead th,
+[data-theme="dark"] .cashinout-table thead th,
+[data-theme="dark"] .bankinout-table thead th,
+[data-theme="dark"] .expense-table thead th,
+[data-theme="dark"] .lookup-table thead th {
+  background: transparent !important;
+  color: var(--text) !important;
+  border-bottom-color: var(--border) !important;
+}
+
+[data-theme="dark"] .bank-table tbody td,
+[data-theme="dark"] .cashinout-table tbody td,
+[data-theme="dark"] .bankinout-table tbody td,
+[data-theme="dark"] .expense-table tbody td,
+[data-theme="dark"] .lookup-table tbody td {
+  border-bottom-color: var(--border) !important;
+  color: var(--text) !important;
+}
+
+[data-theme="dark"] .bank-icon,
+[data-theme="dark"] .lookup-icon,
+[data-theme="dark"] .expense-icon {
+  color: var(--primary) !important;
+}
+
+[data-theme="dark"] .action-icons > i,
+[data-theme="dark"] .action-icons > a {
+  color: var(--text-muted) !important;
+}
+
+[data-theme="dark"] .action-icons > i:hover,
+[data-theme="dark"] .action-icons > a:hover {
+  color: var(--primary) !important;
+}
+
+[data-theme="dark"] .pagination-footer {
+  background: transparent !important;
+}
+
+[data-theme="dark"] .page-nav {
+  color: var(--text-muted) !important;
+}
+
+[data-theme="dark"] label {
+  color: var(--text) !important;
+}
+
+/* Supplier page + supplier modals */
+[data-theme="dark"] .supplier-card {
+  background: var(--surface) !important;
+  box-shadow: none !important;
+}
+
+[data-theme="dark"] .supplier-header {
+  background: var(--primary-strong) !important;
+  color: #fff !important;
+}
+
+[data-theme="dark"] .btn-add-supplier {
+  background: var(--surface) !important;
+  color: var(--primary) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+
+[data-theme="dark"] .supplier-table {
+  background: transparent !important;
+}
+
+[data-theme="dark"] .supplier-table thead th {
+  background: transparent !important;
+  color: var(--text) !important;
+  border-bottom-color: var(--border) !important;
+}
+
+[data-theme="dark"] .supplier-table tbody td {
+  color: var(--text) !important;
+  border-bottom-color: var(--border) !important;
+}
+
+[data-theme="dark"] .supplier-icon {
+  color: var(--primary) !important;
+}
+
+[data-theme="dark"] .supplier-modal-body {
+  background: var(--surface-2) !important;
+}
+
+[data-theme="dark"] .supplier-input {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+[data-theme="dark"] .supplier-input:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 0.2rem var(--primary-soft) !important;
+}
+
+[data-theme="dark"] .supplier-modal-footer {
+  background: var(--surface) !important;
+  border-top-color: var(--border) !important;
+}
+
+[data-theme="dark"] .supplier-modal .form-check-label {
+  color: var(--text) !important;
+}
+
+[data-theme="dark"] .supplier-modal .btn-clear {
+  color: var(--text-muted) !important;
+}
+
+/* ============================================================
+   Order/Create (+ Update) — prevent white flash
+   order-create.css is linked from the view body, so these
+   head-loaded rules paint the shell before that file arrives.
+   ============================================================ */
+body:has(.pos-container),
+html:has(.pos-container) {
+  background-color: var(--bg, #f3f5f9) !important;
+}
+
+html[data-theme="dark"] body:has(.pos-container),
+html[data-theme="dark"]:has(.pos-container) {
+  background-color: #0e1015 !important;
+}
+
+#content:has(.pos-container) {
+  background-color: var(--bg, #f3f5f9) !important;
+  overflow: hidden !important;
+  min-height: 0 !important;
+}
+
+html[data-theme="dark"] #content:has(.pos-container) {
+  background-color: #0e1015 !important;
+}
+
+.pos-container {
+  background-color: var(--bg, #f3f5f9) !important;
+  color: var(--text, #1f2733);
+  min-height: calc(100vh - var(--header-h, 62px));
+}
+
+html[data-theme="dark"] .pos-container {
+  background-color: #0e1015 !important;
+  color: #e7eaf1;
+}
+
+.pos-container .category-panel,
+.pos-container .cart-panel {
+  background-color: var(--surface, #ffffff);
+}
+
+.pos-container .menu-panel {
+  background-color: transparent;
+}
+
+html[data-theme="dark"] .pos-container .category-panel,
+html[data-theme="dark"] .pos-container .cart-panel {
+  background-color: #161922 !important;
+  color: #e7eaf1;
+}
+
+html[data-theme="dark"] .pos-container .menu-panel {
+  background-color: transparent !important;
+  color: #e7eaf1;
+}
+
+html[data-theme="dark"] .pos-container .menu-section,
+html[data-theme="dark"] .pos-container .menu-card,
+html[data-theme="dark"] .pos-container .cart-item,
+html[data-theme="dark"] .pos-container .order-info-wrapper,
+html[data-theme="dark"] .pos-container .cart-footer {
+  background-color: #161922 !important;
+  color: #e7eaf1;
+  border-color: #272c38 !important;
+}
+
+/* Menu Setup / POS list / nav tiles — head-level shell colors before page CSS */
+html[data-theme="dark"] body:has(.menu-theme),
+html[data-theme="dark"] #content:has(.menu-theme),
+html[data-theme="dark"] .menu-theme {
+  background-color: #0e1015 !important;
+}
+
+html[data-theme="dark"] body:has(.pos-shell),
+html[data-theme="dark"] #content:has(.pos-shell),
+html[data-theme="dark"] .pos-shell {
+  background-color: #0e1015 !important;
+}
+
+html[data-theme="dark"] body:has(.nav-tiles-page),
+html[data-theme="dark"] #content:has(.nav-tiles-page),
+html[data-theme="dark"] .nav-tiles-page {
+  background-color: #0e1015 !important;
+}
+
+/* Beat page-inline body { background:#f3f3f3 } on finance/setup lists */
+html[data-theme="dark"] body {
+  background-color: #0e1015 !important;
+}
+
+/* ============================================================
+   UI Consistency Layer (CSS-only)
+   Spacing, typography, icon/control alignment — preserves brand.
+   ============================================================ */
+
+:root {
+  --ui-radius: 10px;
+  --ui-radius-sm: 8px;
+  --ui-radius-lg: 14px;
+  --ui-control-h: 40px;
+  --ui-btn-h: 40px;
+  --ui-icon: 16px;
+  --ui-gap-xs: 4px;
+  --ui-gap-sm: 8px;
+  --ui-gap: 12px;
+  --ui-gap-lg: 16px;
+  --ui-gap-xl: 24px;
+  --ui-pad: 16px;
+  --ui-pad-lg: 24px;
+  --ui-font: 14px;
+  --ui-font-sm: 12.5px;
+  --ui-font-xs: 11.5px;
+  --ui-font-lg: 1.125rem;
+  --ui-font-xl: 1.35rem;
+  --ui-line: 1.45;
+  --ui-line-tight: 1.25;
+  --ui-shadow-soft: 0 4px 16px -10px rgba(15, 23, 42, .28);
+}
+
+/* ---- Typography hierarchy ---- */
+body {
+  font-size: var(--ui-font);
+  line-height: var(--ui-line);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, .page-title, .nav-tiles-title, .banner-title h2 {
+  font-size: var(--ui-font-xl);
+  font-weight: 700;
+  line-height: var(--ui-line-tight);
+  letter-spacing: -.02em;
+  margin: 0;
+}
+
+h2, h3, .section-title, .card-title, .header-title {
+  font-size: var(--ui-font-lg);
+  font-weight: 700;
+  line-height: var(--ui-line-tight);
+  margin: 0;
+}
+
+h4, h5, h6 {
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: var(--ui-line-tight);
+  margin: 0;
+}
+
+small, .text-muted, .helper-text, .form-text, .page-subtitle, .header-subtitle, .subtitle {
+  font-size: var(--ui-font-sm);
+  line-height: var(--ui-line);
+}
+
+label,
+.form-label,
+.filter-row label,
+.filter-section label {
+  font-size: var(--ui-font-xs);
+  font-weight: 650;
+  letter-spacing: .02em;
+  margin-bottom: 6px;
+  color: var(--text-muted);
+}
+
+/* ---- Content shell spacing ---- */
+#content {
+  padding: var(--ui-pad-lg);
+}
+
+@media (max-width: 768px) {
+  #content {
+    padding: var(--ui-gap-lg);
+  }
+}
+
+/* ---- Header / brand / actions ---- */
+.app-header {
+  gap: var(--ui-gap);
+  padding: 0 var(--ui-pad-lg);
+}
+
+.app-brand {
+  gap: 10px;
+  line-height: 1;
+}
+
+.app-brand i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--ui-radius);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  padding: 0;
+}
+
+.icon-btn i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15em;
+  height: 1.15em;
+  font-size: 1.1rem;
+  line-height: 1;
+  margin: 0;
+}
+
+.header-actions {
+  gap: var(--ui-gap-sm);
+}
+
+.header-link {
+  gap: var(--ui-gap-sm);
+  padding: 8px 12px;
+  border-radius: var(--ui-radius-sm);
+  font-size: var(--ui-font);
+  line-height: 1;
+}
+
+.header-link i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.1em;
+  height: 1.1em;
+  line-height: 1;
+  margin: 0;
+}
+
+/* ---- Sidebar ---- */
+.sidebar-nav {
+  gap: var(--ui-gap-xs);
+  padding: var(--ui-pad) 12px;
+}
+
+.sidebar-link {
+  min-height: 44px;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--ui-radius);
+  font-size: var(--ui-font);
+  line-height: 1.2;
+}
+
+.sidebar-link i.bi:first-child {
+  width: 22px;
+  min-width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  line-height: 1;
+  margin: 0;
+}
+
+.sidebar-link .caret {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  line-height: 1;
+}
+
+body.sidebar-collapsed #sidebar .sidebar-link {
+  justify-content: center;
+  padding: 11px 0;
+}
+
+/* ---- Buttons: height, radius, icon alignment ---- */
+.btn,
+button.btn,
+a.btn,
+.btn-search,
+.btn-add-customer,
+.btn-add-lookup,
+.btn-add-printer,
+.btn-add-ob,
+.btn-add-supplier,
+.btn-add-bank,
+.btn-add-cashinout,
+.btn-add-bankinout,
+.btn-add-expense,
+.top-action-btn,
+.btn-update,
+.btn-cancel,
+.btn-clear,
+.btn-add {
+  min-height: var(--ui-btn-h);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-gap-sm);
+  padding: 0 14px;
+  border-radius: var(--ui-radius);
+  font-size: var(--ui-font);
+  font-weight: 600;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.btn > i,
+.btn > .bi,
+.btn > .fa,
+.btn > .fa-solid,
+.btn > .fa-regular,
+button.btn > i,
+a.btn > i,
+.btn-search > i,
+.btn-add-customer > i,
+.btn-add-lookup > i,
+.btn-add-printer > i,
+.btn-add-ob > i,
+.btn-add-supplier > i,
+.btn-add-bank > i,
+.btn-add-cashinout > i,
+.btn-add-bankinout > i,
+.btn-add-expense > i,
+.top-action-btn > i,
+.btn-update > i,
+.btn-cancel > i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  margin: 0;
+  font-size: var(--ui-icon);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.btn .me-1,
+.btn .me-2,
+.btn .ms-1,
+.btn .ms-2 {
+  margin: 0 !important;
+}
+
+.btn:disabled,
+.btn.disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.btn:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+/* ---- Form controls ---- */
+.form-control,
+.form-select,
+input.form-control,
+select.form-select,
+textarea.form-control,
+.customer-input,
+.lookup-input,
+.printer-input,
+.ob-input,
+.supplier-input,
+.bank-input,
+.cashinout-input,
+.bankinout-input,
+.purchase-input,
+.expense-input {
+  min-height: var(--ui-control-h);
+  height: var(--ui-control-h);
+  padding: 0 12px;
+  border-radius: var(--ui-radius);
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: var(--ui-font);
+  line-height: 1.2;
+}
+
+textarea.form-control,
+textarea.customer-input,
+textarea.lookup-input {
+  height: auto;
+  min-height: 96px;
+  padding: 10px 12px;
+  line-height: var(--ui-line);
+}
+
+.form-control:focus,
+.form-select:focus,
+.customer-input:focus,
+.lookup-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.form-control::placeholder {
+  color: var(--text-muted);
+  opacity: .9;
+}
+
+.form-select,
+select.form-control,
+select.form-select {
+  padding-right: 36px;
+}
+
+.form-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  margin: 0;
+}
+
+.form-check-input {
+  margin: 0;
+  float: none;
+  flex-shrink: 0;
+}
+
+.form-check-label {
+  margin: 0;
+  line-height: 1.3;
+  font-size: var(--ui-font);
+  color: var(--text);
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 500;
+}
+
+/* ---- Search boxes (all common patterns) ---- */
+.search-box,
+.search-wrapper,
+.menu-search {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+}
+
+.search-box > i,
+.search-box > .fa-search,
+.search-box > .fa-magnifying-glass,
+.search-wrapper > i,
+.menu-search > i {
+  position: absolute;
+  left: 14px;
+  top: 0;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+  margin: auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 2;
+  transform: none;
+}
+
+/* Menu Setup keeps its search icon on the right */
+.menu-theme .search-wrapper > i {
+  left: auto;
+  right: 14px;
+}
+
+.search-box > input,
+.search-box > .form-control,
+.search-wrapper > input,
+.search-wrapper > .form-control,
+.menu-search > input {
+  width: 100%;
+  height: var(--ui-control-h);
+  min-height: var(--ui-control-h);
+  padding: 0 14px 0 42px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: var(--ui-font);
+  line-height: 1.2;
+}
+
+.menu-theme .search-wrapper > input {
+  padding: 0 42px 0 14px;
+  border-radius: var(--ui-radius);
+}
+
+.search-box > input:focus,
+.search-wrapper > input:focus,
+.menu-search > input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+  outline: none;
+}
+
+/* Bare table-search inputs (no icon element) */
+input[data-role="table-search"]:not(.search-box input):not(.search-wrapper input):not(.menu-search input) {
+  height: var(--ui-control-h);
+  min-height: var(--ui-control-h);
+  padding-left: 42px;
+  border-radius: 999px;
+  background-image: var(--setup-search-icon, none);
+  background-repeat: no-repeat;
+  background-position: 14px center;
+  background-size: 16px 16px;
+}
+
+/* ---- Cards ---- */
+.card,
+.customer-card,
+.lookup-card,
+.printer-card,
+.ob-card,
+.page-card,
+.company-card,
+.supplier-card,
+.bank-card,
+.cashinout-card,
+.bankinout-card,
+.report-card,
+.card-custom {
+  border-radius: var(--ui-radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--ui-shadow-soft);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.card-body,
+.company-card-body {
+  padding: var(--ui-pad);
+}
+
+.card-header,
+.customer-header,
+.lookup-header,
+.printer-header,
+.ob-header,
+.supplier-header,
+.bank-header,
+.cashinout-header,
+.bankinout-header,
+.report-header,
+.card-header-orange {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ui-gap);
+  flex-wrap: wrap;
+  padding: 14px var(--ui-pad);
+  min-height: 64px;
+}
+
+/* ---- Tables ---- */
+.table,
+.customer-table,
+.lookup-table,
+.printer-table,
+.ob-table,
+.supplier-table,
+.bank-table,
+.cashinout-table,
+.bankinout-table,
+.custom-table,
+.menu-table,
+.sales-table {
+  color: var(--text);
+  vertical-align: middle;
+}
+
+.table > :not(caption) > * > *,
+.customer-table th,
+.customer-table td,
+.lookup-table th,
+.lookup-table td,
+.printer-table th,
+.printer-table td,
+.ob-table th,
+.ob-table td,
+.supplier-table th,
+.supplier-table td,
+.bank-table th,
+.bank-table td,
+.cashinout-table th,
+.cashinout-table td,
+.bankinout-table th,
+.bankinout-table td,
+.custom-table th,
+.custom-table td,
+.menu-table th,
+.menu-table td,
+.sales-table th,
+.sales-table td {
+  padding: 12px 14px;
+  vertical-align: middle;
+}
+
+.table thead th,
+.customer-table thead th,
+.lookup-table thead th,
+.printer-table thead th,
+.ob-table thead th,
+.supplier-table thead th,
+.bank-table thead th,
+.cashinout-table thead th,
+.bankinout-table thead th,
+.custom-table thead th,
+.menu-table thead th,
+.sales-table thead th {
+  font-size: var(--ui-font-xs);
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.table tbody td,
+.customer-table tbody td,
+.lookup-table tbody td {
+  font-size: var(--ui-font);
+  line-height: 1.35;
+}
+
+.table-responsive,
+.table-wrapper,
+.table-box {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Action icon groups */
+.action-icons,
+.action-icons-group {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.action-icons > i,
+.action-icons > a,
+.action-icons > button,
+.action-icons-group > i {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--ui-radius-sm);
+  line-height: 1;
+  font-size: 13px;
+}
+
+/* ---- Modals / dialogs (global consistency layer) ---- */
+:root {
+  --modal-radius: 14px;
+  --modal-pad-x: 20px;
+  --modal-pad-y: 16px;
+  --modal-control-h: 42px;
+  --modal-title: 1.08rem;
+  --modal-shadow: 0 22px 56px -24px rgba(15, 23, 42, .55);
+  --modal-backdrop: rgba(15, 23, 42, .48);
+  --modal-z: 1060;
+  --modal-backdrop-z: 1050;
+}
+
+.modal {
+  z-index: var(--modal-z) !important;
+}
+
+.modal-backdrop {
+  z-index: var(--modal-backdrop-z) !important;
+  background-color: var(--modal-backdrop) !important;
+}
+
+.modal-backdrop.show {
+  opacity: 1 !important;
+}
+
+.modal-dialog {
+  margin: 1.25rem auto !important;
+  max-width: min(560px, calc(100vw - 24px)) !important;
+}
+
+.modal-dialog.modal-sm {
+  max-width: min(420px, calc(100vw - 24px)) !important;
+}
+
+.modal-dialog.modal-md {
+  max-width: min(560px, calc(100vw - 24px)) !important;
+}
+
+.modal-dialog.modal-lg {
+  max-width: min(720px, calc(100vw - 24px)) !important;
+}
+
+.modal-dialog.modal-xl {
+  max-width: min(980px, calc(100vw - 24px)) !important;
+}
+
+.modal-dialog-centered {
+  min-height: calc(100% - 2.5rem) !important;
+}
+
+.modal-dialog-scrollable {
+  max-height: calc(100vh - 2.5rem) !important;
+}
+
+.modal-dialog-scrollable .modal-content {
+  max-height: calc(100vh - 2.5rem) !important;
+}
+
+.modal-dialog-scrollable .modal-body {
+  overflow-y: auto !important;
+}
+
+.modal-content,
+.modal-content.lookup-modal,
+.modal-content.customer-modal,
+.modal-content.printer-modal,
+.modal-content.bank-modal,
+.modal-content.bankinout-modal,
+.modal-content.cashinout-modal,
+.modal-content.supplier-modal,
+.modal-content.expense-modal,
+.modal-content.purchase-modal,
+.modal-content.table-modal,
+.modal-content.outlet-modal,
+.modal-content.ob-modal,
+.modal-content.staff-modal,
+.modal-content.menu-modal,
+.modal-content.discount-modal,
+.modal-content.payment-modal,
+.modal-content.pos-payment-modal,
+.modal-content.generic-info-modal,
+.menu-import-modal {
+  border: 1px solid var(--border) !important;
+  border-radius: var(--modal-radius) !important;
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  box-shadow: var(--modal-shadow) !important;
+  overflow: hidden !important;
+}
+
+.modal-header,
+.lookup-modal-header,
+.customer-modal-header,
+.printer-modal-header,
+.bank-modal-header,
+.bankinout-modal-header,
+.cashinout-modal-header,
+.supplier-modal-header,
+.expense-modal-header,
+.purchase-modal-header,
+.table-modal-header,
+.outlet-modal-header,
+.ob-modal-header,
+.staff-modal-header,
+.menu-modal-header,
+.discount-modal-header,
+.payment-header,
+.pos-payment-header,
+.masala-header,
+.generic-info-modal .modal-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  min-height: 64px !important;
+  padding: 14px var(--modal-pad-x) !important;
+  border-bottom: none !important;
+  background:
+    radial-gradient(120% 160% at 100% 0%, color-mix(in srgb, #fff 14%, transparent), transparent 55%),
+    linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+  color: #fff !important;
+}
+
+.modal-header > .d-flex,
+.lookup-modal-header > .d-flex,
+.customer-modal-header > .d-flex,
+.printer-modal-header > .d-flex,
+.bank-modal-header > .d-flex,
+.bankinout-modal-header > .d-flex,
+.cashinout-modal-header > .d-flex,
+.supplier-modal-header > .d-flex,
+.expense-modal-header > .d-flex,
+.purchase-modal-header > .d-flex,
+.table-modal-header > .d-flex,
+.outlet-modal-header > .d-flex,
+.ob-modal-header > .d-flex,
+.staff-modal-header > .d-flex,
+.menu-modal-header > .d-flex,
+.discount-modal-header > .d-flex,
+.payment-header > .d-flex,
+.pos-payment-header > .d-flex {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+
+.modal-header > .d-flex > i,
+.lookup-modal-header > .d-flex > i,
+.customer-modal-header > .d-flex > i,
+.printer-modal-header > .d-flex > i,
+.bank-modal-header > .d-flex > i,
+.bankinout-modal-header > .d-flex > i,
+.cashinout-modal-header > .d-flex > i,
+.supplier-modal-header > .d-flex > i,
+.expense-modal-header > .d-flex > i,
+.purchase-modal-header > .d-flex > i,
+.table-modal-header > .d-flex > i,
+.outlet-modal-header > .d-flex > i,
+.ob-modal-header > .d-flex > i,
+.staff-modal-header > .d-flex > i,
+.menu-modal-header > .d-flex > i,
+.discount-modal-header > .d-flex > i,
+.payment-header > .d-flex > i,
+.pos-payment-header > .d-flex > i,
+.generic-info-modal .modal-title > i {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, .16) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+  font-size: 15px !important;
+  line-height: 1 !important;
+  color: #fff !important;
+}
+
+.modal-header .modal-title,
+.modal-header h4,
+.modal-header h5,
+.lookup-modal-header h4,
+.customer-modal-header h4,
+.printer-modal-header h4,
+.bank-modal-header h4,
+.bankinout-modal-header h4,
+.cashinout-modal-header h4,
+.supplier-modal-header h4,
+.expense-modal-header h4,
+.purchase-modal-header h4,
+.table-modal-header h4,
+.outlet-modal-header h4,
+.ob-modal-header h4,
+.staff-modal-header h4,
+.menu-modal-header h4,
+.discount-modal-header h4,
+.payment-header h4,
+.pos-payment-header h4,
+.generic-info-modal .modal-title {
+  margin: 0 !important;
+  font-size: var(--modal-title) !important;
+  font-weight: 750 !important;
+  letter-spacing: -.01em !important;
+  line-height: 1.25 !important;
+  color: #fff !important;
+}
+
+.modal-header .btn-close,
+.lookup-modal-header .btn-close,
+.customer-modal-header .btn-close,
+.printer-modal-header .btn-close,
+.bank-modal-header .btn-close,
+.bankinout-modal-header .btn-close,
+.cashinout-modal-header .btn-close,
+.supplier-modal-header .btn-close,
+.expense-modal-header .btn-close,
+.purchase-modal-header .btn-close,
+.table-modal-header .btn-close,
+.outlet-modal-header .btn-close,
+.ob-modal-header .btn-close,
+.staff-modal-header .btn-close,
+.menu-modal-header .btn-close,
+.discount-modal-header .btn-close,
+.payment-header .btn-close,
+.pos-payment-header .btn-close,
+.masala-header .btn-close,
+.generic-info-modal .btn-close,
+.btn-close-white {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 10px !important;
+  opacity: .92 !important;
+  flex: 0 0 auto !important;
+  align-self: center !important;
+  background-color: rgba(255, 255, 255, .14) !important;
+  background-size: 12px !important;
+  box-shadow: none !important;
+  filter: none !important;
+  --bs-btn-close-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e") !important;
+}
+
+.modal-header .btn-close:hover,
+.lookup-modal-header .btn-close:hover,
+.customer-modal-header .btn-close:hover,
+.printer-modal-header .btn-close:hover,
+.bank-modal-header .btn-close:hover,
+.bankinout-modal-header .btn-close:hover,
+.cashinout-modal-header .btn-close:hover,
+.supplier-modal-header .btn-close:hover,
+.expense-modal-header .btn-close:hover,
+.purchase-modal-header .btn-close:hover,
+.table-modal-header .btn-close:hover,
+.outlet-modal-header .btn-close:hover,
+.ob-modal-header .btn-close:hover,
+.staff-modal-header .btn-close:hover,
+.menu-modal-header .btn-close:hover,
+.discount-modal-header .btn-close:hover,
+.payment-header .btn-close:hover,
+.pos-payment-header .btn-close:hover,
+.generic-info-modal .btn-close:hover,
+.btn-close-white:hover {
+  opacity: 1 !important;
+  background-color: rgba(255, 255, 255, .26) !important;
+}
+
+.modal-header .btn-close:focus,
+.modal-header .btn-close:focus-visible,
+.btn-close-white:focus {
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .28) !important;
+}
+
+.modal-body,
+.lookup-modal-body,
+.customer-modal-body,
+.printer-modal-body,
+.bank-modal-body,
+.bankinout-modal-body,
+.cashinout-modal-body,
+.supplier-modal-body,
+.expense-modal-body,
+.purchase-modal-body,
+.table-modal-body,
+.outlet-modal-body,
+.ob-modal-body,
+.staff-modal-body {
+  padding: 20px var(--modal-pad-x) !important;
+  background: var(--surface) !important;
+  color: var(--text) !important;
+}
+
+.modal-body .row,
+.lookup-modal-body .row,
+.customer-modal-body .row,
+.printer-modal-body .row,
+.bank-modal-body .row,
+.bankinout-modal-body .row,
+.cashinout-modal-body .row,
+.supplier-modal-body .row,
+.expense-modal-body .row,
+.purchase-modal-body .row,
+.table-modal-body .row,
+.outlet-modal-body .row,
+.ob-modal-body .row,
+.staff-modal-body .row {
+  --bs-gutter-x: 12px !important;
+  --bs-gutter-y: 12px !important;
+  margin-top: 0 !important;
+  margin-bottom: 12px !important;
+}
+
+.modal-body .row:last-child,
+.modal-body .row:last-of-type,
+.lookup-modal-body .row:last-of-type,
+.customer-modal-body .row:last-of-type,
+.printer-modal-body .row:last-of-type,
+.bank-modal-body .row:last-of-type,
+.bankinout-modal-body .row:last-of-type,
+.cashinout-modal-body .row:last-of-type,
+.supplier-modal-body .row:last-of-type,
+.expense-modal-body .row:last-of-type,
+.purchase-modal-body .row:last-of-type,
+.table-modal-body .row:last-of-type,
+.outlet-modal-body .row:last-of-type,
+.ob-modal-body .row:last-of-type,
+.staff-modal-body .row:last-of-type {
+  margin-bottom: 0 !important;
+}
+
+.modal-body label,
+.modal-body .form-label,
+.lookup-modal-body label,
+.customer-modal-body label,
+.printer-modal-body label,
+.bank-modal-body label,
+.supplier-modal-body label,
+.expense-modal-body label,
+.purchase-modal-body label,
+.table-modal-body label,
+.outlet-modal-body label,
+.ob-modal-body label {
+  display: block !important;
+  margin-bottom: 6px !important;
+  font-size: 12px !important;
+  font-weight: 650 !important;
+  letter-spacing: .02em !important;
+  color: var(--text-muted) !important;
+}
+
+.modal-body .form-control,
+.modal-body .form-select,
+.modal-body select,
+.lookup-input,
+.customer-input,
+.printer-input,
+.bank-input,
+.bankinout-input,
+.cashinout-input,
+.supplier-input,
+.expense-input,
+.purchase-input,
+.ob-input,
+.discount-amount-input {
+  height: var(--modal-control-h) !important;
+  min-height: var(--modal-control-h) !important;
+  padding: 0 12px !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  font-size: 14px !important;
+  line-height: 1.2 !important;
+  box-shadow: none !important;
+}
+
+.modal-body textarea.form-control,
+textarea.lookup-input,
+textarea.customer-input,
+textarea.printer-input,
+textarea.bank-input,
+textarea.supplier-input,
+textarea.expense-input,
+textarea.purchase-input,
+textarea.ob-input {
+  height: auto !important;
+  min-height: 96px !important;
+  padding: 10px 12px !important;
+  line-height: 1.4 !important;
+  resize: vertical;
+}
+
+.modal-body .form-control:focus,
+.modal-body .form-select:focus,
+.modal-body select:focus,
+.lookup-input:focus,
+.customer-input:focus,
+.printer-input:focus,
+.bank-input:focus,
+.bankinout-input:focus,
+.cashinout-input:focus,
+.supplier-input:focus,
+.expense-input:focus,
+.purchase-input:focus,
+.ob-input:focus,
+.discount-amount-input:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px var(--primary-soft) !important;
+  outline: none !important;
+  background: var(--surface) !important;
+}
+
+.modal-body .form-control::placeholder,
+.lookup-input::placeholder,
+.customer-input::placeholder,
+.printer-input::placeholder,
+.bank-input::placeholder,
+.supplier-input::placeholder,
+.expense-input::placeholder,
+.purchase-input::placeholder,
+.ob-input::placeholder {
+  color: var(--text-muted) !important;
+  opacity: 1 !important;
+}
+
+.modal-body .form-check,
+.lookup-modal-body .form-check,
+.customer-modal-body .form-check,
+.printer-modal-body .form-check,
+.bank-modal-body .form-check,
+.supplier-modal-body .form-check,
+.expense-modal-body .form-check,
+.table-modal-body .form-check {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-height: 28px !important;
+  margin: 4px 0 !important;
+  padding-left: 0 !important;
+}
+
+.modal-body .form-check-input {
+  margin: 0 !important;
+  float: none !important;
+  width: 16px !important;
+  height: 16px !important;
+}
+
+.modal-body .form-check-label {
+  margin: 0 !important;
+  font-size: 13.5px !important;
+  color: var(--text) !important;
+  letter-spacing: normal !important;
+  font-weight: 500 !important;
+}
+
+.modal-body .text-danger,
+.modal-body .field-validation-error,
+.modal-body .validation-summary-errors {
+  font-size: 12px !important;
+  margin-top: 4px !important;
+  line-height: 1.3 !important;
+}
+
+.modal-footer,
+.lookup-modal-footer,
+.customer-modal-footer,
+.printer-modal-footer,
+.bank-modal-footer,
+.bankinout-modal-footer,
+.cashinout-modal-footer,
+.supplier-modal-footer,
+.expense-modal-footer,
+.purchase-modal-footer,
+.table-modal-footer,
+.outlet-modal-footer,
+.ob-modal-footer,
+.staff-modal-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  padding: 12px var(--modal-pad-x) !important;
+  border-top: 1px solid var(--border) !important;
+  background: color-mix(in srgb, var(--bg) 45%, var(--surface)) !important;
+}
+
+.modal-footer > :is(button, .btn, a.btn),
+.lookup-modal-footer > :is(button, .btn),
+.customer-modal-footer > :is(button, .btn),
+.printer-modal-footer > :is(button, .btn),
+.bank-modal-footer > :is(button, .btn),
+.bankinout-modal-footer > :is(button, .btn),
+.cashinout-modal-footer > :is(button, .btn),
+.supplier-modal-footer > :is(button, .btn),
+.expense-modal-footer > :is(button, .btn),
+.purchase-modal-footer > :is(button, .btn),
+.table-modal-footer > :is(button, .btn),
+.outlet-modal-footer > :is(button, .btn),
+.ob-modal-footer > :is(button, .btn),
+.staff-modal-footer > :is(button, .btn),
+.modal-footer .btn-clear,
+.modal-footer .btn-add,
+.modal-footer .btn-save,
+.modal-footer .btn-save-add {
+  min-height: 40px !important;
+  margin: 0 !important;
+  padding: 0 16px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  border-radius: 10px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  letter-spacing: .02em !important;
+}
+
+.modal-footer .btn-clear {
+  background: transparent !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text-muted) !important;
+  box-shadow: none !important;
+}
+
+.modal-footer .btn-clear:hover {
+  background: var(--surface-2) !important;
+  color: var(--text) !important;
+}
+
+.modal-footer .btn-add,
+.modal-footer .btn-save,
+.modal-footer .btn-save-add,
+.modal-footer .btn-primary {
+  background: var(--primary) !important;
+  border: 1px solid var(--primary) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 18px -12px color-mix(in srgb, var(--primary) 70%, transparent) !important;
+}
+
+.modal-footer .btn-add:hover,
+.modal-footer .btn-save:hover,
+.modal-footer .btn-save-add:hover,
+.modal-footer .btn-primary:hover {
+  background: var(--primary-strong) !important;
+  border-color: var(--primary-strong) !important;
+  color: #fff !important;
+}
+
+.modal-footer .btn-danger,
+.modal-footer .btn-outline-danger {
+  min-height: 40px !important;
+}
+
+/* Confirmation / alert polish inside modals */
+.modal-body .alert {
+  border-radius: 10px !important;
+  padding: 12px 14px !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+  margin-bottom: 12px !important;
+}
+
+.modal-body .alert > i {
+  width: 20px !important;
+  height: 20px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-top: 1px !important;
+  flex: 0 0 auto !important;
+}
+
+.generic-info-list dt {
+  color: var(--text-muted) !important;
+  font-weight: 650 !important;
+  font-size: 11.5px !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  margin-bottom: 4px !important;
+}
+
+.generic-info-list dd {
+  margin-bottom: 12px !important;
+  font-size: 14px !important;
+  color: var(--text) !important;
+  line-height: 1.4 !important;
+}
+
+/* Offcanvas (menu drawers) share the same language */
+.offcanvas {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+  box-shadow: var(--modal-shadow) !important;
+}
+
+.offcanvas-header {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  min-height: 64px !important;
+  padding: 14px 18px !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.offcanvas-title {
+  margin: 0 !important;
+  font-size: var(--modal-title) !important;
+  font-weight: 750 !important;
+  line-height: 1.25 !important;
+}
+
+.offcanvas-header .btn-close {
+  width: 36px !important;
+  height: 36px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 10px !important;
+  opacity: .8 !important;
+}
+
+.offcanvas-body {
+  padding: 18px !important;
+}
+
+@media (max-width: 768px) {
+  .modal-dialog,
+  .modal-dialog.modal-sm,
+  .modal-dialog.modal-md,
+  .modal-dialog.modal-lg,
+  .modal-dialog.modal-xl {
+    max-width: calc(100vw - 20px) !important;
+    margin: 10px auto !important;
+  }
+
+  .modal-body,
+  .lookup-modal-body,
+  .customer-modal-body,
+  .printer-modal-body,
+  .bank-modal-body,
+  .supplier-modal-body,
+  .expense-modal-body,
+  .purchase-modal-body,
+  .table-modal-body,
+  .outlet-modal-body,
+  .ob-modal-body,
+  .staff-modal-body {
+    padding: 16px !important;
+  }
+
+  .modal-footer > :is(button, .btn),
+  .lookup-modal-footer > :is(button, .btn),
+  .customer-modal-footer > :is(button, .btn),
+  .printer-modal-footer > :is(button, .btn),
+  .bank-modal-footer > :is(button, .btn),
+  .supplier-modal-footer > :is(button, .btn),
+  .expense-modal-footer > :is(button, .btn) {
+    flex: 1 1 auto !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .modal-header,
+  .lookup-modal-header,
+  .customer-modal-header,
+  .printer-modal-header,
+  .bank-modal-header,
+  .supplier-modal-header,
+  .expense-modal-header,
+  .purchase-modal-header,
+  .table-modal-header,
+  .outlet-modal-header,
+  .ob-modal-header,
+  .menu-modal-header,
+  .discount-modal-header,
+  .payment-header {
+    min-height: 58px !important;
+    padding: 12px 14px !important;
+  }
+
+  .modal-footer,
+  .lookup-modal-footer,
+  .customer-modal-footer,
+  .printer-modal-footer,
+  .bank-modal-footer,
+  .supplier-modal-footer,
+  .expense-modal-footer {
+    padding: 12px 14px !important;
+  }
+}
+
+.dropdown-menu {
+  border-radius: var(--ui-radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--ui-shadow-soft);
+  padding: 6px;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: var(--ui-radius-sm);
+  padding: 8px 10px;
+  font-size: var(--ui-font);
+  line-height: 1.3;
+}
+
+.dropdown-item i {
+  width: 1.1em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* ---- Badges / chips ---- */
+.badge,
+.status-pill,
+.tag-badge,
+.summary-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+/* ---- Pagination ---- */
+.pagination-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  font-size: var(--ui-font-sm);
+}
+
+.pagination-footer .page-nav,
+.pagination-footer .fa-chevron-left,
+.pagination-footer .fa-chevron-right {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  line-height: 1;
+  margin: 0;
+}
+
+/* ---- Breadcrumbs ---- */
+.custom-breadcrumb,
+.breadcrumb-box {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  border-radius: var(--ui-radius);
+  font-size: var(--ui-font-sm);
+  line-height: 1.3;
+}
+
+/* ---- Filter rows ---- */
+.filter-section {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.filter-section .row {
+  align-items: center;
+  width: 100%;
+}
+
+/* ---- Responsive safety ---- */
+img, svg, video, canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+.container-fluid,
+.report-page,
+.pos-container,
+.menu-theme {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Setup list pages scroll inside .table-wrapper — don't clip that chain */
+.container-fluid:has(.lookup-card),
+.container-fluid:has(.customer-card),
+.container-fluid:has(.printer-card),
+.container-fluid:has(.ob-card),
+.container-fluid:has(.supplier-card),
+.container-fluid:has(.bank-card),
+.container-fluid:has(.cashinout-card),
+.container-fluid:has(.bankinout-card),
+.container-fluid:has(.page-card) {
+  overflow-x: visible;
+}
+
+@media (max-width: 992px) {
+  .app-header {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .card-header,
+  .customer-header,
+  .lookup-header,
+  .printer-header,
+  .ob-header,
+  .supplier-header,
+  .bank-header,
+  .cashinout-header,
+  .bankinout-header,
+  .report-header {
+    align-items: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .filter-row > .btn-search,
+  .filter-section .btn-search,
+  .report-header .btn-add-expense,
+  .customer-header .btn-add-customer,
+  .lookup-header .btn-add-lookup,
+  .supplier-header .btn-add-supplier,
+  .cashinout-header .btn-add-cashinout {
+    width: 100%;
+  }
+
+  .bank-header .btn-add-bank,
+  .bankinout-header .btn-add-bankinout {
+    width: auto;
+    max-width: 100%;
+  }
+
+  .search-box,
+  .search-wrapper,
+  .menu-search {
+    max-width: 100%;
+  }
+
+  .pagination-footer {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* ============================================================
+   Global text visibility (CSS-only)
+   Keep body/table/form/nav text readable in light + dark themes.
+   ============================================================ */
+:root {
+  --text-muted: #5f6774;
+}
+
+body,
+#content,
+.app-shell,
+main {
+  color: var(--text);
+}
+
+h1, h2, h3, h4, h5, h6,
+.page-title,
+.section-title,
+.card-title,
+.modal-title {
+  color: inherit;
+}
+
+p, span, label, li, dt, dd, th, td,
+.form-label,
+.form-text,
+.helper-text,
+.page-subtitle,
+.header-subtitle,
+.subtitle,
+small,
+.text-muted,
+.text-secondary,
+.text-body-secondary,
+.text-body-tertiary {
+  color: inherit;
+}
+
+.text-muted,
+.text-secondary,
+.text-body-secondary,
+.text-body-tertiary,
+.form-text,
+.helper-text,
+.page-subtitle,
+.header-subtitle,
+.subtitle,
+small,
+.pagination-footer,
+.custom-breadcrumb,
+.active-crumb,
+thead th,
+.table thead th {
+  color: var(--text-muted) !important;
+}
+
+/* Primary content stays high-contrast */
+td, tbody th,
+.table tbody td,
+.table tbody th,
+.card-body,
+.modal-body,
+.offcanvas-body,
+.dropdown-item,
+.nav-link,
+.list-group-item {
+  color: var(--text);
+}
+
+/* Inputs / selects / placeholders */
+.form-control,
+.form-select,
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+  color: var(--text) !important;
+  caret-color: var(--text);
+}
+
+.form-control::placeholder,
+.form-select::placeholder,
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted) !important;
+  opacity: 1 !important;
+}
+
+option {
+  color: var(--text);
+  background: var(--surface);
+}
+
+/* Sidebar / header nav */
+#sidebar,
+#sidebar .nav-link,
+#sidebar a,
+.app-header,
+.app-header a,
+.app-brand {
+  color: var(--text);
+}
+
+#sidebar .nav-link,
+#sidebar a {
+  color: var(--text-muted);
+}
+
+#sidebar .nav-link:hover,
+#sidebar .nav-link.active,
+#sidebar a:hover,
+#sidebar a.active {
+  color: var(--text) !important;
+}
+
+/* Dark theme: kill Bootstrap/light leftover near-black text */
+html[data-theme="dark"] {
+  --text-muted: #cfd5e0;
+}
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] #content,
+html[data-theme="dark"] .app-shell,
+html[data-theme="dark"] main,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .card-body,
+html[data-theme="dark"] .table,
+html[data-theme="dark"] .modal-body,
+html[data-theme="dark"] .offcanvas-body,
+html[data-theme="dark"] .dropdown-menu,
+html[data-theme="dark"] .list-group-item,
+html[data-theme="dark"] .accordion-body {
+  color: var(--text) !important;
+}
+
+html[data-theme="dark"] :is(
+  .text-dark,
+  .text-black,
+  .text-black-50,
+  .text-body,
+  .link-dark,
+  .text-gray-800,
+  .text-gray-900
+) {
+  color: var(--text) !important;
+}
+
+html[data-theme="dark"] :is(
+  .text-muted,
+  .text-secondary,
+  .text-body-secondary,
+  .text-body-tertiary,
+  .form-text,
+  .helper-text,
+  .page-subtitle,
+  .header-subtitle,
+  .subtitle,
+  small,
+  .pagination-footer,
+  .active-crumb
+) {
+  color: var(--text-muted) !important;
+}
+
+html[data-theme="dark"] :is(
+  thead th,
+  .table thead th,
+  .customer-table thead th,
+  .lookup-table thead th,
+  .printer-table thead th,
+  .ob-table thead th,
+  .supplier-table thead th,
+  .bank-table thead th,
+  .cashinout-table thead th,
+  .bankinout-table thead th,
+  .custom-table thead th,
+  .menu-table thead th,
+  .sales-table thead th
+) {
+  color: #d7dde8 !important;
+}
+
+html[data-theme="dark"] :is(
+  td,
+  tbody th,
+  .table tbody td,
+  .table tbody th,
+  .nav-link,
+  .dropdown-item,
+  .breadcrumb-item
+) {
+  color: var(--text) !important;
+}
+
+html[data-theme="dark"] .custom-breadcrumb {
+  color: var(--text-muted) !important;
+}
+
+html[data-theme="dark"] .custom-breadcrumb a {
+  color: #8ec5eb !important;
+}
+
+html[data-theme="dark"] .custom-breadcrumb .active-crumb {
+  color: #e7eaf1 !important;
+}
+
+html[data-theme="dark"] :is(
+  .form-control,
+  .form-select,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea,
+  .lookup-input,
+  .customer-input,
+  .printer-input,
+  .bank-input,
+  .supplier-input,
+  .expense-input,
+  .purchase-input,
+  .ob-input,
+  .cashinout-input,
+  .bankinout-input
+) {
+  color: var(--text) !important;
+}
+
+html[data-theme="dark"] :is(
+  .form-control,
+  .form-select,
+  input,
+  textarea
+)::placeholder {
+  color: #b8c0cf !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="dark"] option {
+  color: var(--text) !important;
+  background: var(--surface-2) !important;
+}
+
+html[data-theme="dark"] #sidebar .nav-link,
+html[data-theme="dark"] #sidebar a {
+  color: #d0d6e2 !important;
+}
+
+html[data-theme="dark"] #sidebar .nav-link:hover,
+html[data-theme="dark"] #sidebar .nav-link.active,
+html[data-theme="dark"] #sidebar a:hover,
+html[data-theme="dark"] #sidebar a.active {
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .app-header,
+html[data-theme="dark"] .app-header a,
+html[data-theme="dark"] .app-brand {
+  color: var(--text) !important;
+}
+
+/* Inline dark-on-dark leftovers commonly used in pages */
+html[data-theme="dark"] [style*="color:#000"],
+html[data-theme="dark"] [style*="color: #000"],
+html[data-theme="dark"] [style*="color:black"],
+html[data-theme="dark"] [style*="color: black"],
+html[data-theme="dark"] [style*="color:#111"],
+html[data-theme="dark"] [style*="color:#222"],
+html[data-theme="dark"] [style*="color:#333"],
+html[data-theme="dark"] [style*="color:#212529"],
+html[data-theme="dark"] [style*="color: #212529"] {
+  color: var(--text) !important;
+}
+
+html[data-theme="dark"] [style*="color:#6c757d"],
+html[data-theme="dark"] [style*="color: #6c757d"],
+html[data-theme="dark"] [style*="color:#666"],
+html[data-theme="dark"] [style*="color:#777"],
+html[data-theme="dark"] [style*="color:#888"],
+html[data-theme="dark"] [style*="color:#999"] {
+  color: var(--text-muted) !important;
+}
+
+/* ============================================================
+   Modal / popup TEXT VISIBILITY (final authoritative layer)
+   Scoped to .modal / .offcanvas so page theme inheritance
+   cannot make popup text disappear.
+   ============================================================ */
+.modal,
+.offcanvas {
+  --modal-fg: var(--text);
+  --modal-fg-soft: var(--text-muted);
+  --modal-surface: var(--surface);
+  --modal-field-bg: var(--bg);
+}
+
+html[data-theme="dark"] .modal,
+html[data-theme="dark"] .offcanvas {
+  --modal-fg: #eef1f7;
+  --modal-fg-soft: #c5ccd8;
+  --modal-surface: var(--surface);
+  --modal-field-bg: #12151c;
+}
+
+.modal .modal-content,
+.modal .lookup-modal,
+.modal .customer-modal,
+.modal .printer-modal,
+.modal .bank-modal,
+.modal .bankinout-modal,
+.modal .cashinout-modal,
+.modal .supplier-modal,
+.modal .expense-modal,
+.modal .purchase-modal,
+.modal .table-modal,
+.modal .outlet-modal,
+.modal .ob-modal,
+.modal .staff-modal,
+.modal .menu-modal,
+.modal .discount-modal,
+.modal .payment-modal,
+.modal .pos-payment-modal,
+.modal .generic-info-modal,
+.offcanvas {
+  color: var(--modal-fg) !important;
+  background: var(--modal-surface) !important;
+}
+
+/* Header title + icon stay white on brand bar */
+.modal .modal-header,
+.modal [class$="-modal-header"],
+.modal .payment-header,
+.modal .pos-payment-header,
+.modal .masala-header,
+.modal .menu-modal-header,
+.modal .discount-modal-header {
+  color: #fff !important;
+}
+
+.modal .modal-header :is(h1, h2, h3, h4, h5, h6, .modal-title, span, small, p, div),
+.modal [class$="-modal-header"] :is(h1, h2, h3, h4, h5, h6, .modal-title, span, small, p),
+.modal .payment-header :is(h1, h2, h3, h4, h5, h6, .modal-title, span, small, p),
+.modal .menu-modal-header :is(h1, h2, h3, h4, h5, h6, .modal-title, span, small, p),
+.modal .discount-modal-header :is(h1, h2, h3, h4, h5, h6, .modal-title, span, small, p) {
+  color: #fff !important;
+  opacity: 1 !important;
+}
+
+.modal .modal-header i,
+.modal [class$="-modal-header"] i,
+.modal .payment-header i,
+.modal .menu-modal-header i,
+.modal .discount-modal-header i {
+  color: #fff !important;
+  opacity: 1 !important;
+}
+
+/* Body copy */
+.modal .modal-body,
+.modal [class$="-modal-body"],
+.offcanvas .offcanvas-body {
+  color: var(--modal-fg) !important;
+  background: var(--modal-surface) !important;
+  opacity: 1 !important;
+}
+
+.modal .modal-body :is(p, span, div, li, dt, dd, th, td, small, strong, b, em, a),
+.modal [class$="-modal-body"] :is(p, span, div, li, dt, dd, th, td, small, strong, b, em),
+.offcanvas-body :is(p, span, div, li, dt, dd, th, td, small, strong, b) {
+  color: inherit;
+  opacity: 1 !important;
+}
+
+.modal .modal-body :is(h1, h2, h3, h4, h5, h6),
+.modal [class$="-modal-body"] :is(h1, h2, h3, h4, h5, h6),
+.offcanvas-title {
+  color: var(--modal-fg) !important;
+  opacity: 1 !important;
+}
+
+/* Labels — readable, not washed out */
+.modal .modal-body :is(label, .form-label),
+.modal [class$="-modal-body"] :is(label, .form-label) {
+  color: var(--modal-fg-soft) !important;
+  opacity: 1 !important;
+  font-weight: 650 !important;
+}
+
+.modal .modal-body :is(.form-check-label, .form-check label),
+.modal [class$="-modal-body"] :is(.form-check-label, .form-check label) {
+  color: var(--modal-fg) !important;
+  opacity: 1 !important;
+  font-weight: 550 !important;
+}
+
+/* Inputs / selects / textareas */
+.modal :is(
+  .form-control,
+  .form-select,
+  select,
+  textarea,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  .lookup-input,
+  .customer-input,
+  .printer-input,
+  .bank-input,
+  .bankinout-input,
+  .cashinout-input,
+  .supplier-input,
+  .expense-input,
+  .purchase-input,
+  .ob-input,
+  .discount-amount-input
+),
+.offcanvas :is(.form-control, .form-select, select, textarea, input:not([type="checkbox"]):not([type="radio"])) {
+  color: var(--modal-fg) !important;
+  background-color: var(--modal-field-bg) !important;
+  border-color: var(--border) !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: var(--modal-fg) !important;
+}
+
+.modal :is(
+  .form-control,
+  .form-select,
+  select,
+  textarea,
+  input,
+  .lookup-input,
+  .customer-input,
+  .printer-input,
+  .bank-input,
+  .supplier-input,
+  .expense-input,
+  .purchase-input,
+  .ob-input
+)::placeholder,
+.offcanvas :is(.form-control, textarea, input)::placeholder {
+  color: var(--modal-fg-soft) !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: var(--modal-fg-soft) !important;
+}
+
+.modal option,
+.offcanvas option {
+  color: var(--modal-fg) !important;
+  background: var(--modal-surface) !important;
+}
+
+.modal :is(select, .form-select) option:disabled,
+.modal :is(select, .form-select) option[value=""],
+.modal :is(select, .form-select) option[value="0"] {
+  color: var(--modal-fg-soft) !important;
+}
+
+/* Helper / muted / validation inside modals */
+.modal .modal-body :is(.text-muted, .text-secondary, .form-text, .helper-text, small),
+.modal [class$="-modal-body"] :is(.text-muted, .text-secondary, .form-text, small) {
+  color: var(--modal-fg-soft) !important;
+  opacity: 1 !important;
+}
+
+.modal .modal-body :is(.text-danger, .field-validation-error, .validation-summary-errors, .alert-danger),
+.modal [class$="-modal-body"] :is(.text-danger, .field-validation-error, .alert-danger) {
+  color: var(--danger, #d64545) !important;
+  opacity: 1 !important;
+}
+
+.modal .modal-body :is(.text-success, .alert-success),
+.modal [class$="-modal-body"] :is(.text-success, .alert-success) {
+  color: var(--success, #2e9e5b) !important;
+  opacity: 1 !important;
+}
+
+.modal .modal-body :is(.text-warning, .alert-warning),
+.modal [class$="-modal-body"] :is(.text-warning, .alert-warning) {
+  color: var(--warning, #c98a1e) !important;
+  opacity: 1 !important;
+}
+
+.modal .alert {
+  color: var(--modal-fg) !important;
+  opacity: 1 !important;
+}
+
+/* Tables inside modals */
+.modal .modal-body :is(table, .table) {
+  color: var(--modal-fg) !important;
+}
+
+.modal .modal-body :is(th, .table thead th) {
+  color: var(--modal-fg-soft) !important;
+  opacity: 1 !important;
+}
+
+.modal .modal-body :is(td, .table tbody td) {
+  color: var(--modal-fg) !important;
+  opacity: 1 !important;
+}
+
+/* Footer + buttons */
+.modal .modal-footer,
+.modal [class$="-modal-footer"] {
+  color: var(--modal-fg) !important;
+  opacity: 1 !important;
+}
+
+.modal .modal-footer :is(button, .btn, a.btn),
+.modal [class$="-modal-footer"] :is(button, .btn, a.btn) {
+  opacity: 1 !important;
+}
+
+.modal .modal-footer :is(.btn-clear, .btn-secondary, .btn-outline-secondary, .btn-light),
+.modal [class$="-modal-footer"] :is(.btn-clear, .btn-secondary, .btn-outline-secondary) {
+  color: var(--modal-fg) !important;
+  border-color: var(--border) !important;
+  background: transparent !important;
+}
+
+.modal .modal-footer :is(.btn-add, .btn-save, .btn-save-add, .btn-primary),
+.modal [class$="-modal-footer"] :is(.btn-add, .btn-save, .btn-save-add, .btn-primary) {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+.modal .modal-footer :is(.btn-danger, .btn-outline-danger),
+.modal [class$="-modal-footer"] :is(.btn-danger, .btn-outline-danger) {
+  opacity: 1 !important;
+}
+
+.modal .modal-footer :is(button, .btn):disabled,
+.modal [class$="-modal-footer"] :is(button, .btn):disabled {
+  opacity: .72 !important;
+}
+
+/* Close control stays visible on brand headers */
+.modal .modal-header .btn-close,
+.modal [class$="-modal-header"] .btn-close,
+.modal .btn-close-white {
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+/* Info modal list */
+.modal .generic-info-list dt {
+  color: var(--modal-fg-soft) !important;
+  opacity: 1 !important;
+}
+
+.modal .generic-info-list dd {
+  color: var(--modal-fg) !important;
+  opacity: 1 !important;
+}
+
+/* Chosen / select2 text inside modals */
+.modal .chosen-container .chosen-single,
+.modal .chosen-container .chosen-single span,
+.modal .select2-selection__rendered {
+  color: var(--modal-fg) !important;
+  opacity: 1 !important;
+}
+
+.modal .chosen-container .chosen-results li,
+.modal .select2-results__option {
+  color: var(--modal-fg) !important;
+}
+
+/* Kill accidental near-black / near-white wrong-theme text inside modals */
+html[data-theme="dark"] .modal .modal-body [style*="color:#000"],
+html[data-theme="dark"] .modal .modal-body [style*="color: #000"],
+html[data-theme="dark"] .modal .modal-body [style*="color:#212529"],
+html[data-theme="dark"] .modal .modal-body [style*="color: #212529"],
+html[data-theme="dark"] .modal .modal-body [style*="color:#333"] {
+  color: var(--modal-fg) !important;
+}
+
+html:not([data-theme="dark"]) .modal .modal-body [style*="color:#fff"],
+html:not([data-theme="dark"]) .modal .modal-body [style*="color: #fff"],
+html:not([data-theme="dark"]) .modal .modal-body [style*="color:white"],
+html:not([data-theme="dark"]) .modal .modal-body [style*="color: white"] {
+  color: var(--modal-fg) !important;
+}
+
+/* ============================================================
+   Shell polish — header / sidebar alignment (shared)
+   ============================================================ */
+.app-header {
+  align-items: center;
+  min-height: var(--header-h, 62px);
+}
+
+.app-header .icon-btn,
+.app-header .header-link {
+  align-self: center;
+}
+
+.app-brand {
+  align-items: center;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.sidebar-nav {
+  gap: 6px;
+}
+
+.sidebar-link {
+  min-height: 46px;
+  align-items: center;
+}
+
+.sidebar-link.active,
+#sidebar .sidebar-link.active,
+#sidebar a.active {
+  background: color-mix(in srgb, var(--primary) 16%, transparent);
+  color: var(--text);
+  border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
+  font-weight: 650;
+}
+
+html[data-theme="dark"] .sidebar-link.active,
+html[data-theme="dark"] #sidebar .sidebar-link.active,
+html[data-theme="dark"] #sidebar a.active {
+  background: color-mix(in srgb, var(--primary) 22%, transparent);
+  border-color: color-mix(in srgb, var(--primary) 34%, transparent);
+  color: #e7eaf1;
+}
+
+.sidebar-sub {
+  margin-top: 4px;
+  padding-left: 12px;
+}
+
+.sidebar-sub .sidebar-link {
+  min-height: 40px;
+  padding-left: 34px;
+  font-size: 0.9em;
+}

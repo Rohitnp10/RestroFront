@@ -1,0 +1,330 @@
+@model SupplierDto
+
+<style>
+    .supplier-modal {
+        border: none;
+        border-radius: 4px;
+    }
+
+    .supplier-modal-header {
+        background: #003566;
+        color: white;
+        border: none;
+        padding: 18px 24px;
+    }
+
+        .supplier-modal-header h4 {
+            font-size: 34px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .supplier-modal-header i {
+            font-size: 34px;
+        }
+
+    .supplier-modal-body {
+        background: #f3f3f3;
+        padding: 35px;
+    }
+
+    .supplier-input {
+        height: 56px;
+        border-radius: 4px;
+        border: 1px solid #b8b8b8;
+        font-size: 17px;
+        background: white;
+    }
+
+        .supplier-input:focus {
+            box-shadow: none;
+            border-color: #003566;
+        }
+
+    .form-check-label {
+        font-size: 18px;
+        color: #666;
+    }
+
+    .form-check-input {
+        width: 24px;
+        height: 24px;
+    }
+
+    .supplier-modal-footer {
+        border-top: 1px solid #ddd;
+        background: white;
+        padding: 12px 25px;
+    }
+
+    .btn-add {
+        background: #003566;
+        color: white;
+        border: none;
+        padding: 10px 28px;
+        border-radius: 4px;
+        box-shadow: 0 3px 8px rgba(0,0,0,.18);
+    }
+
+        .btn-add:hover {
+            background: #ef8200;
+            color: white;
+        }
+
+    .btn-clear {
+        border: none;
+        background: transparent;
+        color: #003566;
+        font-weight: 500;
+        margin-right: 15px;
+    }
+</style>
+
+<form id="UpdateSupplierForm"
+      enctype="multipart/form-data">
+    <div class="modal fade"
+         id="updateSupplierModal"
+         tabindex="-1"
+         aria-hidden="true">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="@Model.SupplierId" id="SupplierId" />
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+
+            <div class="modal-content supplier-modal">
+
+                <!-- HEADER -->
+                <div class="modal-header supplier-modal-header">
+
+                    <div class="d-flex align-items-center">
+
+                        <i class="fa-solid fa-truck-field me-3"></i>
+
+                        <h4 class="mb-0">
+                            Update Supplier
+                        </h4>
+
+                    </div>
+
+                    <button type="button"
+                            class="btn-close btn-close-white"
+                            data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <!-- BODY -->
+                <div class="modal-body supplier-modal-body">
+
+                    <!-- ROW 1 -->
+
+                    <div class="row g-4">
+
+                        <div class="col-md-6">
+
+                            <input type="text"
+                                   asp-for="@Model.SupplierName"
+                                   class="form-control supplier-input"
+                                   placeholder="Supplier Name *">
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <input type="text"
+                                   asp-for="@Model.ContactPerson"
+                                   class="form-control supplier-input"
+                                   placeholder="Contact Person">
+
+                        </div>
+
+                    </div>
+
+                    <!-- ROW 2 -->
+
+                    <div class="row g-4 mt-1">
+
+                        <div class="col-md-6">
+
+                            <input type="text"
+                                   asp-for="@Model.PhoneNumber"
+                                   class="form-control supplier-input"
+                                   placeholder="Phone Number">
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <input type="text"
+                                   asp-for="@Model.MobileNumber"
+                                   class="form-control supplier-input"
+                                   placeholder="Mobile Number">
+
+                        </div>
+
+                    </div>
+
+                    <!-- ROW 3 -->
+
+                    <div class="row g-4 mt-1">
+
+                        <div class="col-md-6">
+
+                            <input type="email"
+                                   asp-for="@Model.Email"
+                                   class="form-control supplier-input"
+                                   placeholder="Email">
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <input type="text"
+                                   asp-for="@Model.PanNumber"
+                                   class="form-control supplier-input"
+                                   placeholder="PAN Number">
+
+                        </div>
+
+                    </div>
+
+                    <!-- ROW 4 -->
+
+                    <div class="row g-4 mt-1">
+
+                        <div class="col-md-6">
+
+                            <input type="text"
+                                   asp-for="@Model.Address"
+                                   class="form-control supplier-input"
+                                   placeholder="Address">
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <input type="text"
+                                   asp-for="@Model.City"
+                                   class="form-control supplier-input"
+                                   placeholder="City">
+
+                        </div>
+
+                    </div>
+
+                    <!-- ROW 5 -->
+
+                    <div class="row g-4 mt-1">
+
+                        <div class="col-md-4">
+
+                            <input type="text"
+                                   asp-for="@Model.State"
+                                   class="form-control supplier-input"
+                                   placeholder="State">
+
+                        </div>
+
+                        <div class="col-md-4">
+
+                            <input type="text"
+                                   asp-for="@Model.Country"
+                                   class="form-control supplier-input"
+                                   placeholder="Country">
+
+                        </div>
+
+                        <div class="col-md-4">
+
+                            <input type="text"
+                                   asp-for="@Model.PostalCode"
+                                   class="form-control supplier-input"
+                                   placeholder="Postal Code">
+
+                        </div>
+
+                    </div>
+
+                    <!-- ROW 6 -->
+
+                    <div class="row g-4 mt-1">
+
+                        <div class="col-md-6">
+
+                            <input type="number"
+                                   step="0.01"
+                                   asp-for="@Model.OpeningBalance"
+                                   class="form-control supplier-input"
+                                   placeholder="Opening Balance">
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <input type="file"
+                                   name="AttachmentFile"
+                                   class="form-control supplier-input"
+                                   accept=".pdf,.jpg,.jpeg,.png">
+
+                            <div id="existingAttachmentLink" class="mt-2"></div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ROW 7 -->
+
+                    <div class="row g-4 mt-1">
+
+                        <div class="col-md-12">
+
+                            <textarea asp-for="@Model.Notes"
+                                      class="form-control supplier-input"
+                                      style="height:100px;"
+                                      placeholder="Notes"></textarea>
+
+                        </div>
+
+                    </div>
+
+                    <!-- CHECKBOXES -->
+
+                    <div class="mt-5">
+
+                        <div class="form-check mb-3">
+
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   asp-for="@Model.IsActive"
+                                   id="UpdateSupplierIsActive">
+
+                            <label class="form-check-label"
+                                   for="UpdateSupplierIsActive">
+                                Is Active
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- FOOTER -->
+
+                <div class="modal-footer supplier-modal-footer">
+
+                    <button class="btn-clear">
+                        CLEAR
+                    </button>
+
+                    <button class="btn-add" id="btnSupplierUpdate" type="button">
+                        UPDATE
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</form>

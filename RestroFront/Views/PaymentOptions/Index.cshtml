@@ -1,0 +1,128 @@
+@model PaymentOptionsOperationsDto
+
+@{
+    ViewData["Title"] = "Payment Option List";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+<div class="container-fluid py-2">
+
+    <!-- Breadcrumb -->
+    <div class="custom-breadcrumb">
+        <a href="#">Dashboard</a>
+        &nbsp; &gt; &nbsp;
+        <a href="#">Setup</a>
+        &nbsp; &gt; &nbsp;
+        <span class="active-crumb">Payment Option List</span>
+    </div>
+
+    <div class="lookup-card">
+        <partial name="_CreatePaymentOptionsModal" model="@Model.PaymentOptionsDto" />
+        <partial name="_UpdatePaymentOptionsModal" model="@Model.PaymentOptionsDto" />
+
+        <!-- Header -->
+        <div class="lookup-header">
+            <div class="lookup-header-left">
+                <i class="fa-solid fa-wallet lookup-header-icon"></i>
+                <div>
+                    <h4>Payment Option List</h4>
+                    <p>Payment options available at checkout</p>
+                </div>
+            </div>
+
+         @*    <div class="d-flex align-items-center gap-3">
+                <button class="btn-add-lookup" data-bs-toggle="modal" data-bs-target="#addPaymentOptionsModal">
+                    <i class="fa-solid fa-plus me-2"></i>
+                    ADD PAYMENT OPTION
+                </button>
+                <i class="fa-solid fa-table-list text-white fs-3"></i>
+            </div> *@
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-section">
+            <div class="row g-4 align-items-center">
+                <div class="col-md-4">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Search..."
+                               data-role="table-search"
+                               data-search-target="#paymentOptionsListTable"
+                                />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-wrapper">
+            <div class="table-responsive">
+
+             
+
+                <table class="table lookup-table mb-0" id="paymentOptionsListTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Alias</th>
+                            <th>Description</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (Model.PaymentOptionsDtos is not null && Model.PaymentOptionsDtos.Count() > 0)
+                        {
+                            @foreach (var paymentoptions in Model.PaymentOptionsDtos)
+                            {
+                                <tr>
+                                    <td>
+                                        <i class="fa-solid fa-wallet lookup-icon"></i>
+                                        @paymentoptions.Name
+                                    </td>
+                                    <td>@paymentoptions.Alias</td>
+                                    <td>@paymentoptions.Description</td>
+                                    <td class="action-icons">
+                                        <i class="fa-regular fa-eye" data-view-info="PaymentOptions" data-entity-id="@paymentoptions.PaymentOptionsId"></i>
+
+                                        <i class="fa-solid fa-pen editPaymentOptions"
+                                           data-paymentoptions-id="@paymentoptions.PaymentOptionsId"
+                                           data-bs-toggle="modal"
+                                           data-bs-target="#updatePaymentOptionsModal"></i>
+                                       
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+
+                <div class="pagination-footer">
+                    <div>Rows per page: <strong>10</strong></div>
+                    <div>1-6 of 6</div>
+                    <div>
+                        <i class="fa-solid fa-chevron-left page-nav"></i>
+                        &nbsp;&nbsp;
+                        <i class="fa-solid fa-chevron-right page-nav"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/common/site-helper.js"></script>
+    <script src="~/js/common/ajax-helper.js"></script>
+    <script src="~/js/setup/paymentoptions/PaymentOptions-get.js"></script>
+    <script src="~/js/setup/paymentoptions/PaymentOptions-create.js"></script>
+    <script src="~/js/setup/paymentoptions/PaymentOptions-update.js"></script>
+    <script src="~/js/common/table-search.js"></script>
+    <script src="~/js/setup/paymentoptions/paymentoptions-info-register.js"></script>
+}

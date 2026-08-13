@@ -1,0 +1,74 @@
+﻿@model RestaurantManagementSystem.Web.Models.DTOs.PagedResult<OutletDto>
+
+@{
+    ViewData["Title"] = "Outlets";
+}
+
+<div class="d-flex justify-content-between mb-3">
+    <h3>Outlets</h3>
+
+    <a asp-action="Create"
+       class="btn btn-primary">
+        Add Outlet
+    </a>
+</div>
+
+<table id="OutletTable"
+       class="table table-bordered table-striped" id="OutetListTable">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Contact No</th>
+            <th width="150">Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Location</td>
+                <td>@item.PhoneNumber</td>
+
+                <td>
+                    <a asp-action="Edit"
+                       asp-route-id="@item.OutletId"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <button class="btn btn-danger btn-sm delete-btn"
+                            data-id="@item.OutletId">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+
+        <script>
+
+        $(document).ready(function () {
+            $('#OutetListTable').DataTable({
+                paging: true,
+                info: true,
+                searching: true,
+                destroy: true
+            });
+
+
+            // Initialize chosen selects
+            // $('.chosen-select').chosen();
+        });
+    </script>
+
+
+    <script src="~/js/common/site-helper.js"></script>
+    <script src="~/js/common/ajax-helper.js"></script>
+    <script src="~/js/setup/outlet/outlet-delete.js"></script>
+}

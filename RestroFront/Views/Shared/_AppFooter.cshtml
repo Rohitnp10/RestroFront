@@ -1,0 +1,16 @@
+﻿<footer class="rf-app-footer" aria-label="Site footer">
+    <div class="rf-app-footer-brand">
+        <span class="rf-app-footer-logo" aria-hidden="true">
+            <i class="bi bi-cup-hot-fill"></i>
+        </span>
+        <span class="rf-app-footer-name">RestroFront</span>
+        <span class="rf-app-footer-copy">© @DateTime.Now.Year</span>
+    </div>
+    <nav class="rf-app-footer-links" aria-label="Quick links">
+        <a asp-controller="Home" asp-action="Index">Dashboard</a>
+        <span class="rf-app-footer-sep" aria-hidden="true">·</span>
+        <a asp-controller="Order" asp-action="Index">Orders</a>
+        <span class="rf-app-footer-sep" aria-hidden="true">·</span>
+        <a asp-controller="Order" asp-action="Create">Take Order</a>
+    </nav>
+</footer>

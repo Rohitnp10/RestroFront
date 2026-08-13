@@ -1,0 +1,4956 @@
+/* ============================================================
+   Shared Setup / Admin UI — RestroFront
+   Staff, Debtor, PaymentOptions, PosCard, Printer, Epay,
+   OpeningBalance, Table, Company/Edit, User/Role Permission.
+   Theme tokens from _Layout (light + dark).
+   ============================================================ */
+
+:root {
+  --setup-success: #1f9d57;
+  --setup-danger: #e11d48;
+  --setup-radius: 14px;
+  --setup-control-h: 42px;
+}
+
+[data-theme="dark"] {
+  --setup-success: #34d399;
+  --setup-danger: #fb7185;
+}
+
+/* Kill hardcoded body bg from old lookup pages */
+body:has(.lookup-card),
+body:has(.printer-card),
+body:has(.ob-card),
+body:has(.customer-card),
+body:has(.page-card),
+body:has(.company-page) {
+  background: var(--bg) !important;
+}
+
+/* ---- Breadcrumb ---- */
+.custom-breadcrumb,
+.breadcrumb-box {
+  background: var(--surface) !important;
+  color: var(--text-muted) !important;
+  padding: 10px 14px !important;
+  border-radius: 10px !important;
+  margin-bottom: 14px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  border: 1px solid var(--border) !important;
+  line-height: 1.35 !important;
+}
+
+.custom-breadcrumb a,
+.breadcrumb-box a {
+  text-decoration: none !important;
+  color: var(--primary) !important;
+  font-weight: 600 !important;
+}
+
+.custom-breadcrumb a:hover,
+.breadcrumb-box a:hover {
+  text-decoration: underline !important;
+}
+
+.active-crumb {
+  color: var(--text-muted) !important;
+}
+
+/* ---- Cards / shells ---- */
+.customer-card,
+.lookup-card,
+.printer-card,
+.ob-card,
+.page-card,
+.company-card {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--setup-radius) !important;
+  box-shadow: 0 8px 24px -18px rgba(15, 23, 42, .35) !important;
+  overflow: hidden !important;
+  color: var(--text) !important;
+}
+
+/* ---- Gradient headers ---- */
+.customer-header,
+.lookup-header,
+.printer-header,
+.ob-header,
+.card-header-orange,
+.company-card-header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+  color: #fff !important;
+  padding: 16px 18px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 12px !important;
+  flex-wrap: wrap !important;
+}
+
+.customer-header-left,
+.lookup-header-left,
+.printer-header-left,
+.ob-header-left,
+.header-title {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  min-width: 0 !important;
+}
+
+.customer-header-icon,
+.lookup-header-icon,
+.printer-header-icon,
+.ob-header-icon,
+.company-icon {
+  font-size: 1.35rem !important;
+  opacity: .95 !important;
+  line-height: 1 !important;
+  width: 36px !important;
+  height: 36px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, .14) !important;
+  flex-shrink: 0 !important;
+}
+
+.customer-header h4,
+.lookup-header h4,
+.printer-header h4,
+.ob-header h4,
+.header-title h4,
+.header-title,
+.page-header h4,
+.company-card-header h4 {
+  margin: 0 !important;
+  font-size: 1.15rem !important;
+  font-weight: 750 !important;
+  letter-spacing: -.01em !important;
+  line-height: 1.25 !important;
+  color: #fff !important;
+}
+
+.customer-header p,
+.lookup-header p,
+.printer-header p,
+.ob-header p,
+.header-subtitle {
+  margin: 3px 0 0 !important;
+  font-size: 12.5px !important;
+  opacity: .9 !important;
+  line-height: 1.3 !important;
+  color: rgba(255, 255, 255, .92) !important;
+}
+
+/* Hide decorative header table icons that add clutter */
+.customer-header .fa-table-list,
+.lookup-header .fa-table-list,
+.printer-header .fa-table-list,
+.ob-header .fa-table-list {
+  display: none !important;
+}
+
+/* ---- Add / action buttons in headers ---- */
+.btn-add-customer,
+.btn-add-lookup,
+.btn-add-printer,
+.btn-add-ob,
+.top-action-btn {
+  background: rgba(255, 255, 255, .16) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, .3) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  padding: 0 14px !important;
+  min-height: 38px !important;
+  border-radius: 10px !important;
+  letter-spacing: .02em !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  text-decoration: none !important;
+  transition: background .15s ease, transform .15s ease !important;
+  white-space: nowrap !important;
+  min-width: 0 !important;
+}
+
+.btn-add-customer:hover,
+.btn-add-lookup:hover,
+.btn-add-printer:hover,
+.btn-add-ob:hover,
+.top-action-btn:hover {
+  background: rgba(255, 255, 255, .28) !important;
+  color: #fff !important;
+  transform: translateY(-1px) !important;
+}
+
+/* ---- Filters / search ---- */
+.filter-section {
+  padding: 14px 16px !important;
+  background: color-mix(in srgb, var(--bg) 40%, var(--surface)) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+/* Scope to setup Table page only — do not override report .filter-row grids */
+.page-card .filter-row {
+  display: block !important;
+  padding: 14px 16px !important;
+  background: color-mix(in srgb, var(--bg) 40%, var(--surface)) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.page-card .filter-row > .row {
+  --bs-gutter-x: 12px !important;
+  align-items: center !important;
+}
+
+.page-card .filter-row .form-select,
+.page-card .filter-row .outletfilter {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.search-box {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 420px !important;
+}
+
+.search-box input,
+.search-box .form-control {
+  width: 100% !important;
+  height: var(--setup-control-h) !important;
+  min-height: var(--setup-control-h) !important;
+  padding: 0 14px 0 42px !important;
+  font-size: 13.5px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  border-radius: 10px !important;
+  line-height: 1.2 !important;
+  outline: none !important;
+}
+
+.search-box input:focus,
+.search-box .form-control:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px var(--primary-soft) !important;
+}
+
+.search-box i,
+.search-box .fa-magnifying-glass,
+.search-box .fa-search {
+  position: absolute !important;
+  left: 14px !important;
+  right: auto !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 18px !important;
+  height: 18px !important;
+  margin: auto 0 !important;
+  transform: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--text-muted) !important;
+  font-size: 13px !important;
+  line-height: 1 !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+
+.page-card .filter-row .form-control,
+.page-card .filter-row .form-select,
+.filter-section .form-control,
+.filter-section .form-select {
+  min-height: var(--setup-control-h) !important;
+  border-radius: 10px !important;
+  border-color: var(--border) !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  font-size: 13.5px !important;
+}
+
+/* ---- Tables ---- */
+.table-wrapper,
+.table-box {
+  padding: 0 !important;
+  overflow-x: auto !important;
+  background: var(--surface) !important;
+}
+
+.customer-table,
+.lookup-table,
+.printer-table,
+.ob-table,
+.custom-table {
+  width: 100% !important;
+  margin: 0 !important;
+  color: var(--text) !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  font-size: 13.5px !important;
+}
+
+.customer-table thead th,
+.lookup-table thead th,
+.printer-table thead th,
+.ob-table thead th,
+.custom-table thead th,
+.customer-table th,
+.lookup-table th,
+.printer-table th,
+.ob-table th,
+.custom-table th {
+  background: var(--surface-2) !important;
+  color: var(--text-muted) !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  padding: 12px 14px !important;
+  border-bottom: 1px solid var(--border) !important;
+  white-space: nowrap !important;
+  vertical-align: middle !important;
+}
+
+.customer-table td,
+.lookup-table td,
+.printer-table td,
+.ob-table td,
+.custom-table td {
+  padding: 12px 14px !important;
+  border-bottom: 1px solid var(--border) !important;
+  vertical-align: middle !important;
+  color: var(--text) !important;
+  background: transparent !important;
+  line-height: 1.35 !important;
+}
+
+.customer-table tbody tr:hover,
+.lookup-table tbody tr:hover,
+.printer-table tbody tr:hover,
+.ob-table tbody tr:hover,
+.custom-table tbody tr:hover {
+  background: color-mix(in srgb, var(--primary) 6%, transparent) !important;
+}
+
+.customer-table tbody tr:last-child td,
+.lookup-table tbody tr:last-child td,
+.printer-table tbody tr:last-child td,
+.ob-table tbody tr:last-child td,
+.custom-table tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+/* Icons in cells */
+.lookup-icon,
+.customer-icon,
+.ob-icon,
+.qr-icon {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 9px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: var(--primary-soft) !important;
+  color: var(--primary) !important;
+  font-size: 14px !important;
+}
+
+.action-icons,
+.action-icon-edit,
+.action-icon-delete {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.action-icons a,
+.action-icons button,
+.action-icon-edit,
+.action-icon-delete {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 9px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid var(--border) !important;
+  background: var(--surface-2) !important;
+  color: var(--text-muted) !important;
+  text-decoration: none !important;
+  transition: background .15s ease, color .15s ease, border-color .15s ease !important;
+  font-size: 13px !important;
+}
+
+.action-icons a:hover,
+.action-icon-edit:hover {
+  background: var(--primary-soft) !important;
+  color: var(--primary) !important;
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border)) !important;
+}
+
+.action-icons a.text-danger:hover,
+.action-icon-delete:hover {
+  background: color-mix(in srgb, var(--setup-danger) 14%, transparent) !important;
+  color: var(--setup-danger) !important;
+  border-color: color-mix(in srgb, var(--setup-danger) 30%, var(--border)) !important;
+}
+
+.status-success,
+.status-online {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 3px 9px !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  background: color-mix(in srgb, var(--setup-success) 16%, transparent) !important;
+  color: var(--setup-success) !important;
+  border: 1px solid color-mix(in srgb, var(--setup-success) 28%, transparent) !important;
+}
+
+.status-danger,
+.status-offline {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 3px 9px !important;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  background: color-mix(in srgb, var(--setup-danger) 14%, transparent) !important;
+  color: var(--setup-danger) !important;
+  border: 1px solid color-mix(in srgb, var(--setup-danger) 28%, transparent) !important;
+}
+
+/* ---- Pagination footer ---- */
+.pagination-footer {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 12px 16px !important;
+  border-top: 1px solid var(--border) !important;
+  background: color-mix(in srgb, var(--bg) 35%, var(--surface)) !important;
+  color: var(--text-muted) !important;
+  font-size: 13px !important;
+}
+
+.page-nav {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.material-select,
+.pagination-footer select {
+  min-height: 34px !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  padding: 0 10px !important;
+  font-size: 13px !important;
+}
+
+/* ---- Company Edit form ---- */
+.company-page {
+  color: var(--text) !important;
+  background: transparent !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+}
+
+.company-container {
+  max-width: 980px !important;
+  margin: 0 auto !important;
+}
+
+.company-page .page-header {
+  background: transparent !important;
+  color: var(--text) !important;
+  padding: 0 0 14px !important;
+  margin-bottom: 0 !important;
+  border-radius: 0 !important;
+  display: block !important;
+}
+
+.company-page .page-header h4,
+.company-page .page-title {
+  color: var(--text) !important;
+  font-size: 1.25rem !important;
+  font-weight: 750 !important;
+}
+
+.company-card-body {
+  padding: 18px !important;
+  background: var(--surface) !important;
+}
+
+.company-card-footer {
+  padding: 14px 18px !important;
+  border-top: 1px solid var(--border) !important;
+  background: color-mix(in srgb, var(--bg) 40%, var(--surface)) !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+}
+
+.company-page .section-title {
+  font-size: 13px !important;
+  font-weight: 750 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  color: var(--primary) !important;
+  margin: 18px 0 12px !important;
+  padding: 0 !important;
+}
+
+.company-page .form-group {
+  margin-bottom: 14px !important;
+}
+
+.company-page .form-label {
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  color: var(--text-muted) !important;
+  margin-bottom: 6px !important;
+}
+
+.company-page .form-control,
+.company-page .form-select {
+  min-height: var(--setup-control-h) !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  font-size: 13.5px !important;
+}
+
+.company-page .form-control:focus,
+.company-page .form-select:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px var(--primary-soft) !important;
+}
+
+.coordinates-box {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 12px !important;
+  padding: 14px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  background: color-mix(in srgb, var(--bg) 45%, var(--surface)) !important;
+}
+
+.image-section {
+  padding: 14px !important;
+  border: 1px dashed color-mix(in srgb, var(--primary) 35%, var(--border)) !important;
+  border-radius: 12px !important;
+  background: color-mix(in srgb, var(--bg) 45%, var(--surface)) !important;
+}
+
+.current-image img {
+  max-width: 160px !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--border) !important;
+}
+
+.no-image {
+  color: var(--text-muted) !important;
+  font-size: 13px !important;
+}
+
+.btn-cancel,
+.btn-update {
+  min-height: 40px !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  padding: 0 18px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  border: 1px solid transparent !important;
+}
+
+.btn-cancel {
+  background: var(--surface-2) !important;
+  color: var(--text-muted) !important;
+  border-color: var(--border) !important;
+}
+
+.btn-update {
+  background: linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+  color: #fff !important;
+}
+
+/* ---- Table page specifics ---- */
+.page-card .table-box {
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+.page-card .card-header-orange + .card-body,
+.page-card .card-body {
+  padding: 0 !important;
+  background: var(--surface) !important;
+}
+
+/* ---- Permissions (User / Role) ---- */
+body:has(#permissionGrid) #content {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+}
+
+body:has(#permissionGrid) #content > form,
+body:has(#permissionGrid) #content > div {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--setup-radius) !important;
+  padding: 18px !important;
+  box-shadow: 0 8px 24px -18px rgba(15, 23, 42, .35) !important;
+}
+
+body:has(#permissionGrid) #content label.form-label,
+body:has(#permissionGrid) #content > form > label {
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  color: var(--text-muted) !important;
+  margin-bottom: 6px !important;
+}
+
+body:has(#permissionGrid) #userSelect,
+body:has(#permissionGrid) #roleSelect,
+body:has(#permissionGrid) .form-select {
+  max-width: 420px !important;
+  min-height: var(--setup-control-h) !important;
+  border-radius: 10px !important;
+  border-color: var(--border) !important;
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+  margin-bottom: 14px !important;
+}
+
+body:has(#permissionGrid) #permissionGrid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)) !important;
+  gap: 12px !important;
+  margin: 8px 0 18px !important;
+  align-items: start !important;
+}
+
+body:has(#permissionGrid) #permissionGrid > .mb-3 {
+  margin: 0 !important;
+  padding: 12px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  background: color-mix(in srgb, var(--bg) 55%, var(--surface)) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  min-height: 100% !important;
+}
+
+body:has(#permissionGrid) #permissionGrid > .mb-3 > strong {
+  display: block !important;
+  font-size: 12.5px !important;
+  font-weight: 750 !important;
+  letter-spacing: .03em !important;
+  text-transform: uppercase !important;
+  color: var(--primary) !important;
+  padding-bottom: 8px !important;
+  margin-bottom: 2px !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+body:has(#permissionGrid) #permissionGrid .form-check {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin: 0 !important;
+  padding: 8px 10px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  background: var(--surface) !important;
+  min-height: 40px !important;
+}
+
+body:has(#permissionGrid) #permissionGrid .form-check-input {
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+  accent-color: var(--primary) !important;
+  width: 16px !important;
+  height: 16px !important;
+}
+
+body:has(#permissionGrid) #permissionGrid .form-check-label {
+  color: var(--text) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+}
+
+body:has(#permissionGrid) #btnSave,
+body:has(#permissionGrid) .btn-primary {
+  min-height: 42px !important;
+  border-radius: 10px !important;
+  font-weight: 750 !important;
+  padding: 0 20px !important;
+  background: linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+  border: none !important;
+}
+
+/* ---- Container spacing for setup list pages ---- */
+.container-fluid:has(.customer-card),
+.container-fluid:has(.lookup-card),
+.container-fluid:has(.printer-card),
+.container-fluid:has(.ob-card),
+.container-fluid:has(.page-card),
+.container-fluid:has(.company-page) {
+  padding-top: 4px !important;
+  padding-bottom: 24px !important;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .customer-header,
+  .lookup-header,
+  .printer-header,
+  .ob-header,
+  .card-header-orange {
+    align-items: center !important;
+  }
+
+  .search-box {
+    max-width: none !important;
+  }
+
+  .coordinates-box {
+    grid-template-columns: 1fr !important;
+  }
+
+  .pagination-footer {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  body:has(#permissionGrid) #permissionGrid {
+    grid-template-columns: 1fr !important;
+  }
+}
+/* ============================================================
+   Finance + Setup polish (CSS-only overrides)
+   Supplier / Bank / CashInOut / BankInOut / SalesReturn /
+   PurchaseExpense — beat inline <style> with theme tokens.
+   Also tighten shared setup list chrome.
+   ============================================================ */
+
+/* Kill cream / gray / white body backgrounds from page inline styles */
+body:has(.supplier-card),
+body:has(.bank-card),
+body:has(.cashinout-card),
+body:has(.bankinout-card),
+body:has(.badge-return),
+body:has(.customer-card),
+body:has(.lookup-card),
+body:has(.printer-card),
+body:has(.ob-card),
+body:has(.page-card),
+body:has(.company-page),
+body:has(.menu-theme),
+body:has(.report-page),
+body:has(#permissionGrid),
+.container-fluid:has(.page-subtitle):has(.summary-chip) {
+  background: var(--bg) !important;
+  background-color: var(--bg) !important;
+}
+
+/* ---- Shared finance lookup cards (match setup Staff/Debtor) ---- */
+.supplier-card,
+.bank-card,
+.cashinout-card,
+.bankinout-card {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--setup-radius) !important;
+  box-shadow: 0 8px 24px -18px rgba(15, 23, 42, .35) !important;
+  overflow: hidden !important;
+  color: var(--text) !important;
+}
+
+.supplier-header,
+.bank-header,
+.cashinout-header,
+.bankinout-header,
+[data-theme="dark"] .supplier-header,
+[data-theme="dark"] .bank-header,
+[data-theme="dark"] .cashinout-header,
+[data-theme="dark"] .bankinout-header {
+  background:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, #fff 16%, transparent), transparent 55%),
+    linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+  color: #fff !important;
+  padding: 16px 18px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 12px !important;
+  flex-wrap: wrap !important;
+}
+
+.supplier-header-left,
+.bank-header-left,
+.cashinout-header-left,
+.bankinout-header-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  min-width: 0 !important;
+}
+
+.supplier-header-icon,
+.bank-header-icon,
+.cashinout-header-icon,
+.bankinout-header-icon {
+  font-size: 1.15rem !important;
+  width: 36px !important;
+  height: 36px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, .14) !important;
+  flex-shrink: 0 !important;
+  opacity: .95 !important;
+}
+
+.supplier-header h4,
+.bank-header h4,
+.cashinout-header h4,
+.bankinout-header h4 {
+  margin: 0 !important;
+  font-size: 1.15rem !important;
+  font-weight: 750 !important;
+  letter-spacing: -.01em !important;
+  color: #fff !important;
+  line-height: 1.25 !important;
+}
+
+.supplier-header p,
+.bank-header p,
+.cashinout-header p,
+.bankinout-header p {
+  margin: 3px 0 0 !important;
+  font-size: 12.5px !important;
+  opacity: .9 !important;
+  color: rgba(255, 255, 255, .92) !important;
+  line-height: 1.3 !important;
+}
+
+.supplier-header .btn-add-supplier,
+.bank-header .btn-add-bank,
+.cashinout-header .btn-add-cashinout,
+.bankinout-header .btn-add-bankinout,
+[data-theme="dark"] .supplier-header .btn-add-supplier,
+[data-theme="dark"] .bank-header .btn-add-bank,
+[data-theme="dark"] .cashinout-header .btn-add-cashinout,
+[data-theme="dark"] .bankinout-header .btn-add-bankinout {
+  background: rgba(255, 255, 255, .16) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, .3) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+  padding: 0 14px !important;
+  min-height: 38px !important;
+  border-radius: 10px !important;
+  letter-spacing: .02em !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  transition: background .15s ease, transform .15s ease !important;
+  white-space: nowrap !important;
+}
+
+.supplier-header .btn-add-supplier:hover,
+.bank-header .btn-add-bank:hover,
+.cashinout-header .btn-add-cashinout:hover,
+.bankinout-header .btn-add-bankinout:hover,
+[data-theme="dark"] .supplier-header .btn-add-supplier:hover,
+[data-theme="dark"] .bank-header .btn-add-bank:hover,
+[data-theme="dark"] .cashinout-header .btn-add-cashinout:hover,
+[data-theme="dark"] .bankinout-header .btn-add-bankinout:hover {
+  background: rgba(255, 255, 255, .28) !important;
+  color: #fff !important;
+  transform: translateY(-1px) !important;
+}
+
+.supplier-card .filter-section,
+.bank-card .filter-section,
+.cashinout-card .filter-section,
+.bankinout-card .filter-section {
+  padding: 14px 16px !important;
+  background: color-mix(in srgb, var(--bg) 40%, var(--surface)) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.supplier-card .table-wrapper,
+.bank-card .table-wrapper,
+.cashinout-card .table-wrapper,
+.bankinout-card .table-wrapper {
+  padding: 0 !important;
+  overflow-x: auto !important;
+  background: var(--surface) !important;
+}
+
+.supplier-table,
+.bank-table,
+.cashinout-table,
+.bankinout-table {
+  width: 100% !important;
+  margin: 0 !important;
+  background: transparent !important;
+  color: var(--text) !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  font-size: 13.5px !important;
+}
+
+.supplier-table thead th,
+.bank-table thead th,
+.cashinout-table thead th,
+.bankinout-table thead th,
+[data-theme="dark"] .supplier-table thead th,
+[data-theme="dark"] .bank-table thead th,
+[data-theme="dark"] .cashinout-table thead th,
+[data-theme="dark"] .bankinout-table thead th {
+  background: var(--surface-2) !important;
+  color: var(--text-muted) !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  padding: 12px 14px !important;
+  border-bottom: 1px solid var(--border) !important;
+  white-space: nowrap !important;
+  vertical-align: middle !important;
+}
+
+.supplier-table tbody td,
+.bank-table tbody td,
+.cashinout-table tbody td,
+.bankinout-table tbody td {
+  padding: 12px 14px !important;
+  border-bottom: 1px solid var(--border) !important;
+  vertical-align: middle !important;
+  color: var(--text) !important;
+  background: transparent !important;
+  font-size: 13.5px !important;
+  line-height: 1.35 !important;
+}
+
+.supplier-table tbody tr:hover td,
+.bank-table tbody tr:hover td,
+.cashinout-table tbody tr:hover td,
+.bankinout-table tbody tr:hover td {
+  background: color-mix(in srgb, var(--primary) 6%, transparent) !important;
+}
+
+.supplier-icon,
+.bank-icon,
+.cashinout-card .action-icons i,
+.bankinout-card .action-icons i,
+.supplier-card .action-icons i,
+.bank-card .action-icons i {
+  color: var(--primary) !important;
+}
+
+.supplier-card .action-icons i,
+.bank-card .action-icons i,
+.cashinout-card .action-icons i,
+.bankinout-card .action-icons i {
+  margin-right: 10px !important;
+  cursor: pointer !important;
+  font-size: 15px !important;
+  transition: color .15s ease, transform .15s ease !important;
+}
+
+.supplier-card .action-icons i:hover,
+.bank-card .action-icons i:hover,
+.cashinout-card .action-icons i:hover,
+.bankinout-card .action-icons i:hover {
+  color: var(--primary-strong) !important;
+  transform: translateY(-1px) !important;
+}
+
+.badge-in {
+  background: color-mix(in srgb, #22c55e 22%, transparent) !important;
+  color: var(--setup-success) !important;
+  border: 1px solid color-mix(in srgb, #22c55e 35%, transparent) !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  font-size: 11.5px !important;
+  font-weight: 750 !important;
+}
+
+.badge-out {
+  background: color-mix(in srgb, #ef4444 18%, transparent) !important;
+  color: var(--setup-danger) !important;
+  border: 1px solid color-mix(in srgb, #ef4444 32%, transparent) !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  font-size: 11.5px !important;
+  font-weight: 750 !important;
+}
+
+.supplier-card .pagination-footer,
+.bank-card .pagination-footer,
+.cashinout-card .pagination-footer,
+.bankinout-card .pagination-footer {
+  background: color-mix(in srgb, var(--bg) 35%, var(--surface)) !important;
+  border-top: 1px solid var(--border) !important;
+  padding: 12px 16px !important;
+  gap: 16px !important;
+  color: var(--text-muted) !important;
+}
+
+.supplier-card .page-nav,
+.bank-card .page-nav,
+.cashinout-card .page-nav,
+.bankinout-card .page-nav {
+  font-size: 18px !important;
+  color: var(--text-muted) !important;
+}
+
+.container-fluid:has(.supplier-card),
+.container-fluid:has(.bank-card),
+.container-fluid:has(.cashinout-card),
+.container-fluid:has(.bankinout-card) {
+  padding-top: 4px !important;
+  padding-bottom: 24px !important;
+}
+
+/* ---- Sales Return ---- */
+.container-fluid:has(.page-subtitle):has(.summary-chip) {
+  --sr-pad-x: 20px;
+  --sr-radius: 16px;
+  --sr-control-h: 42px;
+  margin-top: 0 !important;
+  padding: 0 0 16px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+}
+
+.container-fluid:has(.page-subtitle):has(.summary-chip) > .page-header {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  padding: 18px var(--sr-pad-x) !important;
+  margin: 0 0 14px !important;
+  border-radius: var(--sr-radius) !important;
+  background:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, #fff 16%, transparent), transparent 55%),
+    linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+  box-shadow: 0 14px 36px -22px rgba(15, 23, 42, .4) !important;
+  color: #fff !important;
+  position: relative !important;
+  overflow: visible !important;
+}
+
+.container-fluid:has(.page-subtitle):has(.summary-chip) > .page-header > .d-flex {
+  display: flex !important;
+  width: 100% !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  flex-wrap: wrap !important;
+  margin: 0 !important;
+}
+
+.container-fluid:has(.page-subtitle):has(.summary-chip) .page-title {
+  font-size: 1.22rem !important;
+  font-weight: 800 !important;
+  color: #fff !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin: 0 !important;
+  line-height: 1.25 !important;
+}
+
+.container-fluid:has(.page-subtitle):has(.summary-chip) .page-subtitle {
+  margin: 6px 0 0 !important;
+  font-size: 13px !important;
+  opacity: .92 !important;
+  color: rgba(255, 255, 255, .92) !important;
+}
+
+.container-fluid:has(.page-subtitle):has(.summary-chip) > .page-header .btn,
+.container-fluid:has(.page-subtitle):has(.summary-chip) > .page-header .btn-light,
+.container-fluid:has(.page-subtitle):has(.summary-chip) > .page-header .btn-lg {
+  position: static !important;
+  float: none !important;
+  margin: 0 !important;
+  min-height: 40px !important;
+  padding: 0 16px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, .28) !important;
+  background: rgba(255, 255, 255, .16) !important;
+  color: #fff !important;
+  font-size: 13px !important;
+  font-weight: 750 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  box-shadow: none !important;
+  line-height: 1 !important;
+  width: auto !important;
+}
+
+.container-fluid:has(.page-subtitle):has(.summary-chip) > .page-header .btn:hover {
+  background: rgba(255, 255, 255, .26) !important;
+  color: #fff !important;
+}
+
+.container-fluid:has(.page-subtitle):has(.summary-chip) > .card-custom {
+  border: 1px solid var(--border) !important;
+  border-radius: var(--sr-radius) !important;
+  background: var(--surface) !important;
+  box-shadow: 0 14px 36px -22px rgba(15, 23, 42, .4) !important;
+  overflow: visible !important;
+}
+
+.container-fluid:has(.page-subtitle):has(.summary-chip) > .card-custom > form > .filter-row {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px 14px !important;
+  align-items: end !important;
+  padding: 16px var(--sr-pad-x) !important;
+  margin: 0 !important;
+  background: color-mix(in srgb, var(--bg) 40%, var(--surface)) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.container-fluid:has(.page-subtitle):has(.summary-chip) > .card-custom > form > .filter-row > * {
+  min-width: 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+.container-fluid:has(.page-subtitle):has(.summary-chip) > .card-custom > form > .filter-row label {
+  display: block !important;
+  margin: 0 0 6px !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  letter-spacing: .05em !important;
+  text-transform: uppercase !important;
+  color: var(--text-muted) !important;
+}
+
+.container-fluid:has(.page-subtitle):has(.summary-chip) > .card-custom > form > .filter-row label + br {
+  display: none !important;
+}
+
+.container-fluid:has(.page-subtitle):has(.summary-chip) > .card-custom > form > .filter-row input,
+.container-fluid:has(.page-subtitle):has(.summary-chip) > .card-custom > form > .filter-row select,
+.container-fluid:has(.page-subtitle):has(.summary-chip) > .card-custom > form > .filter-row .form-control {
+  width: 100% !important;
+  height: var(--sr-control-h) !important;
+  min-height: var(--sr-control-h) !important;
+  border-radius: 11px !important;
+  border: 1px solid var(--border) !important;
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+  padding: 0 12px !important;
+  font-size: 13.5px !important;
+  box-sizing: border-box !important;
+}
+
+.container-fluid:has(.page-subtitle):has(.summary-chip) > .card-custom > form > .filter-row select {
+  padding: 0 38px 0 12px !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background-image: var(--setup-select-chevron) !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: var(--setup-icon-size, 18px) var(--setup-icon-size, 18px) !important;
+}
+
+.container-fluid:has(.page-subtitle):has(.summary-chip) > .card-custom > form > .filter-row > div[style*="padding-top"] {
+  padding: 0 !important;
+  display: flex !important;
+  align-items: end !important;
+  min-height: calc(var(--sr-control-h) + 22px) !important;
+}
+
+.container-fluid:has(.page-subtitle):has(.summary-chip) .btn-search {
+  width: 100% !important;
+  height: var(--sr-control-h) !important;
+  min-height: var(--sr-control-h) !important;
+  border: none !important;
+  border-radius: 11px !important;
+  background: linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+  color: #fff !important;
+  font-weight: 800 !important;
+  padding: 0 14px !important;
+}
+
+.container-fluid:has(.page-subtitle):has(.summary-chip) .summary-row {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  padding: 16px var(--sr-pad-x) !important;
+  margin: 0 !important;
+}
+
+.container-fluid:has(.page-subtitle):has(.summary-chip) .summary-chip {
+  position: relative !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 14px 14px 14px 16px !important;
+  border-radius: 12px !important;
+  background: color-mix(in srgb, var(--bg) 45%, var(--surface)) !important;
+  border: 1px solid var(--border) !important;
+  overflow: hidden !important;
+  font-size: 11.5px !important;
+  font-weight: 750 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  color: var(--text-muted) !important;
+}
+
+.container-fluid:has(.page-subtitle):has(.summary-chip) .summary-chip::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 4px !important;
+  background: #0ea5e9 !important;
+}
+
+.container-fluid:has(.page-subtitle):has(.summary-chip) .summary-chip:nth-child(2)::before { background: #10b981 !important; }
+.container-fluid:has(.page-subtitle):has(.summary-chip) .summary-chip:nth-child(3)::before { background: #f59e0b !important; }
+
+.container-fluid:has(.page-subtitle):has(.summary-chip) .summary-chip b {
+  display: block !important;
+  margin-top: 8px !important;
+  font-size: 1.15rem !important;
+  font-weight: 820 !important;
+  text-transform: none !important;
+  color: var(--text) !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+.container-fluid:has(.page-subtitle):has(.summary-chip) .card-custom .table,
+.container-fluid:has(.page-subtitle):has(.summary-chip) .card-custom table {
+  width: 100% !important;
+  color: var(--text) !important;
+  margin: 0 !important;
+}
+
+.container-fluid:has(.page-subtitle):has(.summary-chip) .card-custom .table thead,
+.container-fluid:has(.page-subtitle):has(.summary-chip) .card-custom .table thead th {
+  background: var(--surface-2) !important;
+  color: var(--text-muted) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  border-bottom: 1px solid var(--border) !important;
+  padding: 11px 12px !important;
+}
+
+.container-fluid:has(.page-subtitle):has(.summary-chip) .card-custom .table td {
+  padding: 11px 12px !important;
+  color: var(--text) !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 80%, transparent) !important;
+  vertical-align: middle !important;
+  background: transparent !important;
+}
+
+.container-fluid:has(.page-subtitle):has(.summary-chip) .card-custom input[placeholder*="Search"],
+.container-fluid:has(.page-subtitle):has(.summary-chip) .card-custom .form-control[placeholder*="Search"] {
+  max-width: 320px !important;
+  height: 40px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  margin: 0 var(--sr-pad-x) 12px !important;
+  padding: 0 16px !important;
+}
+
+.container-fluid:has(.page-subtitle):has(.summary-chip) .amount {
+  color: var(--setup-success) !important;
+  font-weight: 750 !important;
+}
+
+.container-fluid:has(.page-subtitle):has(.summary-chip) .badge-return {
+  background: color-mix(in srgb, #22c55e 22%, transparent) !important;
+  color: var(--setup-success) !important;
+  border: 1px solid color-mix(in srgb, #22c55e 35%, transparent) !important;
+  border-radius: 999px !important;
+  font-size: 11.5px !important;
+  font-weight: 750 !important;
+  padding: 4px 10px !important;
+}
+
+.container-fluid:has(.page-subtitle):has(.summary-chip) .btn-action {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--border) !important;
+  background: color-mix(in srgb, var(--bg) 40%, var(--surface)) !important;
+  color: var(--primary) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+@media (max-width: 992px) {
+  .container-fluid:has(.page-subtitle):has(.summary-chip) > .card-custom > form > .filter-row,
+  .container-fluid:has(.page-subtitle):has(.summary-chip) .summary-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .container-fluid:has(.page-subtitle):has(.summary-chip) {
+    --sr-pad-x: 14px;
+  }
+  .container-fluid:has(.page-subtitle):has(.summary-chip) > .card-custom > form > .filter-row,
+  .container-fluid:has(.page-subtitle):has(.summary-chip) .summary-row {
+    grid-template-columns: 1fr !important;
+  }
+  .container-fluid:has(.page-subtitle):has(.summary-chip) > .page-header .btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}
+
+/* ---- Setup list header polish (Staff/Debtor/etc.) ---- */
+.customer-header,
+.lookup-header,
+.printer-header,
+.ob-header,
+.card-header-orange,
+.company-card-header {
+  background:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, #fff 16%, transparent), transparent 55%),
+    linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+  padding: 16px 18px !important;
+}
+
+.customer-card,
+.lookup-card,
+.printer-card,
+.ob-card,
+.page-card {
+  border-radius: 16px !important;
+  box-shadow: 0 14px 36px -22px rgba(15, 23, 42, .4) !important;
+}
+
+/* Permission page shell polish */
+body:has(#permissionGrid) #content {
+  max-width: 1100px !important;
+}
+
+body:has(#permissionGrid) #content > .mb-3:first-of-type,
+body:has(#permissionGrid) #content > form + .mb-3 {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 14px !important;
+  padding: 16px 18px !important;
+  margin-bottom: 14px !important;
+  box-shadow: 0 8px 24px -18px rgba(15, 23, 42, .35) !important;
+}
+
+body:has(#permissionGrid) #content > .mb-3:first-of-type > label,
+body:has(#permissionGrid) #content label:not(.form-check-label) {
+  display: block !important;
+  margin-bottom: 8px !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  letter-spacing: .05em !important;
+  text-transform: uppercase !important;
+  color: var(--text-muted) !important;
+}
+/* ============================================================
+   Alignment pass — setup + finance pages
+   Unified padding rhythm, table scroll, header/filter/footer
+   ============================================================ */
+
+:root {
+  --setup-pad-x: 18px;
+  --setup-pad-y: 14px;
+}
+
+/* Cards must not clip wide tables — scroll lives on table-wrapper */
+.customer-card,
+.lookup-card,
+.printer-card,
+.ob-card,
+.page-card,
+.company-card,
+.supplier-card,
+.bank-card,
+.cashinout-card,
+.bankinout-card {
+  overflow: visible !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Shared page shell spacing */
+.container-fluid:has(.customer-card),
+.container-fluid:has(.lookup-card),
+.container-fluid:has(.printer-card),
+.container-fluid:has(.ob-card),
+.container-fluid:has(.page-card),
+.container-fluid:has(.supplier-card),
+.container-fluid:has(.bank-card),
+.container-fluid:has(.cashinout-card),
+.container-fluid:has(.bankinout-card),
+.container-fluid:has(.company-page),
+.container-fluid.menu-theme {
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+  padding-bottom: 28px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.container-fluid.p-4:has(.page-card) {
+  padding: 8px 12px 28px !important;
+}
+
+/* Breadcrumb — one rhythm */
+.custom-breadcrumb,
+.breadcrumb-box {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 6px 8px !important;
+  padding: 10px 14px !important;
+  margin: 0 0 12px !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+  color: var(--text-muted) !important;
+  font-size: 12.5px !important;
+  font-weight: 550 !important;
+  line-height: 1.35 !important;
+}
+
+.breadcrumb-box .mx-3 {
+  margin-left: 4px !important;
+  margin-right: 4px !important;
+  opacity: .55 !important;
+}
+
+/* Headers — consistent inset + vertical center */
+.customer-header,
+.lookup-header,
+.printer-header,
+.ob-header,
+.card-header-orange,
+.company-card-header,
+.supplier-header,
+.bank-header,
+.cashinout-header,
+.bankinout-header {
+  padding: 16px var(--setup-pad-x) !important;
+  min-height: 72px !important;
+  align-items: center !important;
+}
+
+.customer-header > .d-flex,
+.lookup-header > .d-flex,
+.printer-header > .d-flex,
+.ob-header > .d-flex,
+.card-header-orange > .d-flex,
+.supplier-header > .d-flex,
+.bank-header > .d-flex,
+.cashinout-header > .d-flex,
+.bankinout-header > .d-flex {
+  align-items: center !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+}
+
+/* Header CTAs never shrink awkwardly */
+.btn-add-customer,
+.btn-add-lookup,
+.btn-add-printer,
+.btn-add-ob,
+.top-action-btn,
+.supplier-header .btn-add-supplier,
+.bank-header .btn-add-bank,
+.cashinout-header .btn-add-cashinout,
+.bankinout-header .btn-add-bankinout {
+  flex: 0 0 auto !important;
+  min-width: max-content !important;
+  padding: 0 16px !important;
+}
+
+/* Filter strip — same horizontal inset as header */
+.filter-section,
+.page-card .filter-row {
+  padding: var(--setup-pad-y) var(--setup-pad-x) !important;
+}
+
+.filter-section .row,
+.page-card .filter-row > .row {
+  --bs-gutter-x: 12px !important;
+  --bs-gutter-y: 10px !important;
+  margin: 0 !important;
+  align-items: center !important;
+  width: 100% !important;
+}
+
+.filter-section .row > [class*="col"],
+.page-card .filter-row > .row > [class*="col"] {
+  padding-left: 0 !important;
+  padding-right: 12px !important;
+}
+
+.filter-section .row > [class*="col"]:last-child,
+.page-card .filter-row > .row > [class*="col"]:last-child {
+  padding-right: 0 !important;
+}
+
+.search-box {
+  max-width: 440px !important;
+  width: 100% !important;
+}
+
+/* Tables — padded scroll region, never clipped by card */
+.table-wrapper,
+.table-box,
+.supplier-card .table-wrapper,
+.bank-card .table-wrapper,
+.cashinout-card .table-wrapper,
+.bankinout-card .table-wrapper {
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  -webkit-overflow-scrolling: touch !important;
+  background: var(--surface) !important;
+  border-radius: 0 0 16px 16px !important;
+}
+
+.table-wrapper > .table-responsive,
+.table-box > .table-responsive {
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  width: 100% !important;
+}
+
+.customer-table,
+.lookup-table,
+.printer-table,
+.ob-table,
+.supplier-table,
+.bank-table,
+.cashinout-table,
+.bankinout-table {
+  min-width: 960px !important;
+  width: 100% !important;
+}
+
+/* Table page: left grid can scroll; Area list must fit card width */
+.col-lg-8 .page-card .custom-table {
+  min-width: 720px !important;
+  width: 100% !important;
+}
+
+.col-lg-4 .page-card .custom-table {
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+.page-card .table-box.mt-4 {
+  margin-top: 0 !important;
+}
+
+.page-card .table-box .custom-table td .fa-eye,
+.page-card .table-box .custom-table td .fa-pen,
+.page-card .table-box .custom-table td .fa-trash-can,
+.page-card .table-box .custom-table td .action-icon-edit,
+.page-card .table-wrapper .custom-table td .fa-eye,
+.page-card .table-wrapper .custom-table td .fa-pen,
+.page-card .table-wrapper .custom-table td .fa-trash-can,
+.page-card .table-wrapper .custom-table td .action-icon-edit {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 9px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid var(--border) !important;
+  background: var(--surface-2) !important;
+  color: var(--text-muted) !important;
+  margin-right: 6px !important;
+  cursor: pointer !important;
+  font-size: 13px !important;
+}
+
+.page-card .custom-table td .fa-pen:hover,
+.page-card .custom-table td .action-icon-edit:hover,
+.page-card .custom-table td .fa-eye:hover {
+  background: var(--primary-soft) !important;
+  color: var(--primary) !important;
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border)) !important;
+}
+
+.page-card .custom-table td .fa-trash-can:hover {
+  background: color-mix(in srgb, var(--setup-danger) 14%, transparent) !important;
+  color: var(--setup-danger) !important;
+}
+
+.customer-table thead th,
+.lookup-table thead th,
+.printer-table thead th,
+.ob-table thead th,
+.custom-table thead th,
+.supplier-table thead th,
+.bank-table thead th,
+.cashinout-table thead th,
+.bankinout-table thead th {
+  padding: 12px 14px !important;
+}
+
+.customer-table thead th:first-child,
+.lookup-table thead th:first-child,
+.printer-table thead th:first-child,
+.ob-table thead th:first-child,
+.custom-table thead th:first-child,
+.customer-table tbody td:first-child,
+.lookup-table tbody td:first-child,
+.printer-table tbody td:first-child,
+.ob-table tbody td:first-child,
+.custom-table tbody td:first-child {
+  padding-left: var(--setup-pad-x) !important;
+}
+
+.customer-table thead th:last-child,
+.lookup-table thead th:last-child,
+.printer-table thead th:last-child,
+.ob-table thead th:last-child,
+.custom-table thead th:last-child,
+.customer-table tbody td:last-child,
+.lookup-table tbody td:last-child,
+.printer-table tbody td:last-child,
+.ob-table tbody td:last-child,
+.custom-table tbody td:last-child,
+.supplier-table thead th:last-child,
+.supplier-table tbody td:last-child,
+.bank-table thead th:last-child,
+.bank-table tbody td:last-child,
+.cashinout-table thead th:last-child,
+.cashinout-table tbody td:last-child,
+.bankinout-table thead th:last-child,
+.bankinout-table tbody td:last-child {
+  padding-right: var(--setup-pad-x) !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+
+/* Pagination footer — balanced left/right */
+.pagination-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 10px 16px !important;
+  padding: 12px var(--setup-pad-x) !important;
+  margin: 0 !important;
+  border-top: 1px solid var(--border) !important;
+  background: color-mix(in srgb, var(--bg) 35%, var(--surface)) !important;
+  border-radius: 0 0 16px 16px !important;
+  color: var(--text-muted) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+}
+
+.pagination-footer > * {
+  margin: 0 !important;
+}
+
+/* Table page — two cards aligned in row */
+.container-fluid:has(.page-card) > .row {
+  --bs-gutter-x: 14px !important;
+  --bs-gutter-y: 14px !important;
+  margin: 0 !important;
+  align-items: stretch !important;
+}
+
+.container-fluid:has(.page-card) > .row > [class*="col"] {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.container-fluid:has(.page-card) > .row > .col-lg-8 {
+  flex: 0 0 calc(66.666% - 7px) !important;
+  max-width: calc(66.666% - 7px) !important;
+  padding-right: 7px !important;
+}
+
+.container-fluid:has(.page-card) > .row > .col-lg-4 {
+  flex: 0 0 calc(33.333% - 7px) !important;
+  max-width: calc(33.333% - 7px) !important;
+  padding-left: 7px !important;
+}
+
+.page-card {
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.page-card .table-box,
+.page-card .table-wrapper {
+  flex: 1 1 auto !important;
+}
+
+.page-card .card-header-orange .header-title {
+  font-size: 1.1rem !important;
+  font-weight: 800 !important;
+  color: #fff !important;
+  line-height: 1.25 !important;
+}
+
+.page-card .card-header-orange .header-subtitle {
+  font-size: 12.5px !important;
+  opacity: .9 !important;
+  color: rgba(255, 255, 255, .92) !important;
+}
+
+.page-card .filter-row .form-select,
+.page-card .filter-row .outletfilter {
+  height: var(--setup-control-h) !important;
+  min-height: var(--setup-control-h) !important;
+  font-size: 13.5px !important;
+  padding: 0 12px !important;
+}
+
+/* Company Edit — wider, cleaner field grid */
+.company-container {
+  max-width: 1080px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 4px !important;
+}
+
+.company-page .page-header {
+  padding: 4px 4px 14px !important;
+}
+
+.company-card {
+  overflow: hidden !important;
+  border-radius: 16px !important;
+}
+
+.company-card-body .row {
+  --bs-gutter-x: 16px !important;
+  --bs-gutter-y: 4px !important;
+}
+
+.company-page .form-group {
+  margin-bottom: 16px !important;
+}
+
+.company-card-footer {
+  padding: 14px var(--setup-pad-x) !important;
+}
+
+/* Permissions — full useful width, aligned shell */
+body:has(#permissionGrid) #content {
+  max-width: 100% !important;
+  width: 100% !important;
+  padding: 8px 12px 28px !important;
+  box-sizing: border-box !important;
+}
+
+body:has(#permissionGrid) #content > .mb-3:first-of-type {
+  display: grid !important;
+  grid-template-columns: minmax(0, 360px) !important;
+  gap: 0 !important;
+}
+
+body:has(#permissionGrid) #userSelect,
+body:has(#permissionGrid) #roleSelect {
+  width: 100% !important;
+  max-width: 360px !important;
+}
+
+body:has(#permissionGrid) #permissionGrid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important;
+  gap: 12px !important;
+  margin: 0 0 16px !important;
+}
+
+body:has(#permissionGrid) #btnSave {
+  margin-top: 4px !important;
+}
+
+/* Sales Return — align table inset with filters */
+.container-fluid:has(.page-subtitle):has(.summary-chip) .card-custom {
+  overflow: visible !important;
+}
+
+.container-fluid:has(.page-subtitle):has(.summary-chip) .card-custom .table-responsive,
+.container-fluid:has(.page-subtitle):has(.summary-chip) .card-custom > div:has(table) {
+  width: 100% !important;
+  overflow-x: auto !important;
+  padding: 0 var(--sr-pad-x, 20px) 16px !important;
+  box-sizing: border-box !important;
+}
+
+.container-fluid:has(.page-subtitle):has(.summary-chip) .card-custom table {
+  min-width: 900px !important;
+}
+
+.container-fluid:has(.page-subtitle):has(.summary-chip) > .card-custom > form > .filter-row > div:last-child {
+  grid-column: 3 / 4 !important;
+}
+
+/* Menu — align banner/filter/table insets */
+.menu-theme .menu-header-banner {
+  padding: 16px var(--setup-pad-x) !important;
+}
+
+.menu-theme .filter-section {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  padding: var(--setup-pad-y) var(--setup-pad-x) !important;
+  margin: 12px 0 0 !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 14px 14px 0 0 !important;
+  background: color-mix(in srgb, var(--bg) 40%, var(--surface)) !important;
+}
+
+.menu-theme .table-responsive {
+  border: 1px solid var(--border) !important;
+  border-top: none !important;
+  border-radius: 0 0 14px 14px !important;
+  background: var(--surface) !important;
+  overflow-x: auto !important;
+  margin: 0 !important;
+}
+
+.menu-theme .menu-table {
+  min-width: 900px !important;
+}
+
+.menu-theme .menu-table th:first-child,
+.menu-theme .menu-table td:first-child {
+  padding-left: var(--setup-pad-x) !important;
+}
+
+.menu-theme .menu-table th:last-child,
+.menu-theme .menu-table td:last-child {
+  padding-right: var(--setup-pad-x) !important;
+}
+
+@media (max-width: 992px) {
+  .container-fluid:has(.page-card) > .row > .col-lg-8,
+  .container-fluid:has(.page-card) > .row > .col-lg-4 {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .container-fluid:has(.page-card) > .row {
+    gap: 14px !important;
+  }
+
+  .search-box {
+    max-width: none !important;
+  }
+
+  body:has(#permissionGrid) #content > .mb-3:first-of-type {
+    grid-template-columns: 1fr !important;
+  }
+
+  body:has(#permissionGrid) #userSelect,
+  body:has(#permissionGrid) #roleSelect {
+    max-width: none !important;
+  }
+}
+
+@media (max-width: 576px) {
+  :root {
+    --setup-pad-x: 14px;
+  }
+
+  .customer-header,
+  .lookup-header,
+  .printer-header,
+  .ob-header,
+  .card-header-orange,
+  .supplier-header,
+  .bank-header,
+  .cashinout-header,
+  .bankinout-header {
+    min-height: 0 !important;
+  }
+
+  .btn-add-customer,
+  .btn-add-lookup,
+  .btn-add-printer,
+  .btn-add-ob,
+  .top-action-btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}
+/* ============================================================
+   Staff List — perfect alignment + polish
+   Scoped via #staffLIstTable
+   ============================================================ */
+.container-fluid:has(#staffLIstTable) {
+  --staff-pad-x: 20px;
+  --staff-radius: 16px;
+  --staff-control-h: 42px;
+  padding: 4px 12px 28px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.container-fluid:has(#staffLIstTable) .custom-breadcrumb {
+  margin-bottom: 12px !important;
+}
+
+.container-fluid:has(#staffLIstTable) .customer-card {
+  border-radius: var(--staff-radius) !important;
+  border: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+  box-shadow: 0 14px 36px -22px rgba(15, 23, 42, .4) !important;
+  overflow: hidden !important; /* clip header radius cleanly; table scrolls inside */
+  width: 100% !important;
+}
+
+.container-fluid:has(#staffLIstTable) .customer-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  flex-wrap: wrap !important;
+  padding: 18px var(--staff-pad-x) !important;
+  min-height: 76px !important;
+  border-radius: 0 !important;
+  background:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, #fff 16%, transparent), transparent 55%),
+    linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+}
+
+.container-fluid:has(#staffLIstTable) .customer-header-left {
+  gap: 14px !important;
+  min-width: 0 !important;
+}
+
+.container-fluid:has(#staffLIstTable) .customer-header-icon {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 12px !important;
+  font-size: 1.1rem !important;
+  background: rgba(255, 255, 255, .18) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+}
+
+.container-fluid:has(#staffLIstTable) .customer-header h4 {
+  font-size: 1.22rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -.01em !important;
+}
+
+.container-fluid:has(#staffLIstTable) .customer-header p {
+  margin-top: 4px !important;
+  font-size: 13px !important;
+  opacity: .92 !important;
+}
+
+.container-fluid:has(#staffLIstTable) .customer-header > .d-flex {
+  gap: 10px !important;
+  margin-left: auto !important;
+}
+
+.container-fluid:has(#staffLIstTable) .btn-add-customer {
+  min-height: 40px !important;
+  padding: 0 18px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .18) !important;
+  border: 1px solid rgba(255, 255, 255, .32) !important;
+  color: #fff !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: .04em !important;
+  box-shadow: 0 8px 18px -14px rgba(15, 23, 42, .45) !important;
+}
+
+.container-fluid:has(#staffLIstTable) .btn-add-customer:hover {
+  background: rgba(255, 255, 255, .28) !important;
+  color: #fff !important;
+}
+
+.container-fluid:has(#staffLIstTable) .filter-section {
+  padding: 14px var(--staff-pad-x) !important;
+  background: color-mix(in srgb, var(--bg) 42%, var(--surface)) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.container-fluid:has(#staffLIstTable) .filter-section .row {
+  margin: 0 !important;
+  --bs-gutter-x: 0 !important;
+}
+
+.container-fluid:has(#staffLIstTable) .filter-section .row > [class*="col"] {
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  flex: 0 0 auto !important;
+}
+
+.container-fluid:has(#staffLIstTable) .search-box {
+  max-width: 360px !important;
+  width: 100% !important;
+}
+
+.container-fluid:has(#staffLIstTable) .search-box input,
+.container-fluid:has(#staffLIstTable) .search-box .form-control {
+  height: var(--staff-control-h) !important;
+  min-height: var(--staff-control-h) !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  padding: 0 16px 0 42px !important;
+  font-size: 13.5px !important;
+  box-shadow: none !important;
+}
+
+.container-fluid:has(#staffLIstTable) .search-box input:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px var(--primary-soft) !important;
+}
+
+.container-fluid:has(#staffLIstTable) .table-wrapper {
+  overflow-x: auto !important;
+  background: var(--surface) !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+
+.container-fluid:has(#staffLIstTable) .table-wrapper > .table-responsive {
+  overflow: visible !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.container-fluid:has(#staffLIstTable) #staffLIstTable {
+  width: 100% !important;
+  min-width: 1080px !important;
+  margin: 0 !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  color: var(--text) !important;
+}
+
+.container-fluid:has(#staffLIstTable) #staffLIstTable thead th {
+  background: var(--surface-2) !important;
+  color: var(--text-muted) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  padding: 12px 14px !important;
+  border-bottom: 1px solid var(--border) !important;
+  white-space: nowrap !important;
+  vertical-align: middle !important;
+}
+
+.container-fluid:has(#staffLIstTable) #staffLIstTable thead th:first-child,
+.container-fluid:has(#staffLIstTable) #staffLIstTable tbody td:first-child {
+  padding-left: var(--staff-pad-x) !important;
+}
+
+.container-fluid:has(#staffLIstTable) #staffLIstTable thead th:last-child,
+.container-fluid:has(#staffLIstTable) #staffLIstTable tbody td:last-child {
+  padding-right: var(--staff-pad-x) !important;
+}
+
+.container-fluid:has(#staffLIstTable) #staffLIstTable tbody td {
+  padding: 14px 14px !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 85%, transparent) !important;
+  color: var(--text) !important;
+  vertical-align: middle !important;
+  background: transparent !important;
+  font-size: 13.5px !important;
+  line-height: 1.35 !important;
+}
+
+.container-fluid:has(#staffLIstTable) #staffLIstTable tbody tr:hover td {
+  background: color-mix(in srgb, var(--primary) 6%, transparent) !important;
+}
+
+.container-fluid:has(#staffLIstTable) #staffLIstTable tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+/* Name cell: icon + text inline */
+.container-fluid:has(#staffLIstTable) #staffLIstTable tbody td:nth-child(2) {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-width: 160px !important;
+  font-weight: 650 !important;
+}
+
+.container-fluid:has(#staffLIstTable) #staffLIstTable .customer-icon {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 10px !important;
+  flex-shrink: 0 !important;
+  font-size: 13px !important;
+}
+
+/* Salary */
+.container-fluid:has(#staffLIstTable) #staffLIstTable thead th:nth-child(8),
+.container-fluid:has(#staffLIstTable) #staffLIstTable tbody td:nth-child(8) {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums !important;
+  white-space: nowrap !important;
+  font-weight: 700 !important;
+}
+
+/* Status + Actions centered */
+.container-fluid:has(#staffLIstTable) #staffLIstTable thead th:nth-child(9),
+.container-fluid:has(#staffLIstTable) #staffLIstTable tbody td:nth-child(9),
+.container-fluid:has(#staffLIstTable) #staffLIstTable thead th:nth-child(10),
+.container-fluid:has(#staffLIstTable) #staffLIstTable tbody td:nth-child(10) {
+  text-align: center !important;
+}
+
+.container-fluid:has(#staffLIstTable) #staffLIstTable .status-success,
+.container-fluid:has(#staffLIstTable) #staffLIstTable .status-danger {
+  width: 30px !important;
+  height: 30px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 14px !important;
+  line-height: 1 !important;
+}
+
+/* Action icons are bare <i> — make proper hit targets */
+.container-fluid:has(#staffLIstTable) #staffLIstTable .action-icons {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  flex-wrap: nowrap !important;
+}
+
+.container-fluid:has(#staffLIstTable) #staffLIstTable .action-icons i {
+  width: 34px !important;
+  height: 34px !important;
+  margin: 0 !important;
+  border-radius: 10px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid var(--border) !important;
+  background: color-mix(in srgb, var(--bg) 40%, var(--surface)) !important;
+  color: var(--text-muted) !important;
+  font-size: 13px !important;
+  cursor: pointer !important;
+  transition: background .15s ease, color .15s ease, border-color .15s ease, transform .15s ease !important;
+}
+
+.container-fluid:has(#staffLIstTable) #staffLIstTable .action-icons i:hover {
+  background: var(--primary-soft) !important;
+  color: var(--primary) !important;
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border)) !important;
+  transform: translateY(-1px) !important;
+}
+
+.container-fluid:has(#staffLIstTable) #staffLIstTable .action-icons i.deleteStaff:hover,
+.container-fluid:has(#staffLIstTable) #staffLIstTable .action-icons i.fa-trash-can:hover {
+  background: color-mix(in srgb, var(--setup-danger) 14%, transparent) !important;
+  color: var(--setup-danger) !important;
+  border-color: color-mix(in srgb, var(--setup-danger) 30%, var(--border)) !important;
+}
+
+.container-fluid:has(#staffLIstTable) #staffLIstTable td.text-center {
+  color: var(--text-muted) !important;
+  padding: 36px 16px !important;
+}
+
+/* Footer: left meta | right nav */
+.container-fluid:has(#staffLIstTable) .pagination-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  flex-wrap: wrap !important;
+  padding: 12px var(--staff-pad-x) !important;
+  border-top: 1px solid var(--border) !important;
+  background: color-mix(in srgb, var(--bg) 38%, var(--surface)) !important;
+  border-radius: 0 !important;
+  color: var(--text-muted) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+}
+
+.container-fluid:has(#staffLIstTable) .pagination-footer > div {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.container-fluid:has(#staffLIstTable) .pagination-footer > div:nth-child(2) {
+  margin-left: auto !important;
+}
+
+.container-fluid:has(#staffLIstTable) .pagination-footer .page-nav {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 9px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+  color: var(--text-muted) !important;
+  font-size: 12px !important;
+  cursor: pointer !important;
+}
+
+.container-fluid:has(#staffLIstTable) .pagination-footer .page-nav:hover {
+  color: var(--primary) !important;
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border)) !important;
+  background: var(--primary-soft) !important;
+}
+
+@media (max-width: 768px) {
+  .container-fluid:has(#staffLIstTable) {
+    --staff-pad-x: 14px;
+  }
+
+  .container-fluid:has(#staffLIstTable) .search-box {
+    max-width: none !important;
+  }
+
+  .container-fluid:has(#staffLIstTable) .btn-add-customer {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  .container-fluid:has(#staffLIstTable) .customer-header > .d-flex {
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+}
+/* ============================================================
+   Staff List — perfect alignment + polish
+   Scoped via #staffLIstTable
+   ============================================================ */
+.container-fluid:has(#staffLIstTable) {
+  --staff-pad-x: 20px;
+  --staff-radius: 16px;
+  --staff-control-h: 42px;
+  padding: 4px 12px 28px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.container-fluid:has(#staffLIstTable) .custom-breadcrumb {
+  margin-bottom: 12px !important;
+}
+
+.container-fluid:has(#staffLIstTable) .customer-card {
+  border-radius: var(--staff-radius) !important;
+  border: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+  box-shadow: 0 14px 36px -22px rgba(15, 23, 42, .4) !important;
+  overflow: hidden !important; /* clip header radius cleanly; table scrolls inside */
+  width: 100% !important;
+}
+
+.container-fluid:has(#staffLIstTable) .customer-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  flex-wrap: wrap !important;
+  padding: 18px var(--staff-pad-x) !important;
+  min-height: 76px !important;
+  border-radius: 0 !important;
+  background:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, #fff 16%, transparent), transparent 55%),
+    linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+}
+
+.container-fluid:has(#staffLIstTable) .customer-header-left {
+  gap: 14px !important;
+  min-width: 0 !important;
+}
+
+.container-fluid:has(#staffLIstTable) .customer-header-icon {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 12px !important;
+  font-size: 1.1rem !important;
+  background: rgba(255, 255, 255, .18) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+}
+
+.container-fluid:has(#staffLIstTable) .customer-header h4 {
+  font-size: 1.22rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -.01em !important;
+}
+
+.container-fluid:has(#staffLIstTable) .customer-header p {
+  margin-top: 4px !important;
+  font-size: 13px !important;
+  opacity: .92 !important;
+}
+
+.container-fluid:has(#staffLIstTable) .customer-header > .d-flex {
+  gap: 10px !important;
+  margin-left: auto !important;
+}
+
+.container-fluid:has(#staffLIstTable) .btn-add-customer {
+  min-height: 40px !important;
+  padding: 0 18px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .18) !important;
+  border: 1px solid rgba(255, 255, 255, .32) !important;
+  color: #fff !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: .04em !important;
+  box-shadow: 0 8px 18px -14px rgba(15, 23, 42, .45) !important;
+}
+
+.container-fluid:has(#staffLIstTable) .btn-add-customer:hover {
+  background: rgba(255, 255, 255, .28) !important;
+  color: #fff !important;
+}
+
+.container-fluid:has(#staffLIstTable) .filter-section {
+  padding: 14px var(--staff-pad-x) !important;
+  background: color-mix(in srgb, var(--bg) 42%, var(--surface)) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.container-fluid:has(#staffLIstTable) .filter-section .row {
+  margin: 0 !important;
+  --bs-gutter-x: 0 !important;
+}
+
+.container-fluid:has(#staffLIstTable) .filter-section .row > [class*="col"] {
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  flex: 0 0 auto !important;
+}
+
+.container-fluid:has(#staffLIstTable) .search-box {
+  max-width: 360px !important;
+  width: 100% !important;
+}
+
+.container-fluid:has(#staffLIstTable) .search-box input,
+.container-fluid:has(#staffLIstTable) .search-box .form-control {
+  height: var(--staff-control-h) !important;
+  min-height: var(--staff-control-h) !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  padding: 0 16px 0 42px !important;
+  font-size: 13.5px !important;
+  box-shadow: none !important;
+}
+
+.container-fluid:has(#staffLIstTable) .search-box input:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px var(--primary-soft) !important;
+}
+
+.container-fluid:has(#staffLIstTable) .table-wrapper {
+  overflow-x: auto !important;
+  background: var(--surface) !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+
+.container-fluid:has(#staffLIstTable) .table-wrapper > .table-responsive {
+  overflow: visible !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.container-fluid:has(#staffLIstTable) #staffLIstTable {
+  width: 100% !important;
+  min-width: 1080px !important;
+  margin: 0 !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  color: var(--text) !important;
+}
+
+.container-fluid:has(#staffLIstTable) #staffLIstTable thead th {
+  background: var(--surface-2) !important;
+  color: var(--text-muted) !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+  padding: 12px 14px !important;
+  border-bottom: 1px solid var(--border) !important;
+  white-space: nowrap !important;
+  vertical-align: middle !important;
+}
+
+.container-fluid:has(#staffLIstTable) #staffLIstTable thead th:first-child,
+.container-fluid:has(#staffLIstTable) #staffLIstTable tbody td:first-child {
+  padding-left: var(--staff-pad-x) !important;
+}
+
+.container-fluid:has(#staffLIstTable) #staffLIstTable thead th:last-child,
+.container-fluid:has(#staffLIstTable) #staffLIstTable tbody td:last-child {
+  padding-right: var(--staff-pad-x) !important;
+}
+
+.container-fluid:has(#staffLIstTable) #staffLIstTable tbody td {
+  padding: 14px 14px !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 85%, transparent) !important;
+  color: var(--text) !important;
+  vertical-align: middle !important;
+  background: transparent !important;
+  font-size: 13.5px !important;
+  line-height: 1.35 !important;
+}
+
+.container-fluid:has(#staffLIstTable) #staffLIstTable tbody tr:hover td {
+  background: color-mix(in srgb, var(--primary) 6%, transparent) !important;
+}
+
+.container-fluid:has(#staffLIstTable) #staffLIstTable tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+/* Name cell: icon + text inline */
+.container-fluid:has(#staffLIstTable) #staffLIstTable tbody td:nth-child(2) {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-width: 160px !important;
+  font-weight: 650 !important;
+}
+
+.container-fluid:has(#staffLIstTable) #staffLIstTable .customer-icon {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 10px !important;
+  flex-shrink: 0 !important;
+  font-size: 13px !important;
+}
+
+/* Salary */
+.container-fluid:has(#staffLIstTable) #staffLIstTable thead th:nth-child(8),
+.container-fluid:has(#staffLIstTable) #staffLIstTable tbody td:nth-child(8) {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums !important;
+  white-space: nowrap !important;
+  font-weight: 700 !important;
+}
+
+/* Status + Actions centered */
+.container-fluid:has(#staffLIstTable) #staffLIstTable thead th:nth-child(9),
+.container-fluid:has(#staffLIstTable) #staffLIstTable tbody td:nth-child(9),
+.container-fluid:has(#staffLIstTable) #staffLIstTable thead th:nth-child(10),
+.container-fluid:has(#staffLIstTable) #staffLIstTable tbody td:nth-child(10) {
+  text-align: center !important;
+}
+
+.container-fluid:has(#staffLIstTable) #staffLIstTable .status-success,
+.container-fluid:has(#staffLIstTable) #staffLIstTable .status-danger {
+  width: 30px !important;
+  height: 30px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 14px !important;
+  line-height: 1 !important;
+}
+
+/* Action icons are bare <i> — make proper hit targets */
+.container-fluid:has(#staffLIstTable) #staffLIstTable .action-icons {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  flex-wrap: nowrap !important;
+}
+
+.container-fluid:has(#staffLIstTable) #staffLIstTable .action-icons i {
+  width: 34px !important;
+  height: 34px !important;
+  margin: 0 !important;
+  border-radius: 10px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid var(--border) !important;
+  background: color-mix(in srgb, var(--bg) 40%, var(--surface)) !important;
+  color: var(--text-muted) !important;
+  font-size: 13px !important;
+  cursor: pointer !important;
+  transition: background .15s ease, color .15s ease, border-color .15s ease, transform .15s ease !important;
+}
+
+.container-fluid:has(#staffLIstTable) #staffLIstTable .action-icons i:hover {
+  background: var(--primary-soft) !important;
+  color: var(--primary) !important;
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border)) !important;
+  transform: translateY(-1px) !important;
+}
+
+.container-fluid:has(#staffLIstTable) #staffLIstTable .action-icons i.deleteStaff:hover,
+.container-fluid:has(#staffLIstTable) #staffLIstTable .action-icons i.fa-trash-can:hover {
+  background: color-mix(in srgb, var(--setup-danger) 14%, transparent) !important;
+  color: var(--setup-danger) !important;
+  border-color: color-mix(in srgb, var(--setup-danger) 30%, var(--border)) !important;
+}
+
+.container-fluid:has(#staffLIstTable) #staffLIstTable td.text-center {
+  color: var(--text-muted) !important;
+  padding: 36px 16px !important;
+}
+
+/* Footer: left meta | right nav */
+.container-fluid:has(#staffLIstTable) .pagination-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  flex-wrap: wrap !important;
+  padding: 12px var(--staff-pad-x) !important;
+  border-top: 1px solid var(--border) !important;
+  background: color-mix(in srgb, var(--bg) 38%, var(--surface)) !important;
+  border-radius: 0 !important;
+  color: var(--text-muted) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+}
+
+.container-fluid:has(#staffLIstTable) .pagination-footer > div {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.container-fluid:has(#staffLIstTable) .pagination-footer > div:nth-child(2) {
+  margin-left: auto !important;
+}
+
+.container-fluid:has(#staffLIstTable) .pagination-footer .page-nav {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 9px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+  color: var(--text-muted) !important;
+  font-size: 12px !important;
+  cursor: pointer !important;
+}
+
+.container-fluid:has(#staffLIstTable) .pagination-footer .page-nav:hover {
+  color: var(--primary) !important;
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border)) !important;
+  background: var(--primary-soft) !important;
+}
+
+@media (max-width: 768px) {
+  .container-fluid:has(#staffLIstTable) {
+    --staff-pad-x: 14px;
+  }
+
+  .container-fluid:has(#staffLIstTable) .search-box {
+    max-width: none !important;
+  }
+
+  .container-fluid:has(#staffLIstTable) .btn-add-customer {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  .container-fluid:has(#staffLIstTable) .customer-header > .d-flex {
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+}
+
+/* Staff Add / Update modals */
+#addStaffModal .modal-dialog,
+#updateStaffModal .modal-dialog {
+  max-width: 980px !important;
+  margin: 24px auto !important;
+}
+
+#addStaffModal .modal-content,
+#updateStaffModal .modal-content {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 24px 70px -28px rgba(15, 23, 42, .55) !important;
+  overflow: hidden !important;
+}
+
+#addStaffModal .modal-header,
+#updateStaffModal .modal-header {
+  min-height: 66px !important;
+  padding: 14px 18px !important;
+  border-bottom: none !important;
+  background:
+    radial-gradient(120% 160% at 100% 0%, color-mix(in srgb, #fff 16%, transparent), transparent 55%),
+    linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+  color: #fff !important;
+}
+
+#addStaffModal .modal-header > .d-flex,
+#updateStaffModal .modal-header > .d-flex {
+  gap: 12px !important;
+}
+
+#addStaffModal .modal-header .fa-users,
+#updateStaffModal .modal-header .fa-users {
+  width: 38px !important;
+  height: 38px !important;
+  margin-right: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 11px !important;
+  background: rgba(255, 255, 255, .18) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+  font-size: 15px !important;
+}
+
+#addStaffModal .modal-header h4,
+#updateStaffModal .modal-header h4 {
+  color: #fff !important;
+  font-size: 1.1rem !important;
+  font-weight: 800 !important;
+  letter-spacing: -.01em !important;
+}
+
+#addStaffModal .btn-close,
+#updateStaffModal .btn-close {
+  width: 34px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 10px !important;
+  background-color: rgba(255, 255, 255, .14) !important;
+  background-size: 11px !important;
+  opacity: .9 !important;
+  box-shadow: none !important;
+}
+
+#addStaffModal .btn-close:hover,
+#updateStaffModal .btn-close:hover {
+  background-color: rgba(255, 255, 255, .24) !important;
+  opacity: 1 !important;
+}
+
+#addStaffModal .modal-body,
+#updateStaffModal .modal-body {
+  padding: 20px !important;
+  background: var(--surface) !important;
+}
+
+#addStaffModal .modal-body .row,
+#updateStaffModal .modal-body .row {
+  --bs-gutter-x: 12px !important;
+  --bs-gutter-y: 12px !important;
+  margin-top: 0 !important;
+  margin-bottom: 12px !important;
+}
+
+#addStaffModal .modal-body .row:last-of-type,
+#updateStaffModal .modal-body .row:last-of-type {
+  margin-bottom: 0 !important;
+}
+
+#addStaffModal .customer-input,
+#addStaffModal select,
+#updateStaffModal .customer-input,
+#updateStaffModal select {
+  width: 100% !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  padding: 0 12px !important;
+  font-size: 13.5px !important;
+  box-sizing: border-box !important;
+  outline: none !important;
+}
+
+#addStaffModal .customer-input::placeholder,
+#updateStaffModal .customer-input::placeholder {
+  color: var(--text-muted) !important;
+  opacity: .85 !important;
+}
+
+#addStaffModal .customer-input:focus,
+#addStaffModal select:focus,
+#updateStaffModal .customer-input:focus,
+#updateStaffModal select:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px var(--primary-soft) !important;
+}
+
+#addStaffModal .form-check,
+#updateStaffModal .form-check {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  min-height: 40px !important;
+  margin: 0 !important;
+  padding: 8px 12px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  background: color-mix(in srgb, var(--bg) 40%, var(--surface)) !important;
+}
+
+#addStaffModal .form-check-input,
+#updateStaffModal .form-check-input {
+  width: 17px !important;
+  height: 17px !important;
+  margin: 0 !important;
+  accent-color: var(--primary) !important;
+}
+
+#addStaffModal .form-check-label,
+#updateStaffModal .form-check-label {
+  color: var(--text) !important;
+  font-size: 13px !important;
+  font-weight: 650 !important;
+}
+
+#addStaffModal .modal-footer,
+#updateStaffModal .modal-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+  padding: 14px 18px !important;
+  border-top: 1px solid var(--border) !important;
+  background: color-mix(in srgb, var(--bg) 38%, var(--surface)) !important;
+}
+
+#addStaffModal .modal-footer .btn-clear,
+#updateStaffModal .modal-footer .btn-clear,
+#addStaffModal .modal-footer .btn-add,
+#updateStaffModal .modal-footer .btn-add {
+  width: auto !important;
+  min-width: 100px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  margin: 0 !important;
+  padding: 0 16px !important;
+  border-radius: 10px !important;
+  font-size: 12.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: .03em !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: transform .15s ease, filter .15s ease, background .15s ease !important;
+}
+
+#addStaffModal .modal-footer .btn-clear,
+#updateStaffModal .modal-footer .btn-clear {
+  border: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+  color: var(--text-muted) !important;
+}
+
+#addStaffModal .modal-footer .btn-add,
+#updateStaffModal .modal-footer .btn-add {
+  border: none !important;
+  background: linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+  color: #fff !important;
+  box-shadow: 0 10px 20px -14px color-mix(in srgb, var(--primary) 65%, transparent) !important;
+}
+
+#addStaffModal .modal-footer button:hover,
+#updateStaffModal .modal-footer button:hover {
+  transform: translateY(-1px) !important;
+  filter: brightness(1.03) !important;
+}
+
+@media (max-width: 768px) {
+  #addStaffModal .modal-dialog,
+  #updateStaffModal .modal-dialog {
+    margin: 12px !important;
+    max-width: calc(100% - 24px) !important;
+  }
+
+  #addStaffModal .modal-body,
+  #updateStaffModal .modal-body {
+    padding: 14px !important;
+  }
+
+  #addStaffModal .modal-footer .btn-clear,
+  #updateStaffModal .modal-footer .btn-clear,
+  #addStaffModal .modal-footer .btn-add,
+  #updateStaffModal .modal-footer .btn-add {
+    flex: 1 1 0 !important;
+  }
+}
+
+/* ============================================================
+   Final icon + text alignment layer
+   Shared by setup, permission, and finance list pages.
+   ============================================================ */
+
+/* Header content: icon, title/subtitle, and CTA share one baseline. */
+:is(
+  .customer-header-left,
+  .lookup-header-left,
+  .printer-header-left,
+  .ob-header-left,
+  .supplier-header-left,
+  .bank-header-left,
+  .cashinout-header-left,
+  .bankinout-header-left
+) {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  min-width: 0 !important;
+}
+
+:is(
+  .customer-header-left,
+  .lookup-header-left,
+  .printer-header-left,
+  .ob-header-left,
+  .supplier-header-left,
+  .bank-header-left,
+  .cashinout-header-left,
+  .bankinout-header-left
+) > div {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+}
+
+:is(
+  .customer-header-icon,
+  .lookup-header-icon,
+  .printer-header-icon,
+  .ob-header-icon,
+  .supplier-header-icon,
+  .bank-header-icon,
+  .cashinout-header-icon,
+  .bankinout-header-icon,
+  .company-icon
+) {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 40px !important;
+  line-height: 1 !important;
+  vertical-align: middle !important;
+  border-radius: 11px !important;
+}
+
+:is(
+  .customer-header,
+  .lookup-header,
+  .printer-header,
+  .ob-header,
+  .supplier-header,
+  .bank-header,
+  .cashinout-header,
+  .bankinout-header,
+  .card-header-orange,
+  .company-card-header
+) :is(h2, h3, h4, .header-title) {
+  margin: 0 !important;
+  line-height: 1.25 !important;
+}
+
+:is(
+  .customer-header,
+  .lookup-header,
+  .printer-header,
+  .ob-header,
+  .supplier-header,
+  .bank-header,
+  .cashinout-header,
+  .bankinout-header,
+  .card-header-orange
+) :is(p, .header-subtitle) {
+  margin: 4px 0 0 !important;
+  line-height: 1.35 !important;
+}
+
+/* Button icons: remove Bootstrap utility offsets and use flex gaps. */
+:is(
+  .btn-add-customer,
+  .btn-add-lookup,
+  .btn-add-printer,
+  .btn-add-ob,
+  .btn-add-supplier,
+  .btn-add-bank,
+  .btn-add-cashinout,
+  .btn-add-bankinout,
+  .top-action-btn,
+  .btn-update,
+  .btn-cancel
+) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  line-height: 1 !important;
+}
+
+:is(
+  .btn-add-customer,
+  .btn-add-lookup,
+  .btn-add-printer,
+  .btn-add-ob,
+  .btn-add-supplier,
+  .btn-add-bank,
+  .btn-add-cashinout,
+  .btn-add-bankinout,
+  .top-action-btn,
+  .btn-update,
+  .btn-cancel
+) > i {
+  width: 1em !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+}
+
+/* Search icons stay optically centered regardless of input height. */
+:is(.search-box, .search-wrapper) {
+  position: relative !important;
+}
+
+.search-box > i,
+.search-box > :is(.fa-search, .fa-magnifying-glass),
+.search-wrapper > i {
+  position: absolute !important;
+  left: 14px !important;
+  right: auto !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 18px !important;
+  height: 18px !important;
+  margin: auto 0 !important;
+  transform: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 13px !important;
+  line-height: 1 !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+}
+
+/* Leading entity icons align with adjacent cell text. */
+:is(
+  .customer-icon,
+  .lookup-icon,
+  .printer-icon,
+  .ob-icon,
+  .supplier-icon,
+  .bank-icon,
+  .qr-icon
+) {
+  margin: 0 9px 0 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  vertical-align: middle !important;
+  flex-shrink: 0 !important;
+}
+
+:is(
+  .customer-table,
+  .lookup-table,
+  .printer-table,
+  .ob-table,
+  .supplier-table,
+  .bank-table,
+  .cashinout-table,
+  .bankinout-table,
+  .custom-table
+) td {
+  vertical-align: middle !important;
+}
+
+/* Bare action <i> elements get the same hit target as links/buttons. */
+:is(
+  .customer-card,
+  .lookup-card,
+  .printer-card,
+  .ob-card,
+  .supplier-card,
+  .bank-card,
+  .cashinout-card,
+  .bankinout-card,
+  .page-card
+) .action-icons {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: nowrap !important;
+  gap: 7px !important;
+  white-space: nowrap !important;
+}
+
+:is(
+  .customer-card,
+  .lookup-card,
+  .printer-card,
+  .ob-card,
+  .supplier-card,
+  .bank-card,
+  .cashinout-card,
+  .bankinout-card,
+  .page-card
+) .action-icons > :is(i, a, button),
+.page-card .custom-table td > :is(.fa-eye, .fa-pen, .fa-trash-can) {
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  vertical-align: middle !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 9px !important;
+  background: var(--surface-2) !important;
+  color: var(--text-muted) !important;
+  font-size: 13px !important;
+}
+
+:is(
+  .customer-card,
+  .lookup-card,
+  .printer-card,
+  .ob-card,
+  .supplier-card,
+  .bank-card,
+  .cashinout-card,
+  .bankinout-card,
+  .page-card
+) td.action-icons,
+:is(
+  .customer-card,
+  .lookup-card,
+  .printer-card,
+  .ob-card,
+  .supplier-card,
+  .bank-card,
+  .cashinout-card,
+  .bankinout-card,
+  .page-card
+) th:last-child {
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+
+/* Status glyphs use equal square bounds and a centered icon. */
+:is(.status-success, .status-danger, .status-online, .status-offline) {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  vertical-align: middle !important;
+  border-radius: 999px !important;
+}
+
+/* Pagination text and arrows share a center line. */
+.pagination-footer,
+.pagination-footer > div {
+  align-items: center !important;
+}
+
+.pagination-footer > div {
+  display: inline-flex !important;
+  gap: 8px !important;
+}
+
+.pagination-footer :is(.page-nav, .fa-chevron-left, .fa-chevron-right) {
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  vertical-align: middle !important;
+}
+
+/* Table page header icons and action groups. */
+.card-header-orange > .d-flex:first-child {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  min-width: 0 !important;
+}
+
+.card-header-orange > .d-flex:first-child > i {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 11px !important;
+  background: rgba(255, 255, 255, .16) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+  font-size: 16px !important;
+  line-height: 1 !important;
+}
+
+.card-header-orange > .d-flex:last-child {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+
+/* Permission rows: checkbox and label never drift vertically. */
+body:has(#permissionGrid) #permissionGrid .form-check {
+  display: grid !important;
+  grid-template-columns: 18px minmax(0, 1fr) !important;
+  align-items: center !important;
+  column-gap: 10px !important;
+}
+
+body:has(#permissionGrid) #permissionGrid .form-check-input {
+  align-self: center !important;
+  justify-self: center !important;
+  margin: 0 !important;
+}
+
+body:has(#permissionGrid) #permissionGrid .form-check-label {
+  display: flex !important;
+  align-items: center !important;
+  min-height: 20px !important;
+  margin: 0 !important;
+  line-height: 1.35 !important;
+}
+
+/* Company sections and footer actions. */
+.company-card-header {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+.company-card-header > div:not(.company-icon) {
+  min-width: 0 !important;
+}
+
+.company-card-footer {
+  align-items: center !important;
+}
+
+.company-card-footer :is(.btn-cancel, .btn-update) {
+  min-height: 40px !important;
+}
+
+@media (max-width: 768px) {
+  :is(
+    .customer-header,
+    .lookup-header,
+    .printer-header,
+    .ob-header,
+    .supplier-header,
+    .bank-header,
+    .cashinout-header,
+    .bankinout-header,
+    .card-header-orange
+  ) {
+    align-items: stretch !important;
+  }
+
+  :is(
+    .customer-header,
+    .lookup-header,
+    .printer-header,
+    .ob-header,
+    .supplier-header,
+    .bank-header,
+    .cashinout-header,
+    .bankinout-header
+  ) > :last-child {
+    width: 100% !important;
+  }
+}
+
+/* Follow-up: icon/text cells stay table-cell so columns don't collapse. */
+:is(
+  .customer-table td:has(> .customer-icon),
+  .lookup-table td:has(> .lookup-icon),
+  .ob-table td:has(> .ob-icon),
+  .supplier-table td:has(> .supplier-icon),
+  .bank-table td:has(> .bank-icon),
+  .printer-table td:has(> .fa-print)
+) {
+  display: table-cell !important;
+  vertical-align: middle !important;
+  white-space: nowrap !important;
+}
+
+:is(
+  .customer-table td:has(> .customer-icon),
+  .lookup-table td:has(> .lookup-icon),
+  .ob-table td:has(> .ob-icon),
+  .supplier-table td:has(> .supplier-icon),
+  .bank-table td:has(> .bank-icon),
+  .printer-table td:has(> .fa-print)
+) > i {
+  margin: 0 10px 0 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  vertical-align: middle !important;
+  flex: 0 0 auto !important;
+}
+
+/* Keep textual statuses as pills; only icon statuses use square bounds. */
+span:is(.status-online, .status-offline, .status-success, .status-danger) {
+  width: auto !important;
+  min-width: max-content !important;
+  height: 28px !important;
+  padding: 0 11px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  border-radius: 999px !important;
+  vertical-align: middle !important;
+}
+
+/* Debtor payment/history controls use the same centered hit target. */
+#debtorListTable td > span:has(> i:is(
+  .fa-money-bill-transfer,
+  .fa-money-bill-wave,
+  .fa-history
+)) {
+  width: 34px !important;
+  height: 34px !important;
+  margin: 0 auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 9px !important;
+  background: var(--surface-2) !important;
+  color: var(--primary) !important;
+  cursor: pointer !important;
+}
+
+#debtorListTable td > span > i:is(
+  .fa-money-bill-transfer,
+  .fa-money-bill-wave,
+  .fa-history
+) {
+  margin: 0 !important;
+  line-height: 1 !important;
+}
+
+.company-page .page-header h2 {
+  margin: 0 !important;
+  line-height: 1.25 !important;
+}
+
+.company-card-header > div:not(.company-icon) > span {
+  display: block !important;
+  margin-top: 3px !important;
+  line-height: 1.35 !important;
+}
+
+/* Lookup and Table modals: normalize icon/title/close alignment. */
+:is(
+  .lookup-modal-header,
+  .table-modal-header,
+  .outlet-modal-header,
+  .purchase-modal-header
+) {
+  min-height: 68px !important;
+  padding: 14px 18px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+}
+
+:is(
+  .lookup-modal-header,
+  .table-modal-header,
+  .outlet-modal-header,
+  .purchase-modal-header
+) > .d-flex {
+  display: flex !important;
+  align-items: center !important;
+  gap: 11px !important;
+  min-width: 0 !important;
+}
+
+:is(
+  .lookup-modal-header,
+  .table-modal-header,
+  .outlet-modal-header,
+  .purchase-modal-header
+) > .d-flex > i {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, .15) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+  font-size: 15px !important;
+  line-height: 1 !important;
+}
+
+:is(
+  .lookup-modal-header,
+  .table-modal-header,
+  .outlet-modal-header,
+  .purchase-modal-header
+) h4 {
+  margin: 0 !important;
+  font-size: 1.08rem !important;
+  line-height: 1.25 !important;
+}
+
+:is(
+  .lookup-modal-header,
+  .table-modal-header,
+  .outlet-modal-header,
+  .purchase-modal-header
+) .btn-close {
+  margin: 0 !important;
+  flex: 0 0 auto !important;
+  align-self: center !important;
+}
+
+:is(
+  .lookup-modal-footer,
+  .table-modal-footer,
+  .outlet-modal-footer,
+  .purchase-modal-footer
+) {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 9px !important;
+}
+
+:is(
+  .lookup-modal-footer,
+  .table-modal-footer,
+  .outlet-modal-footer,
+  .purchase-modal-footer
+) > button {
+  min-height: 40px !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  line-height: 1 !important;
+}
+
+/* ============================================================
+   Search + dropdown icons (CSS-only)
+   Visible, perfectly centered, and forced over inline page styles.
+   ============================================================ */
+
+:root {
+  --setup-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E");
+  --setup-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath fill='%23475569' d='M5.2 7.3a.9.9 0 0 1 1.27 0L10 10.83l3.53-3.53a.9.9 0 1 1 1.27 1.27l-4.17 4.17a.9.9 0 0 1-1.27 0L5.2 8.57a.9.9 0 0 1 0-1.27z'/%3E%3C/svg%3E");
+  --setup-icon-size: 18px;
+}
+
+[data-theme="dark"] {
+  --setup-search-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23f1f5f9' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E");
+  --setup-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath fill='%23f1f5f9' d='M5.2 7.3a.9.9 0 0 1 1.27 0L10 10.83l3.53-3.53a.9.9 0 1 1 1.27 1.27l-4.17 4.17a.9.9 0 0 1-1.27 0L5.2 8.57a.9.9 0 0 1 0-1.27z'/%3E%3C/svg%3E");
+}
+
+/* Search boxes that already have an <i>: center with top/bottom auto. */
+:is(
+  .customer-card,
+  .lookup-card,
+  .printer-card,
+  .ob-card,
+  .supplier-card,
+  .bank-card,
+  .cashinout-card,
+  .bankinout-card
+) .search-box {
+  position: relative !important;
+}
+
+:is(
+  .customer-card,
+  .lookup-card,
+  .printer-card,
+  .ob-card,
+  .supplier-card,
+  .bank-card,
+  .cashinout-card,
+  .bankinout-card
+) .search-box > i {
+  position: absolute !important;
+  left: 14px !important;
+  right: auto !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 18px !important;
+  height: 18px !important;
+  margin: auto 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--text-muted) !important;
+  font-size: 14px !important;
+  line-height: 1 !important;
+  z-index: 3 !important;
+  pointer-events: none !important;
+}
+
+:is(
+  .customer-card,
+  .lookup-card,
+  .printer-card,
+  .ob-card,
+  .supplier-card,
+  .bank-card,
+  .cashinout-card,
+  .bankinout-card
+) .search-box > :is(input, .form-control) {
+  height: var(--setup-control-h) !important;
+  min-height: var(--setup-control-h) !important;
+  padding-left: 42px !important;
+  padding-right: 14px !important;
+  background-image: none !important;
+}
+
+/* Menu search icon stays on the right, perfectly centered. */
+.menu-theme .search-wrapper {
+  position: relative !important;
+}
+
+.menu-theme .search-wrapper > i {
+  position: absolute !important;
+  left: auto !important;
+  right: 14px !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 18px !important;
+  height: 18px !important;
+  margin: auto 0 !important;
+  transform: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--text-muted) !important;
+  font-size: 14px !important;
+  line-height: 1 !important;
+  z-index: 3 !important;
+  pointer-events: none !important;
+}
+
+.menu-theme .search-wrapper > :is(input, .form-control) {
+  padding-left: 14px !important;
+  padding-right: 42px !important;
+  background-image: none !important;
+}
+
+/* Bare search inputs (Printer / no <i>): draw icon on the field itself. */
+.printer-card .filter-row > input[data-role="table-search"],
+.printer-card input[data-role="table-search"]:not(.search-box input) {
+  height: var(--setup-control-h) !important;
+  min-height: var(--setup-control-h) !important;
+  padding-left: 44px !important;
+  padding-right: 14px !important;
+  background-color: var(--bg) !important;
+  background-image: var(--setup-search-icon) !important;
+  background-repeat: no-repeat !important;
+  background-position: 16px center !important;
+  background-size: var(--setup-icon-size, 18px) var(--setup-icon-size, 18px) !important;
+}
+
+.printer-card .filter-row:has(> input[data-role="table-search"])::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* Clear, visible dropdown chevrons on all listed setup pages. */
+:is(
+  body:has(.company-page),
+  body:has(.customer-card),
+  body:has(.lookup-card),
+  body:has(.printer-card),
+  body:has(.ob-card),
+  body:has(.page-card),
+  body:has(.menu-theme),
+  body:has(.supplier-card),
+  body:has(.bank-card),
+  body:has(.cashinout-card),
+  body:has(.bankinout-card),
+  body:has(#permissionGrid)
+) :is(
+  select,
+  .form-select,
+  .material-select,
+  .outletfilter
+):not([multiple]):not([size]) {
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  background-color: var(--bg) !important;
+  background-image: var(--setup-select-chevron) !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: var(--setup-icon-size, 18px) var(--setup-icon-size, 18px) !important;
+  padding: 0 38px 0 12px !important;
+}
+
+:is(
+  body:has(.company-page),
+  body:has(.customer-card),
+  body:has(.lookup-card),
+  body:has(.printer-card),
+  body:has(.ob-card),
+  body:has(.page-card),
+  body:has(.menu-theme),
+  body:has(.supplier-card),
+  body:has(.bank-card),
+  body:has(.cashinout-card),
+  body:has(.bankinout-card),
+  body:has(#permissionGrid)
+) :is(select, .form-select, .material-select, .outletfilter):not([multiple]):not([size]):disabled {
+  opacity: .68 !important;
+  cursor: not-allowed !important;
+}
+
+/* Modal selects on these pages also get the same chevron. */
+:is(
+  .lookup-modal,
+  .table-modal,
+  .outlet-modal,
+  .purchase-modal,
+  .printer-modal,
+  .customer-modal,
+  #addStaffModal,
+  #updateStaffModal
+) :is(select, .form-select):not([multiple]):not([size]) {
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  background-color: var(--bg) !important;
+  background-image: var(--setup-select-chevron) !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: var(--setup-icon-size, 18px) var(--setup-icon-size, 18px) !important;
+  padding: 0 38px 0 12px !important;
+}
+
+/* Permission page IDs previously used background shorthand and wiped the chevron. */
+body:has(#permissionGrid) #userSelect,
+body:has(#permissionGrid) #roleSelect {
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  background-color: var(--bg) !important;
+  background-image: var(--setup-select-chevron) !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: var(--setup-icon-size, 18px) var(--setup-icon-size, 18px) !important;
+  padding: 0 38px 0 12px !important;
+}
+
+/* Table page pagination + outlet filter. */
+body:has(.page-card) :is(.material-select, .outletfilter, select.form-select):not([multiple]):not([size]) {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background-color: var(--bg) !important;
+  background-image: var(--setup-select-chevron) !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: var(--setup-icon-size, 18px) var(--setup-icon-size, 18px) !important;
+  padding: 0 38px 0 12px !important;
+}
+
+/* Company edit selects. */
+body:has(.company-page) :is(select, .form-select):not([multiple]):not([size]) {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  background-color: var(--bg) !important;
+  background-image: var(--setup-select-chevron) !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: var(--setup-icon-size, 18px) var(--setup-icon-size, 18px) !important;
+  padding: 0 38px 0 12px !important;
+}
+
+/* ============================================================
+   Payment Options / lookup list — layout + search polish
+   ============================================================ */
+.container-fluid:has(.lookup-card) {
+  overflow-x: visible !important;
+}
+
+.lookup-card .filter-section {
+  padding: 14px 18px !important;
+}
+
+.lookup-card .filter-section .row {
+  --bs-gutter-x: 12px !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+
+.lookup-card .filter-section .col-md-4 {
+  width: 100% !important;
+  max-width: 440px !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.lookup-card .search-box {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 440px !important;
+}
+
+.lookup-card .search-box > i {
+  left: 16px !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 18px !important;
+  height: 18px !important;
+  margin: auto 0 !important;
+  transform: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 13px !important;
+  line-height: 1 !important;
+}
+
+.lookup-card .search-box > :is(input, .form-control) {
+  height: 42px !important;
+  min-height: 42px !important;
+  padding: 0 16px 0 44px !important;
+  border-radius: 999px !important;
+  line-height: 1.2 !important;
+}
+
+.lookup-card .table-wrapper {
+  overflow-x: auto !important;
+  max-width: 100% !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+.lookup-card .lookup-table {
+  min-width: 100% !important;
+  width: 100% !important;
+  table-layout: fixed !important;
+}
+
+.lookup-card .lookup-table thead th {
+  padding: 12px 14px !important;
+  font-size: 11.5px !important;
+  letter-spacing: .05em !important;
+}
+
+.lookup-card .lookup-table thead th:nth-child(1) { width: 28% !important; }
+.lookup-card .lookup-table thead th:nth-child(2) { width: 16% !important; }
+.lookup-card .lookup-table thead th:nth-child(3) { width: 36% !important; }
+.lookup-card .lookup-table thead th:nth-child(4) { width: 20% !important; }
+
+.lookup-card .lookup-table tbody td {
+  padding: 12px 14px !important;
+  vertical-align: middle !important;
+}
+
+.lookup-card .lookup-table tbody td:nth-child(3) {
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  line-height: 1.4 !important;
+}
+
+.lookup-card .lookup-table td:has(> .lookup-icon) {
+  display: table-cell !important;
+  vertical-align: middle !important;
+  line-height: 32px !important;
+}
+
+.lookup-card .lookup-table .lookup-icon {
+  width: 32px !important;
+  height: 32px !important;
+  margin: 0 10px 0 0 !important;
+  vertical-align: middle !important;
+  position: relative !important;
+  top: -1px !important;
+}
+
+.lookup-card .lookup-table td.action-icons {
+  display: table-cell !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+  white-space: nowrap !important;
+}
+
+.lookup-card .lookup-table td.action-icons > i {
+  width: 34px !important;
+  height: 34px !important;
+  margin: 0 4px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  vertical-align: middle !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 9px !important;
+  background: var(--surface-2) !important;
+  color: var(--text-muted) !important;
+  font-size: 13px !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+}
+
+.lookup-card .lookup-table td.action-icons > i:hover {
+  color: var(--primary) !important;
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border)) !important;
+  background: var(--primary-soft) !important;
+}
+
+.lookup-card .pagination-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  flex-wrap: wrap !important;
+}
+
+@media (max-width: 768px) {
+  .lookup-card .filter-section .col-md-4 {
+    max-width: 100% !important;
+  }
+
+  .lookup-card .lookup-table thead th:nth-child(1) { width: 32% !important; }
+  .lookup-card .lookup-table thead th:nth-child(2) { width: 14% !important; }
+  .lookup-card .lookup-table thead th:nth-child(3) { width: 30% !important; }
+  .lookup-card .lookup-table thead th:nth-child(4) { width: 24% !important; }
+}
+
+/* ============================================================
+   Printer List — header / search / table polish
+   ============================================================ */
+.container-fluid:has(.printer-card) {
+  overflow-x: visible !important;
+}
+
+.printer-card .printer-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px 16px !important;
+  flex-wrap: wrap !important;
+  min-height: 72px !important;
+}
+
+.printer-card .printer-header-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+
+.printer-card .btn-add-printer {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  max-width: none !important;
+  min-height: 40px !important;
+  padding: 0 16px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  align-self: center !important;
+  white-space: nowrap !important;
+}
+
+.printer-card .btn-add-printer > i {
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+}
+
+.printer-card .filter-row {
+  display: flex !important;
+  align-items: center !important;
+  padding: 12px 18px !important;
+  margin: 0 !important;
+  border-bottom: 1px solid var(--border) !important;
+  background: color-mix(in srgb, var(--bg) 40%, var(--surface)) !important;
+}
+
+.printer-card .filter-row[style] {
+  padding: 12px 18px !important;
+}
+
+.printer-card .filter-row > input[data-role="table-search"],
+.printer-card input[data-role="table-search"]:not(.search-box input) {
+  width: 100% !important;
+  max-width: 360px !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  padding: 0 16px 0 44px !important;
+  border-radius: 999px !important;
+  border: 1px solid color-mix(in srgb, var(--border) 70%, var(--text-muted)) !important;
+  background-color: var(--bg) !important;
+  background-image: var(--setup-search-icon) !important;
+  background-repeat: no-repeat !important;
+  background-position: 16px center !important;
+  background-size: 16px 16px !important;
+  color: var(--text) !important;
+  font-size: 13.5px !important;
+  line-height: 1.2 !important;
+}
+
+.printer-card .filter-row > input[data-role="table-search"]:focus,
+.printer-card input[data-role="table-search"]:not(.search-box input):focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px var(--primary-soft) !important;
+  outline: none !important;
+  background-color: var(--surface) !important;
+}
+
+.printer-card .table-wrapper {
+  overflow-x: auto !important;
+  max-width: 100% !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+.printer-card .printer-table {
+  min-width: 980px !important;
+  width: 100% !important;
+  table-layout: auto !important;
+}
+
+.printer-card .printer-table thead th {
+  padding: 12px 14px !important;
+  font-size: 11.5px !important;
+  letter-spacing: .04em !important;
+  color: var(--text-muted) !important;
+  vertical-align: middle !important;
+  white-space: nowrap !important;
+}
+
+/* Keep empty Token Type from eating the row */
+.printer-card .printer-table thead th:nth-child(4),
+.printer-card .printer-table tbody td:nth-child(4) {
+  width: 1% !important;
+  max-width: 110px !important;
+  white-space: nowrap !important;
+}
+
+.printer-card .printer-table thead th:nth-child(5),
+.printer-card .printer-table tbody td:nth-child(5) {
+  width: 1% !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+
+.printer-card .printer-table tbody td {
+  padding: 12px 14px !important;
+  vertical-align: middle !important;
+  line-height: 1.35 !important;
+  white-space: nowrap !important;
+}
+
+.printer-card .printer-table tbody td:first-child {
+  display: table-cell !important;
+  vertical-align: middle !important;
+  white-space: nowrap !important;
+  line-height: 32px !important;
+}
+
+.printer-card .printer-table tbody td:first-child > .fa-print {
+  width: 32px !important;
+  height: 32px !important;
+  margin: 0 10px 0 0 !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  vertical-align: middle !important;
+  border-radius: 9px !important;
+  background: var(--primary-soft) !important;
+  color: var(--primary) !important;
+  font-size: 13px !important;
+  line-height: 1 !important;
+  position: relative !important;
+  top: -1px !important;
+}
+
+.printer-card .printer-table span.status-online,
+.printer-card .printer-table span.status-offline {
+  width: auto !important;
+  min-width: 72px !important;
+  height: 28px !important;
+  padding: 0 12px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 999px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  vertical-align: middle !important;
+}
+
+.printer-card .printer-table i.status-success,
+.printer-card .printer-table i.status-danger {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 999px !important;
+  font-size: 14px !important;
+  line-height: 1 !important;
+  vertical-align: middle !important;
+}
+
+.printer-card .printer-table td:nth-child(6),
+.printer-card .printer-table td:nth-child(7),
+.printer-card .printer-table th:nth-child(6),
+.printer-card .printer-table th:nth-child(7),
+.printer-card .printer-table th:nth-child(8),
+.printer-card .printer-table td.action-icons {
+  text-align: center !important;
+}
+
+.printer-card .printer-table td.action-icons {
+  display: table-cell !important;
+  vertical-align: middle !important;
+  white-space: nowrap !important;
+}
+
+.printer-card .printer-table td.action-icons > i {
+  width: 34px !important;
+  height: 34px !important;
+  margin: 0 4px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  vertical-align: middle !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 9px !important;
+  background: var(--surface-2) !important;
+  color: var(--text-muted) !important;
+  font-size: 13px !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+}
+
+.printer-card .printer-table td.action-icons > i:hover {
+  color: var(--primary) !important;
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border)) !important;
+  background: var(--primary-soft) !important;
+}
+
+.printer-card .pagination-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  flex-wrap: wrap !important;
+}
+
+@media (max-width: 576px) {
+  .printer-card .btn-add-printer {
+    width: 100% !important;
+  }
+
+  .printer-card .filter-row > input[data-role="table-search"] {
+    max-width: 100% !important;
+  }
+}
+
+/* ============================================================
+   Setup modals — beat page-inline <style> blocks
+   ============================================================ */
+:is(
+  .lookup-modal,
+  .customer-modal,
+  .printer-modal,
+  .bank-modal,
+  .bankinout-modal,
+  .cashinout-modal,
+  .supplier-modal,
+  .expense-modal,
+  .purchase-modal,
+  .table-modal,
+  .outlet-modal,
+  .ob-modal,
+  .staff-modal
+) {
+  border: 1px solid var(--border) !important;
+  border-radius: 14px !important;
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  box-shadow: 0 22px 56px -24px rgba(15, 23, 42, .55) !important;
+  overflow: hidden !important;
+}
+
+:is(
+  .lookup-modal-header,
+  .customer-modal-header,
+  .printer-modal-header,
+  .bank-modal-header,
+  .bankinout-modal-header,
+  .cashinout-modal-header,
+  .supplier-modal-header,
+  .expense-modal-header,
+  .purchase-modal-header,
+  .table-modal-header,
+  .outlet-modal-header,
+  .ob-modal-header,
+  .staff-modal-header
+) {
+  background:
+    radial-gradient(120% 160% at 100% 0%, color-mix(in srgb, #fff 14%, transparent), transparent 55%),
+    linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+  color: #fff !important;
+  border: none !important;
+  min-height: 64px !important;
+  padding: 14px 20px !important;
+}
+
+:is(
+  .lookup-modal-header,
+  .customer-modal-header,
+  .printer-modal-header,
+  .bank-modal-header,
+  .bankinout-modal-header,
+  .cashinout-modal-header,
+  .supplier-modal-header,
+  .expense-modal-header,
+  .purchase-modal-header,
+  .table-modal-header,
+  .outlet-modal-header,
+  .ob-modal-header,
+  .staff-modal-header
+) h4 {
+  font-size: 1.08rem !important;
+  font-weight: 750 !important;
+  margin: 0 !important;
+  color: #fff !important;
+  line-height: 1.25 !important;
+}
+
+:is(
+  .lookup-modal-header,
+  .customer-modal-header,
+  .printer-modal-header,
+  .bank-modal-header,
+  .bankinout-modal-header,
+  .cashinout-modal-header,
+  .supplier-modal-header,
+  .expense-modal-header,
+  .purchase-modal-header,
+  .table-modal-header,
+  .outlet-modal-header,
+  .ob-modal-header,
+  .staff-modal-header
+) > .d-flex > i {
+  width: 36px !important;
+  height: 36px !important;
+  font-size: 15px !important;
+  margin: 0 !important;
+}
+
+:is(
+  .lookup-modal-body,
+  .customer-modal-body,
+  .printer-modal-body,
+  .bank-modal-body,
+  .bankinout-modal-body,
+  .cashinout-modal-body,
+  .supplier-modal-body,
+  .expense-modal-body,
+  .purchase-modal-body,
+  .table-modal-body,
+  .outlet-modal-body,
+  .ob-modal-body,
+  .staff-modal-body
+) {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  padding: 20px !important;
+}
+
+:is(
+  .lookup-input,
+  .customer-input,
+  .printer-input,
+  .bank-input,
+  .bankinout-input,
+  .cashinout-input,
+  .supplier-input,
+  .expense-input,
+  .purchase-input,
+  .ob-input
+) {
+  height: 42px !important;
+  min-height: 42px !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--border) !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  font-size: 14px !important;
+  padding: 0 12px !important;
+}
+
+:is(
+  textarea.lookup-input,
+  textarea.customer-input,
+  textarea.printer-input,
+  textarea.bank-input,
+  textarea.supplier-input,
+  textarea.expense-input,
+  textarea.purchase-input,
+  textarea.ob-input
+) {
+  height: auto !important;
+  min-height: 96px !important;
+  padding: 10px 12px !important;
+}
+
+:is(
+  .lookup-modal-footer,
+  .customer-modal-footer,
+  .printer-modal-footer,
+  .bank-modal-footer,
+  .bankinout-modal-footer,
+  .cashinout-modal-footer,
+  .supplier-modal-footer,
+  .expense-modal-footer,
+  .purchase-modal-footer,
+  .table-modal-footer,
+  .outlet-modal-footer,
+  .ob-modal-footer,
+  .staff-modal-footer
+) {
+  background: color-mix(in srgb, var(--bg) 45%, var(--surface)) !important;
+  border-top: 1px solid var(--border) !important;
+  padding: 12px 20px !important;
+  gap: 10px !important;
+}
+
+:is(
+  .lookup-modal-footer,
+  .customer-modal-footer,
+  .printer-modal-footer,
+  .bank-modal-footer,
+  .bankinout-modal-footer,
+  .cashinout-modal-footer,
+  .supplier-modal-footer,
+  .expense-modal-footer,
+  .purchase-modal-footer,
+  .table-modal-footer,
+  .outlet-modal-footer,
+  .ob-modal-footer,
+  .staff-modal-footer
+) .btn-add {
+  background: var(--primary) !important;
+  color: #fff !important;
+  border: 1px solid var(--primary) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+:is(
+  .lookup-modal-footer,
+  .customer-modal-footer,
+  .printer-modal-footer,
+  .bank-modal-footer,
+  .bankinout-modal-footer,
+  .cashinout-modal-footer,
+  .supplier-modal-footer,
+  .expense-modal-footer,
+  .purchase-modal-footer,
+  .table-modal-footer,
+  .outlet-modal-footer,
+  .ob-modal-footer,
+  .staff-modal-footer
+) .btn-add:hover {
+  background: var(--primary-strong) !important;
+  color: #fff !important;
+}
+
+:is(
+  .lookup-modal-footer,
+  .customer-modal-footer,
+  .printer-modal-footer,
+  .bank-modal-footer,
+  .bankinout-modal-footer,
+  .cashinout-modal-footer,
+  .supplier-modal-footer,
+  .expense-modal-footer,
+  .purchase-modal-footer,
+  .table-modal-footer,
+  .outlet-modal-footer,
+  .ob-modal-footer,
+  .staff-modal-footer
+) .btn-clear {
+  color: var(--text-muted) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  margin-right: 0 !important;
+}
+
+/* Chosen / select2 dropdowns above modal content */
+.modal .chosen-container .chosen-drop,
+.modal .select2-dropdown {
+  z-index: 1070 !important;
+}
+
+/* ============================================================
+   Bank List — beat page inline <style> + empty-cell clarity
+   ============================================================ */
+.container-fluid:has(.bank-card) {
+  overflow-x: visible !important;
+}
+
+body:has(.bank-card) {
+  background: var(--bg) !important;
+}
+
+.bank-card {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  color: var(--text) !important;
+}
+
+.bank-card .bank-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px 16px !important;
+  flex-wrap: wrap !important;
+  min-height: 72px !important;
+  padding: 14px 18px !important;
+  background:
+    radial-gradient(120% 160% at 100% 0%, color-mix(in srgb, #fff 14%, transparent), transparent 55%),
+    linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+  color: #fff !important;
+}
+
+.bank-card .bank-header-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+
+.bank-card .bank-header-icon {
+  width: 36px !important;
+  height: 36px !important;
+  font-size: 15px !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, .16) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+  line-height: 1 !important;
+}
+
+.bank-card .bank-header h4 {
+  margin: 0 !important;
+  font-size: 1.12rem !important;
+  font-weight: 750 !important;
+  color: #fff !important;
+  line-height: 1.25 !important;
+}
+
+.bank-card .bank-header p {
+  margin: 3px 0 0 !important;
+  font-size: 12.5px !important;
+  color: rgba(255, 255, 255, .92) !important;
+  line-height: 1.3 !important;
+}
+
+.bank-card .bank-header > .d-flex {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex: 0 0 auto !important;
+}
+
+.bank-card .btn-add-bank {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  max-width: max-content !important;
+  min-width: 0 !important;
+  min-height: 40px !important;
+  padding: 0 16px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  border-radius: 10px !important;
+  letter-spacing: .02em !important;
+  white-space: nowrap !important;
+  align-self: center !important;
+}
+
+.bank-card .btn-add-bank > i {
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+}
+
+.bank-card .bank-header .fa-table-list {
+  display: none !important;
+}
+
+.bank-card .filter-section {
+  padding: 12px 18px !important;
+  background: color-mix(in srgb, var(--bg) 40%, var(--surface)) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.bank-card .search-box {
+  position: relative !important;
+  max-width: 360px !important;
+  width: 100% !important;
+}
+
+.bank-card .search-box > i {
+  position: absolute !important;
+  left: 16px !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 18px !important;
+  height: 18px !important;
+  margin: auto 0 !important;
+  transform: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 13px !important;
+  color: var(--text-muted) !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+
+.bank-card .search-box > :is(input, .form-control) {
+  height: 42px !important;
+  min-height: 42px !important;
+  padding: 0 16px 0 44px !important;
+  border-radius: 999px !important;
+  border: 1px solid color-mix(in srgb, var(--border) 70%, var(--text-muted)) !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  font-size: 13.5px !important;
+  line-height: 1.2 !important;
+}
+
+.bank-card .search-box > :is(input, .form-control)::placeholder {
+  color: var(--text-muted) !important;
+  opacity: 1 !important;
+}
+
+.bank-card .search-box > :is(input, .form-control):focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px var(--primary-soft) !important;
+  outline: none !important;
+}
+
+.bank-card .table-wrapper {
+  overflow-x: auto !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  background: var(--surface) !important;
+}
+
+.bank-card #bankListTable.bank-table {
+  min-width: 860px !important;
+  width: 100% !important;
+  table-layout: auto !important;
+  background: transparent !important;
+  color: var(--text) !important;
+}
+
+/* Keep sparse contact columns compact */
+.bank-card #bankListTable thead th:nth-child(2),
+.bank-card #bankListTable thead th:nth-child(3),
+.bank-card #bankListTable thead th:nth-child(4),
+.bank-card #bankListTable thead th:nth-child(5),
+.bank-card #bankListTable tbody td:nth-child(2),
+.bank-card #bankListTable tbody td:nth-child(3),
+.bank-card #bankListTable tbody td:nth-child(4),
+.bank-card #bankListTable tbody td:nth-child(5) {
+  width: 1% !important;
+  max-width: 140px !important;
+}
+
+.bank-card #bankListTable thead th {
+  background: var(--surface-2) !important;
+  color: #d7dde8 !important;
+  font-size: 11.5px !important;
+  font-weight: 750 !important;
+  letter-spacing: .04em !important;
+  padding: 12px 14px !important;
+  border-bottom: 1px solid var(--border) !important;
+  white-space: nowrap !important;
+  vertical-align: middle !important;
+}
+
+html:not([data-theme="dark"]) .bank-card #bankListTable thead th {
+  color: #5f6774 !important;
+}
+
+.bank-card #bankListTable tbody td {
+  padding: 12px 14px !important;
+  vertical-align: middle !important;
+  color: var(--text) !important;
+  background: transparent !important;
+  border-bottom: 1px solid var(--border) !important;
+  font-size: 13.5px !important;
+  line-height: 1.35 !important;
+  white-space: nowrap !important;
+}
+
+/* Empty contact fields: show a readable dash so columns don't look “broken” */
+.bank-card #bankListTable tbody td:empty::before {
+  content: "—" !important;
+  color: var(--text-muted) !important;
+  opacity: .7 !important;
+}
+
+.bank-card #bankListTable tbody td:first-child {
+  display: table-cell !important;
+  vertical-align: middle !important;
+  line-height: 32px !important;
+}
+
+.bank-card #bankListTable .bank-icon {
+  width: 32px !important;
+  height: 32px !important;
+  margin: 0 10px 0 0 !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  vertical-align: middle !important;
+  border-radius: 9px !important;
+  background: var(--primary-soft) !important;
+  color: var(--primary) !important;
+  font-size: 13px !important;
+  line-height: 1 !important;
+  position: relative !important;
+  top: -1px !important;
+}
+
+.bank-card #bankListTable tbody td:nth-child(6) {
+  font-variant-numeric: tabular-nums !important;
+  font-weight: 650 !important;
+}
+
+.bank-card #bankListTable th:nth-child(7),
+.bank-card #bankListTable th:nth-child(8),
+.bank-card #bankListTable td.action-icons,
+.bank-card #bankListTable tbody td:nth-child(8) {
+  text-align: center !important;
+}
+
+.bank-card #bankListTable td.action-icons {
+  display: table-cell !important;
+  vertical-align: middle !important;
+  white-space: nowrap !important;
+}
+
+.bank-card #bankListTable td.action-icons > i {
+  width: 34px !important;
+  height: 34px !important;
+  margin: 0 4px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  vertical-align: middle !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 9px !important;
+  background: var(--surface-2) !important;
+  color: var(--text-muted) !important;
+  font-size: 13px !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+}
+
+.bank-card #bankListTable td.action-icons > i:hover {
+  color: var(--primary) !important;
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border)) !important;
+  background: var(--primary-soft) !important;
+}
+
+.bank-card #bankListTable td.action-icons > i.deletebank:hover,
+.bank-card #bankListTable td.action-icons > i.fa-trash-can:hover {
+  color: var(--setup-danger, #d64545) !important;
+  border-color: color-mix(in srgb, var(--setup-danger, #d64545) 35%, var(--border)) !important;
+  background: color-mix(in srgb, var(--setup-danger, #d64545) 14%, transparent) !important;
+}
+
+.bank-card #bankListTable tbody td:nth-child(8) > span {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 34px !important;
+  height: 34px !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 9px !important;
+  background: var(--surface-2) !important;
+  cursor: pointer !important;
+  color: var(--text-muted) !important;
+}
+
+.bank-card #bankListTable tbody td:nth-child(8) > span:hover {
+  color: var(--primary) !important;
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border)) !important;
+  background: var(--primary-soft) !important;
+}
+
+.bank-card #bankListTable tbody td:nth-child(8) i {
+  margin: 0 !important;
+  font-size: 13px !important;
+  line-height: 1 !important;
+  color: inherit !important;
+}
+
+.bank-card .pagination-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  flex-wrap: wrap !important;
+  padding: 12px 18px !important;
+  background: color-mix(in srgb, var(--bg) 35%, var(--surface)) !important;
+  border-top: 1px solid var(--border) !important;
+  color: var(--text-muted) !important;
+}
+
+.bank-card .pagination-footer strong {
+  color: var(--text) !important;
+}
+
+.bank-card .page-nav {
+  color: var(--text-muted) !important;
+  font-size: 16px !important;
+}
+
+@media (max-width: 576px) {
+  .bank-card .btn-add-bank {
+    width: auto !important;
+    max-width: 100% !important;
+  }
+
+  .bank-card .bank-header > .d-flex {
+    width: auto !important;
+  }
+
+  .bank-card .search-box {
+    max-width: 100% !important;
+  }
+}
+
+/* ============================================================
+   Bank In / Out — beat page inline <style> + polish
+   ============================================================ */
+.container-fluid:has(.bankinout-card) {
+  overflow-x: visible !important;
+}
+
+body:has(.bankinout-card) {
+  background: var(--bg) !important;
+}
+
+.bankinout-card {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  color: var(--text) !important;
+}
+
+.bankinout-card .bankinout-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px 16px !important;
+  flex-wrap: wrap !important;
+  min-height: 72px !important;
+  padding: 14px 18px !important;
+  background:
+    radial-gradient(120% 160% at 100% 0%, color-mix(in srgb, #fff 14%, transparent), transparent 55%),
+    linear-gradient(135deg, var(--primary), var(--primary-strong)) !important;
+  color: #fff !important;
+}
+
+.bankinout-card .bankinout-header-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+
+.bankinout-card .bankinout-header-icon {
+  width: 36px !important;
+  height: 36px !important;
+  font-size: 15px !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, .16) !important;
+  border: 1px solid rgba(255, 255, 255, .22) !important;
+  line-height: 1 !important;
+}
+
+.bankinout-card .bankinout-header h4 {
+  margin: 0 !important;
+  font-size: 1.12rem !important;
+  font-weight: 750 !important;
+  color: #fff !important;
+  line-height: 1.25 !important;
+}
+
+.bankinout-card .bankinout-header p {
+  margin: 3px 0 0 !important;
+  font-size: 12.5px !important;
+  color: rgba(255, 255, 255, .92) !important;
+  line-height: 1.3 !important;
+}
+
+.bankinout-card .btn-add-bankinout {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  max-width: max-content !important;
+  min-width: 0 !important;
+  min-height: 40px !important;
+  padding: 0 16px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  border-radius: 10px !important;
+  letter-spacing: .02em !important;
+  white-space: nowrap !important;
+  align-self: center !important;
+}
+
+.bankinout-card .btn-add-bankinout > i {
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+}
+
+.bankinout-card .filter-section {
+  padding: 12px 18px !important;
+  background: color-mix(in srgb, var(--bg) 40%, var(--surface)) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.bankinout-card .search-box {
+  position: relative !important;
+  max-width: 360px !important;
+  width: 100% !important;
+}
+
+.bankinout-card .search-box > i {
+  position: absolute !important;
+  left: 16px !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  width: 18px !important;
+  height: 18px !important;
+  margin: auto 0 !important;
+  transform: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 13px !important;
+  color: var(--text-muted) !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+
+.bankinout-card .search-box > :is(input, .form-control) {
+  height: 42px !important;
+  min-height: 42px !important;
+  padding: 0 16px 0 44px !important;
+  border-radius: 999px !important;
+  border: 1px solid color-mix(in srgb, var(--border) 70%, var(--text-muted)) !important;
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  font-size: 13.5px !important;
+  line-height: 1.2 !important;
+}
+
+.bankinout-card .search-box > :is(input, .form-control)::placeholder {
+  color: var(--text-muted) !important;
+  opacity: 1 !important;
+}
+
+.bankinout-card .search-box > :is(input, .form-control):focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px var(--primary-soft) !important;
+  outline: none !important;
+}
+
+.bankinout-card .table-wrapper {
+  overflow-x: auto !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  background: var(--surface) !important;
+}
+
+.bankinout-card #bankInOutListTable.bankinout-table {
+  min-width: 760px !important;
+  width: 100% !important;
+  table-layout: auto !important;
+  background: transparent !important;
+  color: var(--text) !important;
+}
+
+.bankinout-card #bankInOutListTable thead th {
+  background: var(--surface-2) !important;
+  color: #d7dde8 !important;
+  font-size: 11.5px !important;
+  font-weight: 750 !important;
+  letter-spacing: .04em !important;
+  padding: 12px 14px !important;
+  border-bottom: 1px solid var(--border) !important;
+  white-space: nowrap !important;
+  vertical-align: middle !important;
+}
+
+html:not([data-theme="dark"]) .bankinout-card #bankInOutListTable thead th {
+  color: #5f6774 !important;
+}
+
+.bankinout-card #bankInOutListTable tbody td {
+  padding: 12px 14px !important;
+  vertical-align: middle !important;
+  color: var(--text) !important;
+  background: transparent !important;
+  border-bottom: 1px solid var(--border) !important;
+  font-size: 13.5px !important;
+  line-height: 1.35 !important;
+}
+
+.bankinout-card #bankInOutListTable tbody td:empty::before {
+  content: "—" !important;
+  color: var(--text-muted) !important;
+  opacity: .7 !important;
+}
+
+.bankinout-card #bankInOutListTable tbody td:nth-child(4) {
+  font-variant-numeric: tabular-nums !important;
+  font-weight: 650 !important;
+  white-space: nowrap !important;
+}
+
+.bankinout-card #bankInOutListTable .badge-in,
+.bankinout-card #bankInOutListTable .badge-out {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 28px !important;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  vertical-align: middle !important;
+}
+
+.bankinout-card #bankInOutListTable .badge-in {
+  background: color-mix(in srgb, var(--setup-success, #2e9e5b) 18%, transparent) !important;
+  color: var(--setup-success, #3fbf75) !important;
+  border: 1px solid color-mix(in srgb, var(--setup-success, #2e9e5b) 32%, transparent) !important;
+}
+
+.bankinout-card #bankInOutListTable .badge-out {
+  background: color-mix(in srgb, var(--setup-danger, #d64545) 18%, transparent) !important;
+  color: var(--setup-danger, #f06a6a) !important;
+  border: 1px solid color-mix(in srgb, var(--setup-danger, #d64545) 32%, transparent) !important;
+}
+
+.bankinout-card #bankInOutListTable th:last-child,
+.bankinout-card #bankInOutListTable td.action-icons {
+  text-align: center !important;
+}
+
+.bankinout-card #bankInOutListTable td.action-icons {
+  display: table-cell !important;
+  vertical-align: middle !important;
+  white-space: nowrap !important;
+}
+
+.bankinout-card #bankInOutListTable td.action-icons > i {
+  width: 34px !important;
+  height: 34px !important;
+  margin: 0 4px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  vertical-align: middle !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 9px !important;
+  background: var(--surface-2) !important;
+  color: var(--text-muted) !important;
+  font-size: 13px !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+}
+
+.bankinout-card #bankInOutListTable td.action-icons > i:hover {
+  color: var(--primary) !important;
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--border)) !important;
+  background: var(--primary-soft) !important;
+}
+
+.bankinout-card #bankInOutListTable td.action-icons > i.deletebankinout:hover,
+.bankinout-card #bankInOutListTable td.action-icons > i.fa-trash-can:hover {
+  color: var(--setup-danger, #d64545) !important;
+  border-color: color-mix(in srgb, var(--setup-danger, #d64545) 35%, var(--border)) !important;
+  background: color-mix(in srgb, var(--setup-danger, #d64545) 14%, transparent) !important;
+}
+
+@media (max-width: 576px) {
+  .bankinout-card .btn-add-bankinout {
+    width: auto !important;
+    max-width: 100% !important;
+  }
+
+  .bankinout-card .search-box {
+    max-width: 100% !important;
+  }
+}

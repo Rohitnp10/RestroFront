@@ -1,0 +1,98 @@
+@model CashierDaySummaryReportFilter
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; color:#1f2937; margin:0; padding:0; }
+    .report-header { background: linear-gradient(135deg, #0f3d3e 0%, #1a5c5e 100%); color:#fff; padding:18px 24px; margin-bottom:16px; border-radius:6px; }
+    .report-header h1 { margin:0; font-size:20px; font-weight:700; letter-spacing:.3px; }
+    .report-header .meta { margin-top:8px; font-size:11px; opacity:.9; display:flex; justify-content:space-between; }
+    .section-title { font-size:12.5px; font-weight:700; color:#0f3d3e; margin:18px 0 6px; padding-bottom:4px; border-bottom:2px solid #0f3d3e; }
+    .cards { width:100%; border-collapse:separate; border-spacing:6px 0; margin-top:4px; }
+    .cards td { background:#f8fafa; border:1px solid #e5e7eb; border-radius:6px; padding:10px 12px; width:20%; }
+    .cards .card-label { font-size:9px; text-transform:uppercase; letter-spacing:.3px; color:#6b7280; display:block; margin-bottom:4px; }
+    .cards .card-value { font-size:14px; font-weight:700; color:#0f3d3e; }
+    table.data { width:100%; border-collapse:collapse; margin-top:4px; }
+    table.data thead th { background:#0f3d3e; color:#fff; padding:6px 8px; text-align:left; font-size:10.3px; text-transform:uppercase; letter-spacing:.3px; }
+    table.data tbody td { padding:6px 8px; border-bottom:1px solid #e5e7eb; font-size:10.3px; }
+    table.data tbody tr:nth-child(even) { background:#f8fafa; }
+    .text-end { text-align:right; }
+    .text-center { text-align:center; }
+    .totals-row td { font-weight:700; background:#eef6f6; border-top:2px solid #0f3d3e; }
+    .footer-note { margin-top:14px; font-size:9.5px; color:#6b7280; text-align:right; }
+    .empty-state { text-align:center; padding:14px; color:#9ca3af; font-style:italic; font-size:10.5px; }
+</style>
+</head>
+<body>
+    <div class="report-header">
+        <h1>Cashier Day Summary Report</h1>
+        <div class="meta">
+            <span>@Model.ReportDate.ToString("dd MMM yyyy")</span>
+            <span>Branch: @Model.BranchId @(Model.OutletId.HasValue ? $" | Outlet: {Model.OutletId}" : "")</span>
+        </div>
+    </div>
+
+    @{ var c = Model.CashierDaySummaryReport.BillCalculations; }
+
+    <div class="section-title">Bill Calculation Summary</div>
+    <table class="cards">
+        <tr>
+            <td><span class="card-label">Total Sales</span><span class="card-value">@c.TotalSales.ToString("N2")</span></td>
+            <td><span class="card-label">Discount</span><span class="card-value">@c.Discount.ToString("N2")</span></td>
+            <td><span class="card-label">Taxable</span><span class="card-value">@c.Taxable.ToString("N2")</span></td>
+            <td><span class="card-label">VAT</span><span class="card-value">@c.Vat.ToString("N2")</span></td>
+            <td><span class="card-label">Net Sales</span><span class="card-value">@c.TotalNetSales.ToString("N2")</span></td>
+        </tr>
+    </table>
+    <table class="cards" style="margin-top:6px;">
+        <tr>
+            <td><span class="card-label">Cash</span><span class="card-value">@c.Cash.ToString("N2")</span></td>
+            <td><span class="card-label">E-Pay</span><span class="card-value">@c.Epay.ToString("N2")</span></td>
+            <td><span class="card-label">POS Card</span><span class="card-value">@c.PosCard.ToString("N2")</span></td>
+            <td><span class="card-label">Credit</span><span class="card-value">@c.Credit.ToString("N2")</span></td>
+            <td></td>
+        </tr>
+    </table>
+
+    <div class="section-title">Bills</div>
+    @if (Model.CashierDaySummaryReport.Bills != null && Model.CashierDaySummaryReport.Bills.Any())
+    {
+        <table class="data">
+            <thead>
+                <tr>
+                    <th>Bill No</th>
+                    <th>Order No</th>
+                    <th class="text-end">Amount</th>
+                    <th>Payment Mode</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model.CashierDaySummaryReport.Bills)
+                {
+                    <tr>
+                        <td>@row.BillNo</td>
+                        <td>@row.OrderNo</td>
+                        <td class="text-end">@row.GTotal.ToString("N2")</td>
+                        <td>@row.Mode</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr class="totals-row">
+                    <td colspan="2">Total (@Model.CashierDaySummaryReport.Total.TotalBills bills)</td>
+                    <td class="text-end">@Model.CashierDaySummaryReport.Total.GTotal.ToString("N2")</td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+    }
+    else
+    {
+        <div class="empty-state">No bills found for the selected filters.</div>
+    }
+
+    <div class="footer-note">Generated on @DateTime.Now.ToString("dd MMM yyyy, hh:mm tt")</div>
+</body>
+</html>

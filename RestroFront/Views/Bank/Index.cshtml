@@ -1,0 +1,331 @@
+@* NOTE: assumes a BankOperationsDto wrapper class analogous to SupplierOperationsDto:
+   public class BankOperationsDto { public BankDto BankDto { get; set; } public IEnumerable<BankDto> BankDtos { get; set; } }
+   Adjust the model / property names below if your actual class differs. *@
+@model BankOperationsDto
+
+@{
+    ViewData["Title"] = "Bank List";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+<style>
+
+    body {
+        background: #f3f3f3;
+    }
+
+    .custom-breadcrumb {
+        background: #f7f0eb;
+        padding: 12px 15px;
+        border-radius: 4px;
+        margin-bottom: 10px;
+        font-size: 15px;
+    }
+
+        .custom-breadcrumb a {
+            text-decoration: none;
+            color: #003566;
+            font-weight: 500;
+        }
+
+    .active-crumb {
+        color: #9e9e9e;
+    }
+
+    .bank-card {
+        background: #f8f2ef;
+        border-radius: 4px;
+        box-shadow: 0 2px 6px rgba(0,0,0,.15);
+        overflow: hidden;
+    }
+
+    .bank-header {
+        background: #003566;
+        color: white;
+        padding: 14px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .bank-header-left {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .bank-header-icon {
+        font-size: 30px;
+    }
+
+    .bank-header h4 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .bank-header p {
+        margin: 0;
+        font-size: 14px;
+    }
+
+    .btn-add-bank {
+        background: white;
+        color: #003566;
+        border: none;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 10px 20px;
+        border-radius: 6px;
+        letter-spacing: 2px;
+    }
+
+    .filter-section {
+        padding: 18px;
+        background: #f8f2ef;
+    }
+
+    .search-box {
+        position: relative;
+    }
+
+        .search-box input {
+            height: 52px;
+            padding-left: 55px;
+            font-size: 18px;
+            border: 1px solid #bfbfbf;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 18px;
+            top: 16px;
+            font-size: 22px;
+            color: #777;
+        }
+
+    .table-wrapper {
+        padding: 0 18px 18px;
+    }
+
+    .bank-table {
+        width: 100%;
+        background: white;
+    }
+
+        .bank-table thead th {
+            color: #003566;
+            font-weight: 700;
+            padding: 18px 12px;
+            border-bottom: 1px solid #ddd;
+            background: white;
+        }
+
+        .bank-table tbody td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e5e5e5;
+            font-size: 16px;
+            vertical-align: middle;
+        }
+
+    .bank-icon {
+        color: #003566;
+        width: 25px;
+    }
+
+    .action-icons i {
+        color: #003566;
+        margin-right: 12px;
+        cursor: pointer;
+        font-size: 18px;
+    }
+
+    .pagination-footer {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 50px;
+        padding: 18px;
+        background: white;
+    }
+
+    .page-nav {
+        font-size: 26px;
+        color: #bdbdbd;
+        cursor: pointer;
+    }
+
+</style>
+
+<div class="container-fluid py-2">
+
+    <!-- Breadcrumb -->
+    <div class="custom-breadcrumb">
+        <a href="#">Dashboard</a>
+        &nbsp; &gt; &nbsp;
+        <a href="#">Setup</a>
+        &nbsp; &gt; &nbsp;
+        <span class="active-crumb">Bank List</span>
+    </div>
+
+    <div class="bank-card">
+        <partial name="_CreateBankModal" model="@Model.BankDto" />
+        <partial name="_UpdateBankModal" model="@Model.BankDto" />
+        <partial name="_BankTransactionsHistoryModal" />
+
+
+        <!-- Header -->
+        <div class="bank-header">
+
+            <div class="bank-header-left">
+
+                <i class="fa-solid fa-building-columns bank-header-icon"></i>
+
+                <div>
+                    <h4>Bank List</h4>
+                    <p>List of banks used by your restaurant</p>
+                </div>
+
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+
+                <button class="btn-add-bank"
+                        data-bs-toggle="modal"
+                        data-bs-target="#addBankModal">
+                    <i class="fa-solid fa-plus me-2"></i>
+                    ADD BANK
+                </button>
+
+                <i class="fa-solid fa-table-list text-white fs-3"></i>
+
+            </div>
+
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-section">
+
+            <div class="row g-4 align-items-center">
+
+                <div class="col-md-4">
+
+                    <div class="search-box">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Search..."
+                               data-role="table-search"
+                               data-search-target="#bankListTable" />
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Table -->
+        <div class="table-wrapper">
+
+            <div class="table-responsive">
+
+                <table class="table bank-table mb-0" id="bankListTable">
+
+                    <thead>
+                        <tr>
+                            <th>Bank Name</th>
+                            <th>Contact Person</th>
+                            <th>Phone Number</th>
+                            <th>Email</th>
+                            <th>Address</th>
+                            <th>Opening Balance</th>
+                            <th>Actions</th>
+                            <th>History</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (Model.BankDtos is not null && Model.BankDtos.Count() > 0)
+                        {
+                            @foreach (var bank in Model.BankDtos)
+                            {
+                                <tr>
+                                    <td>
+                                        <i class="fa-solid fa-building-columns bank-icon"></i>
+                                        @bank.BankName
+                                    </td>
+
+                                    <td>@bank.ContactPerson</td>
+                                    <td>@bank.PhoneNumber</td>
+                                    <td>@bank.Email</td>
+                                    <td>@bank.Address</td>
+                                    <td>@bank.OpeningBalance</td>
+
+                                    <td class="action-icons">
+                                        <i class="fa-regular fa-eye" data-view-info="Bank" data-entity-id="@bank.BankId"></i>
+
+
+                                        <i class="fa-solid fa-pen editBank"
+                                           data-bank-id="@bank.BankId"
+                                           data-bs-toggle="modal"
+                                           data-bs-target="#updateBankModal"></i>
+
+                                        <i class="fa-regular fa-trash-can deletebank"
+                                           data-bank-id="@bank.BankId"
+                                           data-bank-name="@bank.BankName"></i>
+                                    </td>
+                                    <td><span data-bank-name="@bank.BankName" data-bank-id="@bank.BankId" data-bs-toggle="modal" data-bs-target="#BankTransactionsHistoryModal">  <i class=" fa fa-history"></i></span></td>
+
+                                </tr>
+                            }
+                        }
+                    </tbody>
+
+                </table>
+
+                <div class="pagination-footer">
+
+                    <div>
+                        Rows per page:
+                        <strong>10</strong>
+                    </div>
+
+                    <div>
+                        1-@(Model.BankDtos?.Count() ?? 0) of @(Model.BankDtos?.Count() ?? 0)
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-chevron-left page-nav"></i>
+                        &nbsp;&nbsp;
+                        <i class="fa-solid fa-chevron-right page-nav"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/common/site-helper.js"></script>
+    <script src="~/js/common/ajax-helper.js"></script>
+    <script src="~/js/finance/bank/Bank-get.js"></script>
+    <script src="~/js/finance/bank/Bank-create.js"></script>
+    <script src="~/js/finance/bank/Bank-update.js"></script>
+    <script src="~/js/finance/bank/bank-transactions-history-get.js"></script>
+    <script src="~/js/common/table-search.js"></script>
+    <script src="~/js/finance/bank/bank-delete.js"></script>
+    <script src="~/js/finance/bank/bank-info-register.js"></script>
+}
+

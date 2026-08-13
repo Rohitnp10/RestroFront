@@ -1,0 +1,242 @@
+@model StaffOperationsDto
+
+@{
+    ViewData["Title"] = "Staff List";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+<div class="container-fluid py-2">
+
+    <div class="custom-breadcrumb">
+        <a href="#">Dashboard</a>
+        &nbsp; &gt; &nbsp;
+        <a href="#">Setup</a>
+        &nbsp; &gt; &nbsp;
+        <span class="active-crumb">Staff List</span>
+    </div>
+
+    <div class="customer-card">
+
+        <partial name="_CreateStaffModal"  model="@Model.StaffDto"/>
+        @* <partial name="_ViewStaffModal" /> *@
+        <partial name="_UpdateStaffModal" model="@Model.StaffDto" />
+
+        <div class="customer-header">
+
+            <div class="customer-header-left">
+
+                <i class="fa-solid fa-users customer-header-icon"></i>
+
+                <div>
+                    <h4>Staff List</h4>
+                    <p>List of staff members in your restaurant</p>
+                </div>
+
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+
+                <button class="btn-add-customer"
+                        data-bs-toggle="modal"
+                        data-bs-target="#addStaffModal">
+                    <i class="fa-solid fa-plus me-2"></i>
+                    ADD STAFF
+                </button>
+
+                <i class="fa-solid fa-table-list text-white fs-3"></i>
+
+            </div>
+
+        </div>
+
+        <div class="filter-section">
+
+            <div class="row g-4 align-items-center">
+
+                <div class="col-md-6">
+
+                    <div class="search-box">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Search..."
+                               data-role="table-search"
+                               data-search-target="#staffLIstTable"
+                               />
+
+                    </div>
+
+                </div>
+
+              
+
+            </div>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <div class="table-responsive">
+
+                
+
+
+
+                <table class="table customer-table mb-0" id="staffLIstTable">
+
+                    <thead>
+
+                        <tr>
+                            <th>Staff Code</th>
+                            <th>Staff Name</th>
+                            <th>Designation</th>
+                            <th>Contact Number</th>
+                            <th>Email Address</th>
+                            <th>Date Of Birth</th>
+                            <th>Joining Date</th>
+                            <th>Salary</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @if (Model.StaffDtos != null && Model.StaffDtos.Any())
+                        {
+                            foreach (var staff in Model.StaffDtos)
+                            {
+                                <tr>
+
+                                    <td>
+                                        @staff.StaffCode
+                                    </td>
+
+                                    <td>
+                                        <i class="fa-solid fa-user customer-icon"></i>
+
+                                        @string.Join(" ",
+                                                 new[]
+                                                 {
+                                                    staff.FirstName,
+                                                    staff.MiddleName,
+                                                    staff.LastName
+                                                 }.Where(x => !string.IsNullOrWhiteSpace(x)))
+                                    </td>
+
+                                    <td>
+                                        @staff.Designation
+                                    </td>
+
+                                    <td>
+                                        @staff.ContactNumber
+                                    </td>
+
+                                    <td>
+                                        @staff.EmailAddress
+                                    </td>
+
+                                    <td>
+                                        @(staff.DateOfBirth?.ToString("dd-MMM-yyyy") ?? "-")
+                                    </td>
+
+                                    <td>
+                                        @(staff.JoiningDate?.ToString("dd-MMM-yyyy") ?? "-")
+                                    </td>
+
+                                    <td>
+                                        Rs @staff.Salary.ToString("N2")
+                                    </td>
+
+                                    <td>
+
+                                        @if (staff.IsActive)
+                                        {
+                                            <i class="fa-solid fa-circle-check status-success"></i>
+                                        }
+                                        else
+                                        {
+                                            <i class="fa-solid fa-circle-xmark status-danger"></i>
+                                        }
+
+                                    </td>
+
+                                    <td class="action-icons">
+
+                                        <i class="fa-regular fa-eye" data-view-info="Staff" data-entity-id="@staff.StaffId"></i>
+
+
+                                        <i class="fa-solid fa-pen editStaff"
+                                           data-staff-id="@staff.StaffId"
+                                           data-bs-toggle="modal"
+                                           data-bs-target="#updateStaffModal"></i>
+
+                                        <i class="fa-regular fa-trash-can deleteStaff delete-btn"
+                                           data-staff-id="@staff.StaffId"
+                                        data-staff-fname="@staff.FirstName"
+                                           data-staff-lname="@staff.LastName"></i>
+
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="10" class="text-center py-4">
+                                    No staff records found.
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+                <div class="pagination-footer">
+
+                    <div>
+                        Rows per page:
+                        <strong>10</strong>
+                    </div>
+
+                    <div>
+                        1-10 of @(Model.StaffDtos?.Count() ?? 0)
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-chevron-left page-nav"></i>
+                        &nbsp;&nbsp;
+                        <i class="fa-solid fa-chevron-right page-nav"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/common/site-helper.js"></script>
+    <script src="~/js/common/ajax-helper.js"></script>
+
+    <script src="~/js/Staff/staff-get.js"></script>
+    <script src="~/js/Staff/staff-create.js"></script>
+    <script src="~/js/Staff/staff-update.js"></script>
+    <script src="~/js/common/table-search.js"></script>
+    <script src="~/js/Staff/staff-delete.js"></script>
+    <script src="~/js/staff/staff-info-register.js"></script>
+}

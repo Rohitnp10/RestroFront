@@ -1,0 +1,37 @@
+@{/*
+    _ToastPartial.cshtml
+    -------------------------------------------------------------------
+    Renders the toast container (where toast.js will inject toasts) and,
+    if present, reads TempData values set by a Razor Page handler so a
+    toast can be shown automatically after a redirect (e.g. PRG pattern
+    after Create/Update/Delete).
+
+    Include this partial once in _Layout.cshtml, right before the
+    closing </body> tag, AFTER jQuery and Bootstrap are loaded.
+
+    Expected TempData keys (all optional, set from PageModel):
+        TempData["ToastType"]    -> "success" | "error" | "warning" | "info"
+        TempData["ToastTitle"]   -> string (optional)
+        TempData["ToastMessage"] -> string (required to trigger a toast)
+    -------------------------------------------------------------------
+*/}
+
+@{
+    var toastType = TempData["ToastType"] as string;
+    var toastTitle = TempData["ToastTitle"] as string;
+    var toastMessage = TempData["ToastMessage"] as string;
+}
+
+<!-- Toast stack container - toast.js injects individual toasts in here -->
+<div id="toastContainerCustom" class="toast-container-custom" data-position="top-right"></div>
+
+@if (!string.IsNullOrEmpty(toastMessage))
+{
+    <!-- Hidden boot element read once by toast.js on page load (TempData -> Toast bridge) -->
+    <div id="toastBootData"
+         class="d-none"
+         data-type="@(string.IsNullOrEmpty(toastType) ? "info" : toastType)"
+         data-title="@toastTitle"
+         data-message="@toastMessage">
+    </div>
+}

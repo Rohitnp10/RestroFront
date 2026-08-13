@@ -1,0 +1,284 @@
+@using RestaurantManagementSystem.Application.DTOs.Dashboard;
+
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    var config = System.Text.Json.JsonSerializer.Deserialize<System.Text.Json.JsonElement>((string)ViewBag.DashboardConfig);
+    var configFromDate = config.GetProperty("fromDate").GetString();
+    var configToDate = config.GetProperty("toDate").GetString();
+}
+
+<div class="dash">
+
+  @*   <div class="dash-head">
+        <div>
+            <h1 class="dash-title">Sales Overview</h1>
+            <p class="dash-sub">Welcome back, here's what's happening across your restaurant today.</p>
+        </div>
+        <div class="dash-filters">
+            <input type="date" class="dash-input" id="fromDateFilter" aria-label="From date" value="@configFromDate" />
+            <span class="dash-filter-sep">to</span>
+            <input type="date" class="dash-input" id="toDateFilter" aria-label="To date" value="@configToDate" />
+            <button type="button" class="dash-btn" id="applyFilterBtn">
+                <i class="bi bi-filter"></i> Apply
+            </button>
+        </div>
+    </div> *@
+    <div class="dash-head">
+        <div>
+            <h1 class="dash-title">Sales Overview</h1>
+            <p class="dash-sub">
+                Welcome back, here's what's happening across your restaurant today.
+            </p>
+        </div>
+
+        <div class="dash-filters">
+
+            <!-- From Date - English -->
+            <div>
+                <input type="text"
+                       class="dash-input"
+                       id="fromDateFilter"
+                       name="fromDate"
+                       aria-label="From date"
+                       data-date-sync="FromDate"
+                       data-date-role="english"
+                       value="@configFromDate"
+                       placeholder="YYYY-MM-DD"
+                       autocomplete="off" />
+            </div>
+
+            <!-- From Date - Nepali -->
+            <div>
+                <input type="text"
+                       class="dash-input"
+                       id="fromDateNpFilter"
+                       aria-label="From date Nepali"
+                       data-date-sync="FromDate"
+                       data-date-role="nepali"
+                       placeholder="YYYY-MM-DD"
+                       autocomplete="off" />
+            </div>
+
+
+            <span class="dash-filter-sep">to</span>
+
+            <!-- To Date - English -->
+            <div>
+                <input type="text"
+                       class="dash-input"
+                       id="toDateFilter"
+                       name="toDate"
+                       aria-label="To date"
+                       data-date-sync="ToDate"
+                       data-date-role="english"
+                       value="@configToDate"
+                       placeholder="YYYY-MM-DD"
+                       autocomplete="off" />
+            </div>
+
+          
+
+            <!-- To Date - Nepali -->
+            <div>
+                <input type="text"
+                       class="dash-input"
+                       id="toDateNpFilter"
+                       aria-label="To date Nepali"
+                       data-date-sync="ToDate"
+                       data-date-role="nepali"
+                       placeholder="YYYY-MM-DD"
+                       autocomplete="off" />
+            </div>
+
+            <button type="button"
+                    class="dash-btn"
+                    id="applyFilterBtn">
+                <i class="bi bi-filter"></i> Apply
+            </button>
+
+        </div>
+    </div>
+
+    <div class="stat-grid" id="statGrid">
+        <div class="stat-card" data-stat="sales">
+            <div class="stat-icon stat-icon--sales"><i class="bi bi-cash-coin"></i></div>
+            <div class="stat-body">
+                <span class="stat-label">Sales</span>
+                <span class="stat-value" id="statSalesValue">—</span>
+                <span class="stat-trend muted" id="statSalesTrend"></span>
+            </div>
+        </div>
+
+        <div class="stat-card" data-stat="orders">
+            <div class="stat-icon stat-icon--orders"><i class="bi bi-bag-check"></i></div>
+            <div class="stat-body">
+                <span class="stat-label">Orders</span>
+                <span class="stat-value" id="statOrdersValue">—</span>
+                <span class="stat-trend muted" id="statOrdersTrend"></span>
+            </div>
+        </div>
+
+        <div class="stat-card" data-stat="cashTotal">
+            <div class="stat-icon stat-icon--cash"><i class="bi bi-wallet2"></i></div>
+            <div class="stat-body">
+                <span class="stat-label">Cash</span>
+                <span class="stat-value" id="statCashTotalValue">—</span>
+                <span class="stat-trend muted" id="statTotalCashSub"></span>
+            </div>
+        </div>
+
+        <div class="stat-card" data-stat="creditTotal">
+            <div class="stat-icon stat-icon--credit"><i class="bi bi-wallet2"></i></div>
+            <div class="stat-body">
+                <span class="stat-label">Credit</span>
+                <span class="stat-value" id="statCreditTotalValue">—</span>
+                <span class="stat-trend muted" id="statTotalCreditSub"></span>
+            </div>
+        </div>
+
+        <div class="stat-card" data-stat="member">
+            <div class="stat-icon stat-icon--memeber"><i class="bi bi-receipt"></i></div>
+            <div class="stat-body">
+                <span class="stat-label">Member</span>
+                <span class="stat-value" id="statMemberValue">—</span>
+            </div>
+        </div>
+
+        <div class="stat-card" data-stat="runningTablesCount">
+            <div class="stat-icon stat-icon--tables"><i class="bi bi-table"></i></div>
+            <div class="stat-body">
+                <span class="stat-label">Running Tables</span>
+                <span class="stat-value" id="statRunningTablesCountValue">—</span>
+            </div>
+        </div>
+
+        <div class="stat-card" data-stat="runningTablesAmount">
+            <div class="stat-icon stat-icon--tables"><i class="bi bi-cash-stack"></i></div>
+            <div class="stat-body">
+                <span class="stat-label">Running Tables Amount</span>
+                <span class="stat-value" id="statRunningTablesAmountValue">—</span>
+            </div>
+        </div>
+
+        <div class="stat-card" data-stat="runningTablesPax">
+            <div class="stat-icon stat-icon--tables"><i class="bi bi-people"></i></div>
+            <div class="stat-body">
+                <span class="stat-label">Running Tables Pax</span>
+                <span class="stat-value" id="statRunningTablesPaxValue">—</span>
+            </div>
+        </div>
+
+        <div class="stat-card" data-stat="openTablesCount">
+            <div class="stat-icon stat-icon--tables"><i class="bi bi-door-open"></i></div>
+            <div class="stat-body">
+                <span class="stat-label">Open Tables</span>
+                <span class="stat-value" id="statOpenTablesCountValue">—</span>
+            </div>
+        </div>
+
+        <div class="stat-card" data-stat="servedItemsCount">
+            <div class="stat-icon stat-icon--items"><i class="bi bi-check2-circle"></i></div>
+            <div class="stat-body">
+                <span class="stat-label">Served Items</span>
+                <span class="stat-value" id="statServedItemsCountValue">—</span>
+            </div>
+        </div>
+
+        <div class="stat-card" data-stat="cancelledItemsCount">
+            <div class="stat-icon stat-icon--items"><i class="bi bi-x-circle"></i></div>
+            <div class="stat-body">
+                <span class="stat-label">Cancelled Items</span>
+                <span class="stat-value" id="statCancelledItemsCountValue">—</span>
+            </div>
+        </div>
+
+        <div class="stat-card" data-stat="complimentaryItemsCount">
+            <div class="stat-icon stat-icon--items"><i class="bi bi-gift"></i></div>
+            <div class="stat-body">
+                <span class="stat-label">Complimentary Items</span>
+                <span class="stat-value" id="statComplimentaryItemsCountValue">—</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel-grid panel-grid--2">
+        <div class="panel">
+            <div class="panel-head">
+                <h2 class="panel-title">Monthly Sales Trend</h2>
+                <span class="panel-badge" id="trendYearBadge"></span>
+            </div>
+            <div class="chart-wrap"><canvas id="salesTrendChart"></canvas></div>
+        </div>
+        <div class="panel">
+            <div class="panel-head">
+                <h2 class="panel-title">No. of Orders by Month</h2>
+                <span class="panel-badge" id="ordersYearBadge"></span>
+            </div>
+            <div class="chart-wrap"><canvas id="ordersByMonthChart"></canvas></div>
+        </div>
+    </div>
+
+    <div class="panel-grid panel-grid--3">
+        <div class="panel">
+            <div class="panel-head"><h2 class="panel-title">Top Selling Items</h2></div>
+            <ul class="rank-list" id="topItemsList">
+                <li class="rank-empty">Loading…</li>
+            </ul>
+        </div>
+
+        <div class="panel">
+            <div class="panel-head"><h2 class="panel-title">Sales by Payment Method</h2></div>
+            <div class="chart-wrap chart-wrap--donut"><canvas id="paymentMethodChart"></canvas></div>
+            <ul class="legend" id="paymentLegend"></ul>
+        </div>
+
+        <div class="panel">
+            <div class="panel-head"><h2 class="panel-title">Sales by Category</h2></div>
+            <ul class="rank-list" id="categoryList">
+                <li class="rank-empty">Loading…</li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/common/site-helper.js"></script>
+    <script src="~/js/common/ajax-helper.js"></script>
+    <script>
+        (function () {
+        const userData = @Html.Raw(ViewBag.UserData);
+        localStorage.setItem('userData', JSON.stringify(userData));
+
+        const systemSetting = @Html.Raw(ViewBag.SystemSetting);
+        localStorage.setItem('systemSetting', JSON.stringify(systemSetting));
+
+        window.dashboardConfig = @Html.Raw(ViewBag.DashboardConfig);
+        })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="~/js/dashboard/dashboard.js"></script>
+
+    @if (TempData["FiscalYearRolloverApplied"] != null)
+    {
+        <script>
+            $(function () {
+            toastr.success(
+            'Fiscal Year rolled over from @TempData["OldFiscalYear"] to @TempData["NewFiscalYear"]. Sequence numbers reset to 0.',
+            'New Fiscal Year'
+            );
+            });
+        </script>
+    }
+
+    
+    <script>
+        $(function () {
+        NepaliDateSync.init();
+
+        });
+    </script>
+
+}

@@ -1,0 +1,418 @@
+@model DailySalesReportFilter
+
+<div class="report-page">
+
+    <div class="report-card">
+
+        <div class="report-header">
+
+            <div>
+
+                <div class="title">
+                    <i class="fa-solid fa-chart-column"></i>
+                    Daily Sales Report
+                </div>
+
+                <div class="subtitle">
+                    Daily Sales Summary (DSR)
+                </div>
+
+            </div>
+
+        </div>
+
+        <form method="get" asp-action="DailySalesReport">
+
+            <div class="filter-row">
+
+                <div>
+                    <label>From Date (English)</label><br />
+                    <input asp-for="ReportDate"
+                           type="text"
+                           id="FromDateEn"
+                           name="fromDate"
+                           class="form-control"
+                           data-date-sync="FromDate"
+                           data-date-role="english"
+                           value="@Model.ReportDate.ToString("yyyy-MM-dd")"
+                           placeholder="YYYY-MM-DD"
+                           autocomplete="off" />
+                </div>
+
+                <div>
+                    <label>From Date (Nepali)</label><br />
+                    <input type="text"
+                           id="FromDateNp"
+                           class="form-control"
+                           data-date-sync="FromDate"
+                           data-date-role="nepali"
+                           placeholder="YYYY-MM-DD"
+                           autocomplete="off" />
+                </div>
+
+               
+
+                <div>
+
+                    <label>Outlet</label>
+                    <br />
+
+                    <select asp-items="@ViewBag.Outlets" value="@Model.OutletId" asp-for="@Model.OutletId"></select>
+
+
+                </div>
+                <div>
+
+                    <label>User</label>
+                    <br />
+
+                    <select asp-items="@ViewBag.Members" value="@Model.StaffId" asp-for="@Model.StaffId"></select>
+
+                </div>
+
+                <div style="padding-top:24px">
+
+                    <button class="btn-search">
+                        Search
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+        <div class="d-flex gap-2">
+            <button id="DailySalesExcel" class="btn btn-success rounded-pill px-4">
+                <i class="fa-solid fa-file-excel me-2"></i>Excel
+            </button>
+
+            <button id="DailySalesPdf" class="btn btn-danger rounded-pill px-4">
+                <i class="fa-solid fa-file-pdf me-2"></i>PDF
+            </button>
+        </div>
+
+
+        @{
+
+            var summary = Model.DailySalesReport.salesStatusAmountInfo.FirstOrDefault();
+
+        }
+
+        @if (summary != null)
+        {
+
+            <div class="summary-row">
+
+                <div class="summary-chip">
+                    Total Sales<br />
+                    <b>Rs @summary.TotalSales.ToString("0.00")</b>
+                </div>
+
+                <div class="summary-chip">
+                    Complimentary<br />
+                    <b>Rs @summary.Complimentary.ToString("0.00")</b>
+                </div>
+
+                <div class="summary-chip">
+                    Cancelled<br />
+                    <b>Rs @summary.Cancelled.ToString("0.00")</b>
+                </div>
+
+                <div class="summary-chip">
+                    Returned<br />
+                    <b>Rs @summary.Returned.ToString("0.00")</b>
+                </div>
+
+            </div>
+
+        }
+
+        <!-- Payment Summary -->
+
+        <div class="section-title">
+            Payment Summary
+        </div>
+
+        <div style="overflow-x:auto">
+
+            <table class="table sales-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Payment Mode</th>
+                        <th class="num">Bills</th>
+                        <th class="num">Amount</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @if (Model.DailySalesReport.salesPaymentInfos.Any())
+                    {
+
+                        foreach (var item in Model.DailySalesReport.salesPaymentInfos)
+                        {
+
+                            <tr>
+
+                                <td>@item.PaymentName</td>
+
+                                <td class="num">
+                                    @item.Bills
+                                </td>
+
+                                <td class="num">
+                                    Rs @item.Amount.ToString("0.00")
+                                </td>
+
+                            </tr>
+
+                        }
+
+                    }
+                    else
+                    {
+
+                        <tr>
+
+                            <td colspan="3" class="text-center">
+                                No records found
+                            </td>
+
+                        </tr>
+
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Sales Summary -->
+
+        <div class="section-title">
+
+            Sales Summary
+
+        </div>
+
+        <div style="overflow-x:auto">
+
+            <table class="table sales-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Date</th>
+                        <th class="num">Total Sales</th>
+                        <th class="num">Cancelled</th>
+                        <th class="num">Complimentary</th>
+                        <th class="num">Returned</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @foreach (var item in Model.DailySalesReport.salesStatusAmountInfo)
+                    {
+
+                        <tr>
+
+                            <td>@item.ReportDate</td>
+
+                            <td class="num">
+                                Rs @item.TotalSales.ToString("0.00")
+                            </td>
+
+                            <td class="num">
+                                Rs @item.Cancelled.ToString("0.00")
+                            </td>
+
+                            <td class="num">
+                                Rs @item.Complimentary.ToString("0.00")
+                            </td>
+
+                            <td class="num">
+                                Rs @item.Returned.ToString("0.00")
+                            </td>
+
+                        </tr>
+
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Order Type -->
+
+        <div class="section-title">
+
+            Order Type Summary
+
+        </div>
+
+        <div style="overflow-x:auto">
+
+            <table class="table sales-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Order Type</th>
+                        <th class="num">Orders</th>
+                        <th class="num">Amount</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @if (Model.DailySalesReport.salesOrderTypeAmountInfo.Any())
+                    {
+
+                        foreach (var item in Model.DailySalesReport.salesOrderTypeAmountInfo)
+                        {
+
+                            <tr>
+
+                                <td>@item.OrderType</td>
+
+                                <td class="num">
+                                    @item.Orders
+                                </td>
+
+                                <td class="num">
+                                    Rs @item.Amount.ToString("0.00")
+                                </td>
+
+                            </tr>
+
+                        }
+
+                    }
+                    else
+                    {
+
+                        <tr>
+
+                            <td colspan="3" class="text-center">
+
+                                No records found
+
+                            </td>
+
+                        </tr>
+
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- Token Type -->
+
+        <div class="section-title">
+
+            Token Type Summary
+
+        </div>
+
+        <div style="overflow-x:auto">
+
+            <table class="table sales-table" id="dailySalesReportTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Token Type</th>
+                        <th class="num">Total Items</th>
+                        <th class="num">Total Quantity</th>
+                        <th class="num">Total Amount</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    @if (Model.DailySalesReport.salesTokenTypeAmountInfo.Any())
+                    {
+
+                        foreach (var item in Model.DailySalesReport.salesTokenTypeAmountInfo)
+                        {
+
+                            <tr>
+
+                                <td>@item.TokenType</td>
+
+                                <td class="num">
+                                    @item.TotalItems
+                                </td>
+
+                                <td class="num">
+                                    @item.TotalQuantity
+                                </td>
+
+                                <td class="num">
+                                    Rs @item.TotalAmount.ToString("0.00")
+                                </td>
+
+                            </tr>
+
+                        }
+
+                    }
+                    else
+                    {
+
+                        <tr>
+
+                            <td colspan="3" class="text-center">
+
+                                No records found
+
+                            </td>
+
+                        </tr>
+
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+@section Scripts {
+
+    <script>
+        $(function () {
+            ReportExport.init({
+                reportKey: 'DailySales',
+                route: '/Daily-Sales-Report'
+            });
+            NepaliDateSync.init();
+
+        });
+    </script>
+}

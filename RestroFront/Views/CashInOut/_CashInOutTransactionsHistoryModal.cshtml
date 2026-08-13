@@ -1,0 +1,135 @@
+@* NOTE: shows all Cash In/Out entries recorded against the same counterparty (Supplier or Customer)
+   so the user can trace that counterparty's running cash balance - analogous to the Supplier
+   payable/advance history modal. Assumes an endpoint:
+   GetCashInOutHistory?SourceMode=&SourceId= returning
+   { cashInOutHistoryDto: [...], currentRunningBalance: decimal } *@
+
+<style>
+
+    .cashinout-modal-header {
+        background: #003566;
+        color: white;
+        border: none;
+        padding: 18px 24px;
+    }
+
+    .cashinout-modal-footer {
+        border-top: 1px solid #ddd;
+        background: white;
+        padding: 12px 25px;
+    }
+
+    .btn-add {
+        background: #003566;
+        color: white;
+        border: none;
+        padding: 10px 28px;
+        border-radius: 4px;
+        box-shadow: 0 3px 8px rgba(0,0,0,.18);
+    }
+
+</style>
+
+<div class="modal fade"
+     id="CashInOutTransactionsHistoryModal"
+     tabindex="-1"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+
+        <div class="modal-content cashinout-modal">
+
+            <!-- HEADER -->
+
+            <div class="modal-header cashinout-modal-header">
+
+                <div class="d-flex align-items-center">
+
+                    <i class="fa-solid fa-money-bill-wave me-3"></i>
+
+                    <h4 class="mb-0">
+                        Cash In / Out History
+                    </h4>
+
+                </div>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <!-- BODY -->
+
+            <div class="modal-body">
+
+                <!-- Header -->
+                <div class="border rounded p-3 mb-3">
+
+                    <div class="fw-bold fs-5" id="lblCashInOutSourceName">
+                    </div>
+
+                    <div class="border rounded p-3">
+
+                        <div class="text-muted small">
+                            Running Balance
+                        </div>
+
+                        <div class="fs-3 fw-bold" id="lblCashInOutRunningBalance">
+                            Rs 0
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Transaction Table -->
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover align-middle">
+
+                        <thead class="table-light">
+
+                            <tr>
+
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Payment / Received</th>
+                                <th class="text-end">Amount</th>
+                                <th class="text-end">Balance</th>
+                                <th>Description</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="tblCashInOutHistoryBody">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+
+            <div class="modal-footer cashinout-modal-footer">
+
+                <button type="button"
+                        class="btn-add"
+                        data-bs-dismiss="modal">
+
+                    Close
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

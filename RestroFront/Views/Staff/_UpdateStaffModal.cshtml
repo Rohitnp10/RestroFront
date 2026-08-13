@@ -1,0 +1,181 @@
+﻿@model StaffDto
+
+<form id="UpdateStaffForm" enctype="multipart/form-data">
+
+    <div class="modal fade"
+         id="updateStaffModal"
+         tabindex="-1"
+         aria-hidden="true">
+
+        @Html.AntiForgeryToken()
+
+        <input id="upd_StaffId" asp-for="StaffId" type="hidden" />
+        <input id="upd_IdentityUserId" asp-for="IdentityUserId" type="hidden" />
+
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+
+            <div class="modal-content staff-modal">
+
+                <div class="modal-header staff-modal-header">
+
+                    <div class="d-flex align-items-center">
+                        <i class="fa-solid fa-users me-3"></i>
+                        <h4 class="mb-0">Update Staff</h4>
+                    </div>
+
+                    <button type="button"
+                            class="btn-close btn-close-white"
+                            data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body staff-modal-body">
+                    <div class="row g-4">
+
+                        <div class="col-md-4">
+                            <input id="upd_StaffCode" asp-for="StaffCode"
+                                   class="form-control customer-input"
+                                   placeholder="Staff Code">
+                        </div>
+
+                        <div class="col-md-4">
+                            <input id="upd_FirstName" asp-for="FirstName"
+                                   class="form-control customer-input"
+                                   placeholder="First Name *">
+                        </div>
+
+                        <div class="col-md-4">
+                            <input id="upd_MiddleName" asp-for="MiddleName"
+                                   class="form-control customer-input"
+                                   placeholder="Middle Name">
+                        </div>
+
+                    </div>
+
+                    <div class="row g-4 mt-1">
+
+                        <div class="col-md-4">
+                            <input id="upd_LastName" asp-for="LastName"
+                                   class="form-control customer-input"
+                                   placeholder="Last Name *">
+                        </div>
+
+                        <div class="col-md-4">
+                            <input id="upd_ContactNumber" asp-for="ContactNumber"
+                                   class="form-control customer-input"
+                                   placeholder="Contact Number">
+                        </div>
+
+                        <div class="col-md-4">
+                            <input id="upd_AlternateContactNumber" asp-for="AlternateContactNumber"
+                                   class="form-control customer-input"
+                                   placeholder="Alternate Contact">
+                        </div>
+
+                    </div>
+
+                    <div class="row g-4 mt-1">
+
+                        <div class="col-md-6">
+                            <input id="upd_EmailAddress" asp-for="EmailAddress"
+                                   class="form-control customer-input"
+                                   placeholder="Email Address">
+                        </div>
+
+                        <div class="col-md-6">
+                            <select asp-for="Designation" id="upd_Designation" class="form-select"></select>
+                        </div>
+
+                    </div>
+
+                    <div class="row g-4 mt-1">
+
+                        <div class="col-md-6">
+                            <input id="upd_DateOfBirth" asp-for="DateOfBirth"
+                                   type="date"
+                                   class="form-control customer-input">
+                        </div>
+
+                        <div class="col-md-6">
+                            <input id="upd_JoiningDate" asp-for="JoiningDate"
+                                   type="date"
+                                   class="form-control customer-input">
+                        </div>
+
+                    </div>
+
+                    <div class="row g-4 mt-1">
+
+                        <div class="col-md-6">
+                            <input id="upd_Salary" asp-for="Salary"
+                                   type="number"
+                                   step="0.01"
+                                   class="form-control customer-input"
+                                   placeholder="Salary">
+                        </div>
+
+                        <div class="col-md-6">
+                            <input id="upd_Address" asp-for="Address"
+                                   class="form-control customer-input"
+                                   placeholder="Address">
+                        </div>
+
+                    </div>
+
+                    <div class="row g-4 mt-1">
+
+                        <div class="col-md-6">
+                            <input id="upd_EmergencyContactName" asp-for="EmergencyContactName"
+                                   class="form-control customer-input"
+                                   placeholder="Emergency Contact Name">
+                        </div>
+
+                        <div class="col-md-6">
+                            <input id="upd_EmergencyContactNumber" asp-for="EmergencyContactNumber"
+                                   class="form-control customer-input"
+                                   placeholder="Emergency Contact Number">
+                        </div>
+
+                    </div>
+
+                    <div class="mt-4">
+
+                        <div class="form-check">
+
+                            <input id="upd_IsActive" asp-for="IsActive"
+                                   class="form-check-input">
+
+                            <label asp-for="IsActive"
+                                   class="form-check-label">
+                                Active Staff
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer staff-modal-footer">
+
+                    <button type="button"
+                            class="btn-clear">
+                        CLEAR
+                    </button>
+
+                    <button type="button"
+                            id="btnStaffUpdate"
+                            class="btn-add">
+                        UPDATE
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</form>

@@ -1,0 +1,198 @@
+﻿@inject ISystemMenuService SystemMenuService
+@inject ISystemSubMenuService SystemSubMenuService
+
+@{
+    var menus =  await SystemMenuService.GetAllAsync();
+    var submenus = await SystemSubMenuService.GetAllAsync();
+
+    var currentPath = ViewContext.HttpContext.Request.Path.Value ?? "";
+    var currentMenuId = ViewContext.HttpContext.Request.Query["SystemMenuId"].ToString();
+
+    // Map a menu label to a Bootstrap Icon.
+    Func<string, string> menuIcon = value =>
+    {
+        var v = (value ?? "").ToLowerInvariant();
+        if (v.Contains("dashboard")) return "bi-speedometer2";
+        if (v.Contains("pos")) return "bi-basket3";
+        if (v.Contains("create")) return "bi-cart-plus";
+        if (v.Contains("takeorder") || v.Contains("take order")) return "bi-receipt";
+        if (v.Contains("order")) return "bi-bag";
+        if (v.Contains("report")) return "bi-graph-up-arrow";
+        if (v.Contains("setup") || v.Contains("setting")) return "bi-gear";
+        if (v.Contains("credit")) return "bi-credit-card-2-front";
+        if (v.Contains("inventory") || v.Contains("stock")) return "bi-box-seam";
+        if (v.Contains("expense")) return "bi-cash-stack";
+        if (v.Contains("staff") || v.Contains("user")) return "bi-people";
+        if (v.Contains("bill")) return "bi-receipt-cutoff";
+        if (v.Contains("debtor") || v.Contains("receivable")) return "bi-wallet2";
+        if (v.Contains("menu")) return "bi-card-list";
+        return "bi-dot";
+    };
+}
+
+<nav class="sidebar-nav">
+
+    @if (menus != null && menus.Items.Any())
+    {
+        foreach (var menu in menus.Items)
+        {
+            var childMenus =  submenus.Items.Where(x => x.SystemMenuId == menu.SystemMenuId);
+            var icon = menuIcon(menu.Value);
+
+            if (childMenus is not null && childMenus.Any())
+            {
+                var isActive = currentPath.Equals("/SystemSubMenu/SubMenusList", StringComparison.OrdinalIgnoreCase)
+                    && currentMenuId == menu.SystemMenuId.ToString();
+
+                <a asp-controller="SystemSubMenu"
+                   asp-action="SubMenusList"
+                   asp-route-SystemMenuId="@menu.SystemMenuId"
+                   class="sidebar-link@(isActive ? " active" : "")"
+                   title="@menu.Value">
+                    <i class="bi @icon"></i>
+                    <span class="label">@menu.Value</span>
+                    <i class="bi bi-chevron-right caret"></i>
+                </a>
+            }
+            else
+            {
+                var href = "/" + menu.Value;
+                var isActive = currentPath.Equals(href, StringComparison.OrdinalIgnoreCase)
+                    || currentPath.StartsWith(href + "/", StringComparison.OrdinalIgnoreCase);
+
+                <a href="@href"
+                   class="sidebar-link@(isActive ? " active" : "")"
+                   title="@menu.Value">
+                    <i class="bi @icon"></i>
+                    <span class="label">@menu.Value</span>
+                </a>
+            }
+        }
+    }
+
+</nav>
+
+<style>
+    .sidebar-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 16px 12px;
+    }
+
+    .sidebar-link {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 14px;
+        border-radius: 10px;
+        color: var(--text-muted);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: .95rem;
+        white-space: nowrap;
+        overflow: hidden;
+        transition: background .15s ease, color .15s ease;
+    }
+
+    .sidebar-link i.bi:first-child {
+        font-size: 1.2rem;
+        min-width: 24px;
+        text-align: center;
+        flex-shrink: 0;
+    }
+
+    .sidebar-link .label { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; }
+
+    .sidebar-link .caret { font-size: .8rem; opacity: .5; }
+
+    .sidebar-link:hover {
+        background: var(--surface-2);
+        color: var(--text);
+    }
+
+    .sidebar-link.active {
+        background: var(--primary-soft);
+        color: var(--primary);
+        font-weight: 600;
+        box-shadow: inset 3px 0 0 var(--primary);
+    }
+    .sidebar-link.active i.bi:first-child { color: var(--primary); }
+
+    /* Collapsed rail: show icons only, center them */
+    body.sidebar-collapsed #sidebar .sidebar-nav { padding: 16px 10px; }
+    body.sidebar-collapsed #sidebar .sidebar-link {
+        justify-content: center;
+        padding: 12px 0;
+        gap: 0;
+    }
+    body.sidebar-collapsed #sidebar .sidebar-link .label,
+    body.sidebar-collapsed #sidebar .sidebar-link .caret { display: none; }
+</style>
+
+
+@* 
+@inject ISystemMenuService SystemMenuService
+@inject ISystemSubMenuService SystemSubMenuService
+
+@{
+    var menus = await SystemMenuService.GetAllAsync();
+    var submenus = await SystemSubMenuService.GetAllAsync();
+
+    var submenuLookup = submenus.Items
+        .GroupBy(x => x.SystemMenuId)
+        .ToDictionary(x => x.Key, x => x.ToList());
+}
+
+<div class="list-group">
+
+    @foreach (var menu in menus.Items)
+    {
+        var hasChildren = submenuLookup.ContainsKey(menu.SystemMenuId);
+        var collapseId = $"menu_{menu.SystemMenuId}";
+
+        if (hasChildren)
+        {
+            <!-- PARENT -->
+            <button type="button"
+                    class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#@collapseId"
+                    aria-expanded="false"
+                    aria-controls="@collapseId">
+
+                <span>@menu.Value</span>
+                <span>▾</span>
+
+            </button>
+
+            <!-- CHILDREN -->
+            <div class="collapse ps-3"
+                 id="@collapseId">
+
+                @foreach (var sub in submenuLookup[menu.SystemMenuId])
+                {
+                    <a asp-controller="@sub.RouteUrl"
+                       asp-action="Index"
+                       class="list-group-item list-group-item-action border-0">
+
+                        @sub.Description
+                    </a>
+                }
+
+            </div>
+        }
+        else
+        {
+            <!-- SINGLE MENU -->
+            <a asp-controller="@menu.Key"
+               asp-action="Index"
+               class="list-group-item list-group-item-action">
+
+                @menu.Value
+            </a>
+        }
+    }
+
+</div>
+ *@

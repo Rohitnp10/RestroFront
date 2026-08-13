@@ -1,0 +1,78 @@
+@model ItemSaleSummaryReportViewModel
+@{ Layout = null; }
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; color:#1f2937; margin:0; padding:0; }
+    .report-header { background: linear-gradient(135deg, #0f3d3e 0%, #1a5c5e 100%); color:#fff; padding:18px 24px; margin-bottom:16px; border-radius:6px; }
+    .report-header h1 { margin:0; font-size:20px; font-weight:700; letter-spacing:.3px; }
+    .report-header .meta { margin-top:8px; font-size:11px; opacity:.9; display:flex; justify-content:space-between; }
+    table { width:100%; border-collapse:collapse; margin-top:8px; }
+    thead th { background:#0f3d3e; color:#fff; padding:6px 8px; text-align:left; font-size:10.5px; text-transform:uppercase; letter-spacing:.3px; }
+    tbody td { padding:6px 8px; border-bottom:1px solid #e5e7eb; font-size:10.5px; }
+    tbody tr:nth-child(even) { background:#f8fafa; }
+    .text-end { text-align:right; }
+    .text-center { text-align:center; }
+    .totals-row td { font-weight:700; background:#eef6f6; border-top:2px solid #0f3d3e; }
+    .footer-note { margin-top:14px; font-size:9.5px; color:#6b7280; text-align:right; }
+    .empty-state { text-align:center; padding:30px; color:#9ca3af; font-style:italic; }
+</style>
+</head>
+<body>
+    <div class="report-header">
+        <h1>Item Sale Summary Report</h1>
+        <div class="meta">
+            <span>@Model.FromDate.ToString("dd MMM yyyy") &ndash; @Model.ToDate.ToString("dd MMM yyyy")</span>
+            <span>
+                Branch: @Model.BranchId
+                @(Model.OutletId.HasValue ? $" | Outlet: {Model.OutletId}" : "")
+                @(Model.MenuHeaderId.HasValue ? $" | Category: {Model.MenuHeaderId}" : "")
+            </span>
+        </div>
+    </div>
+
+    @if (Model.Reports != null && Model.Reports.Any())
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th>Item Name</th>
+                    <th>Category</th>
+                    <th class="text-end">Qty Sold</th>
+                    <th class="text-end">Revenue</th>
+                    <th class="text-end">Avg Rate</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model.Reports.OrderByDescending(x => x.Revenue))
+                {
+                    <tr>
+                        <td>@row.ItemName</td>
+                        <td>@row.Category</td>
+                        <td class="text-end">@row.QtySold</td>
+                        <td class="text-end">@row.Revenue.ToString("N2")</td>
+                        <td class="text-end">@row.AverageRate.ToString("N2")</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr class="totals-row">
+                    <td colspan="2">Total (@Model.Reports.Count items)</td>
+                    <td class="text-end">@Model.Reports.Sum(x => x.QtySold)</td>
+                    <td class="text-end">@Model.Reports.Sum(x => x.Revenue).ToString("N2")</td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+    }
+    else
+    {
+        <div class="empty-state">No records found for the selected filters.</div>
+    }
+
+    <div class="footer-note">Generated on @DateTime.Now.ToString("dd MMM yyyy, hh:mm tt")</div>
+</body>
+</html>

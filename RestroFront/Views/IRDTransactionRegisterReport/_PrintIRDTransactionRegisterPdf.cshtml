@@ -1,0 +1,123 @@
+@model IRDTransactionRegisterFilter
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10px; color:#1f2937; margin:0; padding:0; }
+    .report-header { background: linear-gradient(135deg, #0f3d3e 0%, #1a5c5e 100%); color:#fff; padding:18px 24px; margin-bottom:16px; border-radius:6px; }
+    .report-header h1 { margin:0; font-size:20px; font-weight:700; letter-spacing:.3px; }
+    .report-header .meta { margin-top:8px; font-size:11px; opacity:.9; display:flex; justify-content:space-between; }
+    table { width:100%; border-collapse:collapse; margin-top:8px; }
+    thead th { background:#0f3d3e; color:#fff; padding:6px 5px; text-align:left; font-size:8.8px; text-transform:uppercase; letter-spacing:.2px; }
+    tbody td { padding:5px; border-bottom:1px solid #e5e7eb; font-size:9.2px; }
+    tbody tr:nth-child(even) { background:#f8fafa; }
+    .text-end { text-align:right; }
+    .text-center { text-align:center; }
+    .badge { display:inline-block; padding:2px 7px; border-radius:10px; font-size:8.4px; font-weight:600; }
+    .badge-success { background:#d1fae5; color:#065f46; }
+    .badge-danger { background:#fee2e2; color:#991b1b; }
+    .badge-muted { background:#e5e7eb; color:#4b5563; }
+    .totals-row td { font-weight:700; background:#eef6f6; border-top:2px solid #0f3d3e; }
+    .footer-note { margin-top:14px; font-size:9.5px; color:#6b7280; text-align:right; }
+    .empty-state { text-align:center; padding:30px; color:#9ca3af; font-style:italic; }
+</style>
+</head>
+<body>
+    <div class="report-header">
+        <h1>IRD Transaction Register Report</h1>
+        <div class="meta">
+            <span>@Model.FromDate.ToString("dd MMM yyyy") &ndash; @Model.ToDate.ToString("dd MMM yyyy")</span>
+            <span>
+                Branch: @Model.BranchId
+                @(!string.IsNullOrEmpty(Model.FiscalYear) ? $" | FY: {Model.FiscalYear}" : "")
+            </span>
+        </div>
+    </div>
+
+    @if (Model.Reports != null && Model.Reports.Any())
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th>FY</th>
+                    <th>Bill No</th>
+                    <th>Bill Date</th>
+                    <th>Customer</th>
+                    <th>PAN</th>
+                    <th class="text-end">Amount</th>
+                    <th class="text-end">Discount</th>
+                    <th class="text-end">Taxable</th>
+                    <th class="text-end">Tax</th>
+                    <th class="text-end">Total</th>
+                    <th class="text-center">IRD</th>
+                    <th class="text-center">Printed</th>
+                    <th class="text-center">Active</th>
+                    <th>Payment</th>
+                    <th class="text-end">VAT Refund</th>
+                    <th>Transaction Id</th>
+                    <th>Entered By</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model.Reports)
+                {
+                    <tr>
+                        <td>@(row.Fiscal_Year ?? "-")</td>
+                        <td>@row.Bill_no</td>
+                        <td>@row.Bill_Date.ToString("dd MMM yyyy")</td>
+                        <td>@(row.Customer_name ?? "-")</td>
+                        <td>@(row.Customer_Pan ?? "-")</td>
+                        <td class="text-end">@row.Amount.ToString("N2")</td>
+                        <td class="text-end">@row.Discount.ToString("N2")</td>
+                        <td class="text-end">@row.Taxable_Amount.ToString("N2")</td>
+                        <td class="text-end">@row.Tax_Amount.ToString("N2")</td>
+                        <td class="text-end">@row.Total_Amount.ToString("N2")</td>
+                        <td class="text-center">
+                            @if (row.Sync_with_IRD)
+                            { <span class="badge badge-success">Synced</span> }
+                            else
+                            { <span class="badge badge-danger">Pending</span> }
+                        </td>
+                        <td class="text-center">
+                            <span class="badge @(row.Is_Bill_Printed ? "badge-success" : "badge-muted")">
+                                @(row.Is_Bill_Printed ? "Yes" : "No")
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <span class="badge @(row.Is_Bill_Active ? "badge-success" : "badge-danger")">
+                                @(row.Is_Bill_Active ? "Active" : "Void")
+                            </span>
+                        </td>
+                        <td>@row.Payment_Method</td>
+                        <td class="text-end">@(row.VAT_Refund_Amount.HasValue ? row.VAT_Refund_Amount.Value.ToString("N2") : "-")</td>
+                        <td>@(row.Transaction_Id ?? "-")</td>
+                        <td>@row.Entered_By</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr class="totals-row">
+                    <td colspan="5">Total (@Model.Reports.Count bills)</td>
+                    <td class="text-end">@Model.Reports.Sum(x => x.Amount).ToString("N2")</td>
+                    <td class="text-end">@Model.Reports.Sum(x => x.Discount).ToString("N2")</td>
+                    <td class="text-end">@Model.Reports.Sum(x => x.Taxable_Amount).ToString("N2")</td>
+                    <td class="text-end">@Model.Reports.Sum(x => x.Tax_Amount).ToString("N2")</td>
+                    <td class="text-end">@Model.Reports.Sum(x => x.Total_Amount).ToString("N2")</td>
+                    <td colspan="3"></td>
+                    <td></td>
+                    <td class="text-end">@Model.Reports.Sum(x => x.VAT_Refund_Amount ?? 0).ToString("N2")</td>
+                    <td colspan="2"></td>
+                </tr>
+            </tfoot>
+        </table>
+    }
+    else
+    {
+        <div class="empty-state">No records found for the selected filters.</div>
+    }
+
+    <div class="footer-note">Generated on @DateTime.Now.ToString("dd MMM yyyy, hh:mm tt")</div>
+</body>
+</html>

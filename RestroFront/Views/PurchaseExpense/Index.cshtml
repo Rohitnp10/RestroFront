@@ -1,0 +1,358 @@
+@model PurchaseExpenseOperationsDto
+
+@{
+    ViewData["Title"] = "Purchase Expense List";
+
+    var totalExpenses = Model.PurchaseExpenseDtos.Count();
+    var totalAmount = Model.PurchaseExpenseDtos.Sum(x => x.Amount);
+}
+
+<style>
+
+    .report-page {
+        background: var(--bg);
+        min-height: 100vh;
+        padding: 10px;
+        font-family: "Segoe UI",Arial;
+    }
+
+    .report-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+    }
+
+    .report-header {
+        background: var(--primary);
+        color: #fff;
+        padding: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .title {
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .subtitle {
+        font-size: 13px;
+    }
+
+    .btn-add-expense {
+        background: #fff;
+        color: var(--primary);
+        border: none;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 10px 20px;
+        border-radius: 6px;
+    }
+
+    .filter-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        padding: 15px;
+        border-bottom: 1px solid var(--border);
+    }
+
+        .filter-row input,
+        .filter-row select {
+            height: 38px;
+        }
+
+    .btn-search {
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        padding: 8px 20px;
+        border-radius: 5px;
+    }
+
+    .summary-row {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        padding: 15px;
+    }
+
+    .summary-chip {
+        min-width: 170px;
+        background: var(--surface-2);
+        border: 1px solid var(--primary);
+        border-radius: 6px;
+        padding: 12px;
+    }
+
+    .sales-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .sales-table th {
+            background: var(--surface-2);
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .sales-table td {
+            padding: 10px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+    .num {
+        text-align: right;
+    }
+
+    .action-icons i {
+        color: var(--primary);
+        margin-right: 12px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+</style>
+
+<div class="report-page">
+
+    <div class="report-card">
+
+        <partial name="_CreatePurchaseExpenseModal" model="@(Model.PurchaseExpenseDto ?? new PurchaseExpenseDto())" />
+        <partial name="_UpdatePurchaseExpenseModal" model="@(Model.PurchaseExpenseDto ?? new PurchaseExpenseDto())" />
+
+        <div class="report-header">
+
+            <div>
+                <div class="title">
+                    <i class="fa-solid fa-money-check-dollar"></i>
+                    Purchase Expense List
+                </div>
+                <div class="subtitle">
+                    Expenses recorded against your Purchases
+                </div>
+            </div>
+
+            <button class="btn-add-expense" data-bs-toggle="modal" data-bs-target="#addPurchaseExpenseModal">
+                <i class="fa-solid fa-plus me-2"></i>
+                ADD EXPENSE
+            </button>
+
+        </div>
+
+        <form method="get" asp-action="Index">
+
+            <div class="filter-row">
+
+                <div>
+                    <label>From Date (English)</label><br />
+                    <input asp-for="FromDate"
+                           type="text"
+                           id="FromDateEn"
+                           name="fromDate"
+                           class="form-control"
+                           data-date-sync="FromDate"
+                           data-date-role="english"
+                           value="@Model.FromDate?.ToString("yyyy-MM-dd")"
+                           placeholder="YYYY-MM-DD"
+                           autocomplete="off" />
+                </div>
+
+                <div>
+                    <label>From Date (Nepali)</label><br />
+                    <input type="text"
+                           id="FromDateNp"
+                           class="form-control"
+                           data-date-sync="FromDate"
+                           data-date-role="nepali"
+                           placeholder="YYYY-MM-DD"
+                           autocomplete="off" />
+                </div>
+
+                <div>
+                    <label>To Date (English)</label><br />
+                    <input asp-for="ToDate"
+                           type="text"
+                           id="ToDateEn"
+                           name="toDate"
+                           class="form-control"
+                           data-date-sync="ToDate"
+                           data-date-role="english"
+                           value="@Model.ToDate?.ToString("yyyy-MM-dd")"
+                           placeholder="YYYY-MM-DD"
+                           autocomplete="off" />
+                </div>
+
+                <div>
+                    <label>To Date (Nepali)</label><br />
+                    <input type="text"
+                           id="ToDateNp"
+                           class="form-control"
+                           data-date-sync="ToDate"
+                           data-date-role="nepali"
+                           placeholder="YYYY-MM-DD"
+                           autocomplete="off" />
+                </div>
+
+                <div>
+                    <label>Supplier</label><br />
+                    <select class="form-control" name="SupplierId" asp-for="@Model.SupplierId" asp-items="@ViewBag.Suppliers">
+                    </select>
+                </div>
+
+                <div>
+                    <label>User</label><br />
+                    <select class="form-control" name="userId" asp-items="@ViewBag.Users" asp-for="@Model.UserId">
+                        <option value="">All</option>
+                    </select>
+                </div>
+
+             
+
+                <div style="padding-top:24px">
+                    <button class="btn-search">
+                        Search
+                    </button>
+                </div>
+
+            </div>
+
+        </form>
+
+        <div class="d-flex gap-2 px-3 pt-3">
+            <button id="PurchaseExpenseExcel" class="btn btn-success rounded-pill px-4">
+                <i class="fa-solid fa-file-excel me-2"></i>Excel
+            </button>
+
+            <button id="PurchaseExpensePdf" class="btn btn-danger rounded-pill px-4">
+                <i class="fa-solid fa-file-pdf me-2"></i>PDF
+            </button>
+        </div>
+
+        <div class="summary-row">
+
+            <div class="summary-chip">
+                Expenses
+                <br />
+                <b>@totalExpenses</b>
+            </div>
+
+            <div class="summary-chip">
+                Total Amount
+                <br />
+                <b>Rs @totalAmount.ToString("0.00")</b>
+            </div>
+
+        </div>
+
+        <div style="overflow:auto">
+
+            <div class="filter-row" style="padding: 0 15px 15px;">
+                <input type="text"
+                       class="form-control"
+                       placeholder="Search..."
+                       data-role="table-search"
+                       data-search-target="#purchaseExpenseListTable"
+                       style="max-width:250px;" />
+            </div>
+
+            <table class="table sales-table" id="purchaseExpenseListTable">
+
+                <thead>
+                    <tr>
+                        <th>Expense Number</th>
+                        <th>Expense Date</th>
+                        <th>Purchase</th>
+                        <th class="num">Amount</th>
+                        <th>Payment Method</th>
+                        <th>Reference No.</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (Model.PurchaseExpenseDtos.Any())
+                    {
+                        foreach (var expense in Model.PurchaseExpenseDtos)
+                        {
+                            <tr>
+
+                                <td>
+                                    <i class="fa-solid fa-money-check-dollar"></i>
+                                    @expense.ExpenseNumber
+                                </td>
+
+                                <td>@expense.ExpenseDate.ToString("dd-MMM-yyyy")</td>
+
+                                <td>#@expense.PurchaseExpenseId</td>
+
+                                <td class="num">
+                                    <b>@expense.Amount.ToString("0.00")</b>
+                                </td>
+
+                                <td>@expense.PaymentMethod</td>
+
+                                <td>@expense.ReferenceNumber</td>
+
+                                <td class="action-icons">
+                                    <i class="fa-regular fa-eye" data-view-info="PurchaseExpense" data-entity-id="@expense.PurchaseExpenseId"></i>
+
+                                    <i class="fa-solid fa-pen editPurchaseExpense"
+                                       data-Purchase-expense-id="@expense.PurchaseExpenseId"
+                                       data-bs-toggle="modal"
+                                       data-bs-target="#updatePurchaseExpenseModal"></i>
+
+                                    <i class="fa-regular fa-trash-can deletepurchaseexpense"
+                                       data-purchase-expense-id="@expense.PurchaseExpenseId"
+                                       data-purchase-expense-name="@expense.PurchaseExpenseId"></i>
+                                </td>
+
+                            </tr>
+                        }
+
+                        <tr style="font-weight:bold;background:#fafafa;">
+                            <td colspan="3" class="grand-total-row">Grand Total</td>
+                            <td class="num">@totalAmount.ToString("0.00")</td>
+                            <td colspan="3"></td>
+                        </tr>
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center">No records found</td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/common/site-helper.js"></script>
+    <script src="~/js/common/ajax-helper.js"></script>
+    <script src="~/js/common/table-search.js"></script>
+    <script src="~/js/Supplier/Purchaseexpense/PurchaseExpense-get.js"></script>
+    <script src="~/js/Supplier/Purchaseexpense/PurchaseExpense-create.js"></script>
+    <script src="~/js/Supplier/Purchaseexpense/PurchaseExpense-update.js"></script>
+    <script src="~/js/supplier/purchaseexpense/purchaseexpense-delete.js"></script>
+    <script src="~/js/supplier/purchaseexpense/purchaseexpense-info-register.js"></script>
+
+    <script>
+        $(function () {
+        // TODO: confirm reportKey/route match an actual export endpoint for Purchase Expense -
+        // ReportExport.init assumes a backing controller action the same way SalesRegisterReport has.
+        ReportExport.init({ reportKey: 'PurchaseExpense', route: '/PurchaseExpense' });
+        NepaliDateSync.init();
+        });
+    </script>
+}

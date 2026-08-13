@@ -1,0 +1,151 @@
+@model RestroFront.Models.DTOs.Setup.MenuCardDtos.MenuCardResponseDto
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Segoe UI', Arial, sans-serif;
+                color: #1f2937;
+                margin: 0;
+                padding: 20px;
+            }
+
+            .header-block {
+                margin-bottom: 18px;
+            }
+
+                .header-block h2 {
+                    color: #0f3d3e;
+                    border-bottom: 2px solid #0f3d3e;
+                    padding-bottom: 6px;
+                    margin-bottom: 2px;
+                }
+
+                .header-block p {
+                    margin: 0;
+                    color: #6b7280;
+                    font-size: 11px;
+                }
+
+            .card-grid {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 12px;
+                margin-bottom: 20px;
+            }
+
+            .menu-card {
+                width: 31%;
+                border: 1px solid #e5e7eb;
+                border-radius: 8px;
+                padding: 10px 12px;
+                background: #f9fafb;
+            }
+
+                .menu-card h4 {
+                    margin: 0 0 2px;
+                    font-size: 13px;
+                    color: #111827;
+                }
+
+                .menu-card .desc {
+                    font-size: 10px;
+                    color: #6b7280;
+                    margin-bottom: 4px;
+                }
+
+                .menu-card .price {
+                    font-weight: 700;
+                    color: #0f3d3e;
+                    font-size: 12px;
+                    margin-bottom: 6px;
+                }
+
+            .sub-list {
+                margin: 4px 0;
+                padding-left: 14px;
+                font-size: 10px;
+            }
+
+            .sub-title {
+                font-size: 10px;
+                font-weight: 700;
+                color: #374151;
+                margin-top: 6px;
+            }
+
+            .tag {
+                display: inline-block;
+                background: #eef6f6;
+                color: #0f3d3e;
+                padding: 1px 6px;
+                border-radius: 10px;
+                font-size: 9px;
+                margin: 2px 3px 0 0;
+            }
+    </style>
+</head>
+<body>
+    @foreach (var header in Model.MenuHeaders)
+    {
+        <div class="header-block">
+            <h2>@header.Title</h2>
+            @if (!string.IsNullOrEmpty(header.Description))
+            {
+                <p>@header.Description</p>
+            }
+        </div>
+        <div class="card-grid">
+            @foreach (var menu in header.Menus)
+            {
+                <div class="menu-card">
+                    <h4>@menu.Name @(menu.IsPopular ? "⭐" : "")</h4>
+                    @if (!string.IsNullOrEmpty(menu.Description))
+                    {
+                        <div class="desc">@menu.Description</div>
+                    }
+                    <div class="price">@(menu.IsFree ? "Free" : $"Rs {menu.Price:N2}")</div>
+
+                    @if (menu.Variations.Any())
+                    {
+                        <div class="sub-title">Variations</div>
+                        foreach (var v in menu.Variations)
+                        {
+                            <span class="tag">@v.Name — Rs @v.Price.ToString("N0")</span>
+                        }
+                    }
+
+                    @if (menu.Addons.Any())
+                    {
+                        <div class="sub-title">Addons</div>
+                        foreach (var a in menu.Addons)
+                        {
+                            <span class="tag">@a.Name — Rs @a.Price.ToString("N0")</span>
+                        }
+                    }
+
+                    @{
+                        var toppings = menu.Variations.SelectMany(v => v.Toppings).DistinctBy(t => t.MenuToppingId).ToList();
+                    }
+                    @if (toppings.Any())
+                    {
+                        <div class="sub-title">Toppings</div>
+                        foreach (var t in toppings)
+                        {
+                            <span class="tag">@t.Name — Rs @t.Price.ToString("N0")</span>
+                        }
+                    }
+                </div>
+            }
+        </div>
+    }
+</body>
+</html>

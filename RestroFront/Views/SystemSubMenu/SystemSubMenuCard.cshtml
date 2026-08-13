@@ -1,0 +1,106 @@
+@model List<SystemSubMenuDto>
+
+@functions {
+    // Only consulted when a row has no Icon configured, so an unset
+    // row gets something meaningful instead of a generic dot.
+    private static string GuessIcon(string name)
+    {
+        var n = (name ?? string.Empty).ToLowerInvariant();
+
+        if (n.Contains("company") || n.Contains("outlet") || n.Contains("branch")) return "fa-solid fa-building";
+        if (n.Contains("staff") || n.Contains("user") || n.Contains("employee")) return "fa-solid fa-users";
+        if (n.Contains("creditor") || n.Contains("customer") || n.Contains("vendor")) return "fa-solid fa-address-book";
+        if (n.Contains("payment") || n.Contains("bill") || n.Contains("bank")) return "fa-solid fa-credit-card";
+        if (n.Contains("tax") || n.Contains("vat")) return "fa-solid fa-percent";
+        if (n.Contains("table") || n.Contains("floor")) return "fa-solid fa-chair";
+        if (n.Contains("report")) return "fa-solid fa-chart-column";
+        if (n.Contains("menu") || n.Contains("item") || n.Contains("food")) return "fa-solid fa-utensils";
+
+        return "fa-solid fa-layer-group";
+    }
+}
+
+@{
+    var heading = ViewBag.MenuName as string;
+
+    if (string.IsNullOrWhiteSpace(heading))
+    {
+        heading = "Menu";
+    }
+
+    ViewData["Title"] = heading;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/nav-tiles.css" asp-append-version="true" />
+}
+
+<div class="nav-tiles-page">
+
+    <div class="nav-tiles-head">
+        <h1 class="nav-tiles-title">@heading</h1>
+
+        @if (Model is not null && Model.Any())
+        {
+            <span class="nav-tiles-count">@Model.Count</span>
+        }
+
+        @if (ViewBag.MenuDescription is string menuDescription
+             && !string.IsNullOrWhiteSpace(menuDescription))
+        {
+            <p class="nav-tiles-sub">@menuDescription</p>
+        }
+    </div>
+
+    <div class="nav-tiles-grid">
+
+        @if (Model is not null && Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                var name = item.Name?.Trim() ?? string.Empty;
+
+                var icon = string.IsNullOrWhiteSpace(item.Icon)
+                    ? GuessIcon(name)
+                    : item.Icon;
+
+                var description = item.Description?.Trim();
+
+                // Several rows describe themselves ("Staff" / "Staff").
+                // Repeating the name under itself just looks unfinished.
+                var showDescription =
+                    !string.IsNullOrWhiteSpace(description)
+                    && !string.Equals(description, name, StringComparison.OrdinalIgnoreCase);
+
+                <a class="nav-tile" href="/@item.RouteUrl">
+
+                    <span class="nav-tile-icon">
+                        <i class="@icon"></i>
+                    </span>
+
+                    <span class="nav-tile-text">
+                        <span class="nav-tile-name">@name</span>
+
+                        @if (showDescription)
+                        {
+                            <span class="nav-tile-desc">@description</span>
+                        }
+                    </span>
+
+                    <i class="fa-solid fa-arrow-right nav-tile-go" aria-hidden="true"></i>
+
+                </a>
+            }
+        }
+        else
+        {
+            <div class="nav-tiles-empty">
+                <i class="fa-solid fa-folder-open"></i>
+                <p>Nothing here yet</p>
+                <small>This section has no items assigned to it.</small>
+            </div>
+        }
+
+    </div>
+
+</div>

@@ -1,0 +1,122 @@
+@model EpayOperationsDto
+
+@{
+    ViewData["Title"] = "E-Pay List";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+<div class="container-fluid py-2">
+
+    <!-- Breadcrumb -->
+    <div class="custom-breadcrumb">
+        <a href="#">Dashboard</a>
+        &nbsp; &gt; &nbsp;
+        <a href="#">Setup</a>
+        &nbsp; &gt; &nbsp;
+        <span class="active-crumb">E-Pay List</span>
+    </div>
+
+    <div class="lookup-card">
+        <partial name="_CreateEpayModal" model="@Model.EpayDto" />
+        <partial name="_UpdateEpayModal" model="@Model.EpayDto" />
+
+        <!-- Header -->
+        <div class="lookup-header">
+            <div class="lookup-header-left">
+                <i class="fa-solid fa-mobile-screen-button lookup-header-icon"></i>
+                <div>
+                    <h4>E-Pay List</h4>
+                    <p>Digital payment methods accepted by your restaurant</p>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn-add-lookup" data-bs-toggle="modal" data-bs-target="#addEpayModal">
+                    <i class="fa-solid fa-plus me-2"></i>
+                    ADD E-PAY
+                </button>
+                <i class="fa-solid fa-table-list text-white fs-3"></i>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filter-section">
+            <div class="row g-4 align-items-center">
+                <div class="col-md-4">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" class="form-control" placeholder="Search">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-wrapper">
+            <div class="table-responsive">
+                <table class="table lookup-table mb-0">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (Model.EpayDtos is not null && Model.EpayDtos.Count() > 0)
+                        {
+                            @foreach (var epay in Model.EpayDtos)
+                            {
+                                <tr>
+                                    <td>
+                                        <i class="fa-solid fa-mobile-screen-button lookup-icon"></i>
+                                        @epay.Name
+                                    </td>
+                                    <td>@epay.Description</td>
+                                    <td class="action-icons">
+                                        <i class="fa-regular fa-eye" data-view-info="Epay" data-entity-id="@epay.EpayId"></i>
+
+
+                                        <i class="fa-solid fa-pen editEpay"
+                                           data-epay-id="@epay.EpayId"
+                                           data-bs-toggle="modal"
+                                           data-bs-target="#updateEpayModal"></i>
+                                        <i class="fa-regular fa-trash-can delete-btn"
+                                           data-epay-id="@epay.EpayId"
+                                           data-epay-name="@epay.Name"
+                                           data-bs-toggle="modal"></i>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+
+                <div class="pagination-footer">
+                    <div>Rows per page: <strong>10</strong></div>
+                    <div>1-6 of 6</div>
+                    <div>
+                        <i class="fa-solid fa-chevron-left page-nav"></i>
+                        &nbsp;&nbsp;
+                        <i class="fa-solid fa-chevron-right page-nav"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/common/site-helper.js"></script>
+    <script src="~/js/common/ajax-helper.js"></script>
+    <script src="~/js/setup/epay/Epay-get.js"></script>
+    <script src="~/js/setup/epay/Epay-create.js"></script>
+    <script src="~/js/setup/epay/Epay-update.js"></script>
+    <script src="~/js/setup/epay/epay-delete.js"></script>
+    <script src="~/js/setup/epay/epay-info-register.js"></script>
+}

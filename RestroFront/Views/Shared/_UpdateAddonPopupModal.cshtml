@@ -1,0 +1,175 @@
+﻿@model MenuAddonDto
+
+<style>
+    .menu-modal {
+        border-radius: 6px;
+        overflow: hidden;
+        border: none;
+    }
+
+    .menu-modal-header {
+        background: var(--primary);
+        color: white;
+        padding: 15px 20px;
+    }
+
+        .menu-modal-header h4 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .menu-modal-header small {
+            font-size: 14px;
+        }
+
+        .menu-modal-header i {
+            font-size: 28px;
+        }
+
+    .menu-modal .form-control {
+        border: 1px solid var(--border);
+        border-radius: 4px;
+    }
+
+    .btn-add-variation {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 4px;
+        box-shadow: 0 2px 5px rgba(0,0,0,.2);
+    }
+
+    .discount-link {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 24px;
+    }
+
+    .btn-cancel {
+        color: var(--primary);
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .btn-save-add {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 4px;
+    }
+
+    .btn-save {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 4px;
+    }
+</style>
+
+<form id="UpdateAddonForm"
+      enctype="multipart/form-data">
+
+      @Html.AntiForgeryToken()
+    <div class="modal fade"
+         id="updateAddonModal"
+         tabindex="-1"
+         aria-hidden="true">
+
+        <input type="hidden" id="UpdateMenuAddonId" asp-for="MenuAddonId" />
+
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+
+            <div class="modal-content menu-modal">
+
+                <!-- HEADER -->
+                <div class="modal-header menu-modal-header">
+
+                    <div class="d-flex align-items-center">
+
+                        <i class="fas fa-pencil-alt me-3"></i>
+
+                        <div>
+
+                            <h4 class="mb-0 menuaddon-title">
+                                Add Addons
+                            </h4>
+
+                        </div>
+
+                    </div>
+
+                    <button type="button"
+                            class="btn-close btn-close-white"
+                            data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <!-- BODY -->
+                <div class="modal-body p-4">
+
+                    <div class="row">
+
+                        <div class="col-md-8">
+
+                            <div class="form-floating">
+
+                                <input id="UpdateAddonName" asp-for="Name"
+                                       class="form-control" />
+
+                                <span asp-validation-for="Name"
+                                      class="text-danger"></span>
+
+                                <label>
+                                     Name *
+                                </label>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                    <div class="mt-4">
+
+                        <div class="form-floating">
+
+                            <input id="UpdateAddonPrice" asp-for="Price" type="number" class="form-control" />
+                            <label>
+                                Price
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+
+                <!-- FOOTER -->
+                <div class="modal-footer justify-content-end">
+
+                    <button type="button"
+                            class="btn btn-link btn-cancel">
+                        CANCEL
+                    </button>
+
+
+                    <button class="btn btn-success" type="button" id="UpdatebtnAddonSave">
+                        Save
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</form>
+

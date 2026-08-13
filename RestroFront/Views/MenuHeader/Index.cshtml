@@ -1,0 +1,64 @@
+﻿@model RestaurantManagementSystem.Web.Models.DTOs.PagedResult<MenuHeaderDto>
+
+@{
+    ViewData["Title"] = "Menu Headers";
+}
+
+<div class="d-flex justify-content-between mb-3">
+    <h3>Menu Headers</h3>
+
+    <a asp-action="Create"
+       class="btn btn-primary">
+        Add Menu Header
+    </a>
+
+</div>
+
+<table id="menuTable"
+       class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th width="150">Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.Title</td>
+                <td>@item.Description</td>
+
+                <td>
+                    <a asp-action="Edit"
+                       asp-route-id="@item.MenuHeaderId"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <button class="btn btn-danger btn-sm delete-btn"
+                            data-id="@item.MenuHeaderId">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+        }
+
+
+    </tbody>
+
+</table>
+<a asp-controller="BillReport"
+   asp-action="Print"
+   target="_blank"
+   class="btn btn-primary">
+    <i class="fa fa-print"></i> Print Bill
+</a>
+
+@section Scripts {
+    <script src="~/js/common/site-helper.js"></script>
+    <script src="~/js/common/ajax-helper.js"></script>
+    <script src="~/js/setup/menuheader/menuheader-delete.js"></script>
+}

@@ -1,0 +1,189 @@
+#############################
+# Build Results
+#############################
+
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+build/
+bld/
+artifacts/
+publish/
+
+#############################
+# Visual Studio
+#############################
+
+.vs/
+.vscode/
+.idea/
+
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.opendb
+*.csproj.user
+
+#############################
+# Visual Studio Cache
+#############################
+
+*.cache
+*.dbmdl
+*.opendb
+*.aps
+*.ncb
+*.opensdf
+*.sdf
+*.ipch
+
+#############################
+# Logs
+#############################
+
+[Ll]ogs/
+logs/
+
+*.log
+*.txt
+
+#############################
+# ASP.NET Core
+#############################
+
+wwwroot/lib/
+wwwroot/dist/
+
+#############################
+# ASP.NET Core Data Protection
+#############################
+
+Keys/
+
+# Old Windows hardcoded key folder
+RestroFront/D:*
+
+#############################
+# NuGet
+#############################
+
+packages/
+*.nupkg
+*.snupkg
+
+project.lock.json
+project.fragment.lock.json
+
+#############################
+# Test Results
+#############################
+
+TestResults/
+BenchmarkDotNet.Artifacts/
+
+#############################
+# Publish
+#############################
+
+publish/
+Publish/
+
+#############################
+# Rider
+#############################
+
+.idea/
+
+#############################
+# Resharper
+#############################
+
+_ReSharper*/
+*.DotSettings.user
+
+#############################
+# SQL Server LocalDB
+#############################
+
+*.mdf
+*.ldf
+
+#############################
+# SQLite
+#############################
+
+*.db
+*.db-shm
+*.db-wal
+
+#############################
+# Node
+#############################
+
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+#############################
+# Coverage
+#############################
+
+coverage/
+coverage.*
+*.coverage
+*.coveragexml
+
+#############################
+# OS Files
+#############################
+
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+#############################
+# Temporary Files
+#############################
+
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*.swp
+*.swo
+*.pid
+
+#############################
+# Generated Files
+#############################
+
+Generated/
+GeneratedFiles/
+
+#############################
+# Dotnet Watch
+#############################
+
+.dotnet/
+
+#############################
+# JetBrains
+#############################
+
+.idea/
+
+#############################
+# Misc
+#############################
+
+*.pfx
+*.publishsettings

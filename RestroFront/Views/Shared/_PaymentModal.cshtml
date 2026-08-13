@@ -1,0 +1,396 @@
+﻿<style>
+    .payment-modal {
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+    .payment-header {
+        background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+        color: #fff;
+        border-bottom: none;
+    }
+
+        .payment-header .payment-title {
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .payment-header .btn-close {
+            filter: brightness(0) invert(1);
+        }
+
+    .payment-icon {
+        width: 38px;
+        height: 38px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, .18);
+        color: #fff;
+        font-size: 1.1rem;
+    }
+
+    .payment-summary {
+        font-size: 14px;
+    }
+
+    .payment-calculation .d-flex {
+        color: var(--text-muted);
+    }
+
+    .payment-summary .form-select,
+    .payment-summary .form-control {
+        border-radius: 8px;
+    }
+
+    .payment-summary .btn-primary {
+        background: var(--primary);
+        border-color: var(--primary);
+    }
+
+        .payment-summary .btn-primary:hover {
+            background: var(--primary-strong);
+            border-color: var(--primary-strong);
+        }
+
+    .payment-summary .text-primary {
+        color: var(--primary) !important;
+    }
+
+    .payment-checkout-text {
+        font-size: 20px;
+    }
+    /* Customer Information */
+    .customer-info {
+        margin-top: 1rem;
+        padding: 1rem;
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+    }
+
+    .customer-info-title {
+        display: flex;
+        align-items: center;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: 1rem;
+        padding-bottom: .5rem;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .customer-info .form-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: .35rem;
+    }
+
+    .customer-info .form-control {
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        transition: all .2s ease;
+    }
+
+        .customer-info .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 .2rem rgba(13, 110, 253, .15);
+        }
+</style>
+
+<div class="modal fade"
+     id="PaymentModal"
+     tabindex="-1"
+     aria-labelledby="paymentModalLabel"
+     aria-hidden="true">
+
+    <input type="hidden"
+           id="MapPosSplitPopupOrderId" />
+
+    @Html.AntiForgeryToken()
+
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+
+        <div class="modal-content payment-modal">
+
+            <div class="modal-header payment-header">
+
+                <div class="d-flex align-items-center gap-2">
+
+                    <div class="payment-icon">
+                        <i class="bi bi-currency-dollar"></i>
+                    </div>
+
+                    <h5 class="modal-title payment-title"
+                        id="paymentModalLabel">
+
+                        Payment
+
+                    </h5>
+
+                </div>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body p-4">
+
+                <div class="payment-summary">
+
+                    <div class="text-center payment-checkout-text fw-bold text-primary mb-3">
+
+                        You are about to checkout
+
+                    </div>
+
+                    <!-- BILL SUMMARY -->
+
+                    <div class="payment-calculation">
+
+                        <div class="d-flex justify-content-between">
+                            <span>Subtotal</span>
+                            <span id="modal-subtotal">Rs 0.00</span>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <span>Discount</span>
+                            <span id="modal-discount">Rs 0.00</span>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <span>Tax</span>
+                            <span id="modal-tax">Rs 0.00</span>
+                        </div>
+
+                        <hr />
+
+                        <div class="d-flex justify-content-between fw-bold">
+                            <span>Total</span>
+                            <span id="pos-modal-total">Rs 0.00</span>
+                        </div>
+
+                    </div>
+
+                    <hr />
+
+                    <!-- INPUT ROW -->
+
+                    <div class="row g-2 align-items-end">
+
+                        <div class="col-md-3">
+
+                            <label class="form-label">
+
+                                Provider
+
+                            </label>
+
+                            <select class="form-select pos-payment-option">
+
+                                <option value="">
+                                    Select Provider
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-3 pos-debtor-container"
+                             style="display:none;">
+
+                            <label class="form-label">
+                                debtor
+                            </label>
+
+                            <select class="form-select pos-debtor-provider-select">
+
+                                <option value="">
+                                    Select debtor
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-3 pos-card-container"
+                             style="display:none;">
+
+                            <label class="form-label">
+                                Pos Card
+                            </label>
+
+                            <select class="form-select pos-card-provider-select">
+
+                                <option value="">
+                                    Select Card
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-3 pos-epay-container"
+                             style="display:none;">
+
+                            <label class="form-label">
+                                EPay
+                            </label>
+
+                            <select class="form-select pos-epay-provider-select">
+
+                                <option value="">
+                                    Select EPay
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="col-md-2">
+
+                            <label class="form-label">
+
+                                Amount
+
+                            </label>
+
+                            <input type="number"
+                                   step="0.01"
+                                   class="form-control pos-payment-amount">
+
+                        </div>
+
+                        <div class="col-md-2">
+
+                            <label class="form-label">
+
+                                Remarks
+
+                            </label>
+
+                            <input type="text"
+                                   class="form-control payment-remarks">
+
+                        </div>
+
+                        <div class="col-md-2">
+
+                            <button type="button"
+                                    class="btn btn-success pos-add-payment">
+
+                                <i class="bi bi-plus-lg"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <hr />
+
+                    <!-- ADDED PAYMENTS -->
+
+                    <div class="pos-bill-details">
+                    </div>
+
+                    <hr />
+
+                    <!-- REMAINING -->
+
+                    <div class="d-flex justify-content-between">
+
+                        <strong>
+
+                            Remaining Amount
+
+                        </strong>
+
+                        <span id="DisplayPosBillRemainingBillAmount"
+                              class="fw-bold text-danger">
+
+                            0.00
+
+                        </span>
+
+                    </div>
+                    <div class="customer-info mt-3">
+
+                        <h6 class="customer-info-title">
+                            <i class="bi bi-person-fill me-2"></i>Customer Information
+                        </h6>
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label for="CustomerName" class="form-label">Customer Name</label>
+                                <input type="text"
+                                       id="CustomerName"
+                                       class="form-control"
+                                       placeholder="Enter customer name">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="CustomerContact" class="form-label">Contact</label>
+                                <input type="text"
+                                       id="CustomerContact"
+                                       class="form-control"
+                                       placeholder="98XXXXXXXX">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="CustomerAddress" class="form-label">Address</label>
+                                <input type="text"
+                                       id="CustomerAddress"
+                                       class="form-control"
+                                       placeholder="Enter address">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="CustomerPano" class="form-label">PAN No.</label>
+                                <input type="text"
+                                       id="CustomerPano"
+                                       class="form-control"
+                                       placeholder="Enter PAN number">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- FOOTER -->
+
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+
+                        <button class="btn btn-outline-danger"
+                                data-bs-dismiss="modal">
+
+                            Close
+
+                        </button>
+
+                        <button class="btn btn-success"
+                                id="btnPosbBillSaveBtn">
+
+                            Pay
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+

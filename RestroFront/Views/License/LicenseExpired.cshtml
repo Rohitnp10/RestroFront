@@ -1,0 +1,36 @@
+﻿@{
+    ViewData["Title"] = "License Expired";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-danger shadow">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        License Validation Failed
+                    </h4>
+                </div>
+
+                <div class="card-body text-center">
+                    <p class="lead">
+                        @(ViewBag.Error ?? "Your software license has expired or is invalid.")
+                    </p>
+
+                    <hr />
+
+                    <p>
+                        Please contact your administrator or software provider to renew or activate your license.
+                    </p>
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="btn btn-primary">
+                        Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,472 @@
+﻿@model List<MenuHeaderPdfDto>
+
+<style>
+
+    body {
+        margin: 0;
+        background: #f8f8f8;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+
+    .pdf-wrapper {
+        width: 100%;
+        min-height: 100vh;
+        background: #fff;
+    }
+
+
+    /* top header */
+    .pdf-header {
+        height: 55px;
+        background: linear-gradient(90deg,#ff9800,#ff7a00);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+
+    .pdf-title {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+    }
+
+
+        .pdf-title i {
+            font-size: 28px;
+        }
+
+
+        .pdf-title h4 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+
+        .pdf-title small {
+            display: block;
+            font-size: 12px;
+        }
+
+
+    .close-btn {
+        font-size: 30px;
+        cursor: pointer;
+    }
+
+
+
+    .menu-container {
+        width: 85%;
+        margin: auto;
+        padding-top: 70px;
+        padding-bottom: 80px;
+    }
+
+
+
+    .restaurant-name {
+        text-align: center;
+        color: #ff8c00;
+        font-size: 42px;
+        font-weight: 300;
+        margin-bottom: 15px;
+    }
+
+
+
+    .menu-heading {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 25px;
+    }
+
+
+
+        .menu-heading span {
+            height: 2px;
+            background: #777;
+            width: 30%;
+        }
+
+
+        .menu-heading h2 {
+            font-size: 42px;
+            letter-spacing: 5px;
+            color: #555;
+            margin: 0;
+        }
+
+
+
+    /* category */
+
+    .category {
+        margin-top: 60px;
+    }
+
+
+
+    .category-header {
+        display: flex;
+        align-items: center;
+        gap: 35px;
+    }
+
+
+
+    .logo-box {
+        width: 150px;
+        height: 100px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ff9800;
+        font-size: 25px;
+        font-weight: bold;
+        text-align: center;
+    }
+
+
+
+    .category-title {
+        font-size: 25px;
+        color: #555;
+        font-weight: bold;
+    }
+
+
+
+
+
+    .menu-item {
+        margin-top: 25px;
+    }
+
+
+
+    .item-row {
+        display: flex;
+        align-items: center;
+        font-size: 18px;
+        color: #444;
+    }
+
+
+
+    .item-name {
+        white-space: nowrap;
+    }
+
+
+    .dots {
+        flex: 1;
+        border-bottom: 3px dotted #ccc;
+        margin: 0 15px;
+        margin-top: 10px;
+    }
+
+
+
+    .price {
+        white-space: nowrap;
+    }
+
+
+
+
+
+    .options {
+        margin-left: 35px;
+        margin-top: 8px;
+    }
+
+
+
+    .options-title {
+        text-decoration: underline;
+        color: #555;
+    }
+
+
+
+    ul {
+        margin-top: 8px;
+    }
+
+
+    li {
+        color: #ff8c00;
+        margin-bottom: 8px;
+    }
+
+
+    .option-price {
+        color: #ff8c00;
+    }
+
+
+    hr {
+        margin-top: 45px;
+        border: none;
+        border-top: 1px solid #ddd;
+    }
+
+</style>
+
+
+
+<div class="pdf-wrapper">
+
+
+    <!-- TOP BAR -->
+
+    <div class="pdf-header">
+
+
+        <div class="pdf-title">
+
+            <i>☷</i>
+
+            <div>
+
+                <h4>PDF MENU</h4>
+                <small>View your pdf menu here.</small>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="close-btn" onclick="window.close()">
+            ×
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <div class="menu-container">
+
+
+        <div class="restaurant-name">
+            Fast Food Restaurant
+        </div>
+
+
+        <div class="menu-heading">
+
+            <span></span>
+
+            <h2>MENU</h2>
+
+            <span></span>
+
+        </div>
+
+
+
+
+
+        @foreach (var header in Model)
+        {
+
+
+            <div class="category">
+
+
+                <div class="category-header">
+
+
+                    <div class="logo-box">
+
+                        🍴<br />
+                        MERO<br />
+                        MENU
+
+                    </div>
+
+
+
+                    <div class="category-title">
+
+                        @header.Title
+
+                    </div>
+
+
+                </div>
+
+
+
+
+
+                @foreach (var item in header.Items)
+                {
+
+
+                    <div class="menu-item">
+
+
+                        <div class="item-row">
+
+
+                            <div class="item-name">
+                                @item.MenuName
+                            </div>
+
+
+                            <div class="dots"></div>
+
+
+                            <div class="price">
+                                Rs @item.Price
+                            </div>
+
+
+                        </div>
+
+
+
+
+
+                        @if (item.Variations.Any())
+                        {
+
+                            <div class="options">
+
+                                <div class="options-title">
+                                    Variations
+                                </div>
+
+
+                                <ul>
+
+                                    @foreach (var v in item.Variations)
+                                    {
+                                        <li>
+                                            @v.Name
+                                            <span class="option-price">
+                                                (+ @v.Price)
+                                            </span>
+                                        </li>
+                                    }
+
+                                </ul>
+
+
+                            </div>
+
+                        }
+
+
+
+
+
+
+
+                        @if (item.Addons.Any())
+                        {
+
+                            <div class="options">
+
+                                <div class="options-title">
+                                    Addons
+                                </div>
+
+
+                                <ul>
+
+                                    @foreach (var a in item.Addons)
+                                    {
+                                        <li>
+
+                                            @a.Name
+
+                                            <span class="option-price">
+                                                (+ @a.Price)
+                                            </span>
+
+                                        </li>
+                                    }
+
+                                </ul>
+
+
+                            </div>
+
+                        }
+
+
+
+
+
+
+
+                        @if (item.Toppings.Any())
+                        {
+
+                            <div class="options">
+
+                                <div class="options-title">
+                                    Toppings
+                                </div>
+
+
+                                <ul>
+
+                                    @foreach (var t in item.Toppings)
+                                    {
+                                        <li>
+
+                                            @t.Name
+
+                                            <span class="option-price">
+                                                (+ @t.Price)
+                                            </span>
+
+                                        </li>
+                                    }
+
+                                </ul>
+
+
+                            </div>
+
+                        }
+
+
+
+                    </div>
+
+
+                }
+
+
+                <hr />
+
+
+            </div>
+
+
+        }
+
+
+    </div>
+
+
+</div>

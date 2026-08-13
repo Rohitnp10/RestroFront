@@ -1,0 +1,280 @@
+@* NOTE: assumes a BankInOutOperationsDto wrapper analogous to SupplierOperationsDto:
+   public class BankInOutOperationsDto { public BankInOutDto BankInOutDto { get; set; } public IEnumerable<BankInOutDto> BankInOutDtos { get; set; } }
+   Adjust model / property names to match your actual class. *@
+@model BankInOutOperationsDto
+
+@{
+    ViewData["Title"] = "Bank In / Out List";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+<style>
+
+    body {
+        background: #f3f3f3;
+    }
+
+    .custom-breadcrumb {
+        background: #f7f0eb;
+        padding: 12px 15px;
+        border-radius: 4px;
+        margin-bottom: 10px;
+        font-size: 15px;
+    }
+
+        .custom-breadcrumb a {
+            text-decoration: none;
+            color: #003566;
+            font-weight: 500;
+        }
+
+    .active-crumb {
+        color: #9e9e9e;
+    }
+
+    .bankinout-card {
+        background: #f8f2ef;
+        border-radius: 4px;
+        box-shadow: 0 2px 6px rgba(0,0,0,.15);
+        overflow: hidden;
+    }
+
+    .bankinout-header {
+        background: #003566;
+        color: white;
+        padding: 14px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .bankinout-header-left {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .bankinout-header-icon {
+        font-size: 30px;
+    }
+
+    .bankinout-header h4 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .bankinout-header p {
+        margin: 0;
+        font-size: 14px;
+    }
+
+    .btn-add-bankinout {
+        background: white;
+        color: #003566;
+        border: none;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 10px 20px;
+        border-radius: 6px;
+        letter-spacing: 2px;
+    }
+
+    .table-wrapper {
+        padding: 18px;
+    }
+
+    .bankinout-table {
+        width: 100%;
+        background: white;
+    }
+
+        .bankinout-table thead th {
+            color: #003566;
+            font-weight: 700;
+            padding: 18px 12px;
+            border-bottom: 1px solid #ddd;
+            background: white;
+        }
+
+        .bankinout-table tbody td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e5e5e5;
+            font-size: 16px;
+            vertical-align: middle;
+        }
+
+    .badge-in {
+        background: #4caf50;
+        color: white;
+        padding: 5px 12px;
+        border-radius: 12px;
+        font-size: 13px;
+    }
+
+    .badge-out {
+        background: #ff4d4f;
+        color: white;
+        padding: 5px 12px;
+        border-radius: 12px;
+        font-size: 13px;
+    }
+
+    .action-icons i {
+        color: #003566;
+        margin-right: 12px;
+        cursor: pointer;
+        font-size: 18px;
+    }
+
+</style>
+
+<div class="container-fluid py-2">
+
+    <!-- Breadcrumb -->
+    <div class="custom-breadcrumb">
+        <a href="#">Dashboard</a>
+        &nbsp; &gt; &nbsp;
+        <a href="#">Setup</a>
+        &nbsp; &gt; &nbsp;
+        <span class="active-crumb">Bank In / Out</span>
+    </div>
+
+    <div class="bankinout-card">
+        <partial name="_CreateBankInOutModal" model="@Model.BankInOutDto" />
+        <partial name="_UpdateBankInOutModal" model="@Model.BankInOutDto" />
+        <partial name="_BankInOutTransactionsHistoryModal" />
+
+        <!-- Header -->
+        <div class="bankinout-header">
+
+            <div class="bankinout-header-left">
+
+                <i class="fa-solid fa-money-bill-transfer bankinout-header-icon"></i>
+
+                <div>
+                    <h4>Bank In / Out</h4>
+                    <p>Money movements in and out of your bank accounts</p>
+                </div>
+
+            </div>
+
+            <button class="btn-add-bankinout"
+                    data-bs-toggle="modal"
+                    data-bs-target="#addBankInOutModal">
+                <i class="fa-solid fa-plus me-2"></i>
+                ADD ENTRY
+            </button>
+
+        </div>
+
+        <div class="filter-section">
+
+            <div class="row g-4 align-items-center">
+
+                <div class="col-md-4">
+
+                    <div class="search-box">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Search..."
+                               data-role="table-search"
+                               data-search-target="#bankInOutListTable" />
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Table -->
+        <div class="table-wrapper">
+
+            <div class="table-responsive">
+
+                <table class="table bankinout-table mb-0" id="bankInOutListTable">
+
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Source Mode</th>
+                            <th>Amount</th>
+                            <th>Description</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (Model.BankInOutDtos is not null && Model.BankInOutDtos.Count() > 0)
+                        {
+                            @foreach (var item in Model.BankInOutDtos)
+                            {
+                                var counterpartyId = item.SourceMode == "Supplier" ? item.SupplierId : item.DebtorId;
+                                <tr>
+                                    <td>@item.Date.ToString("MMM dd, yyyy")</td>
+                                    <td>
+                                        @if (item.BankInOutType.ToString() == "BankIn")
+                                        {
+                                            <span class="badge-in">Bank In</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge-out">Bank Out</span>
+                                        }
+                                    </td>
+                                    <td>@item.SourceMode</td>
+                                    <td>@item.Amount.ToString("N2")</td>
+                                    <td>@item.Description</td>
+
+
+                                    <td class="action-icons">
+
+                                        <i class="fa-regular fa-eye" data-view-info="BankInOut" data-entity-id="@item.BankInOutId"></i>
+
+
+
+                                        <i class="fa-solid fa-pen editBankInOut"
+                                           data-bankinout-id="@item.BankInOutId"
+                                           data-bs-toggle="modal"
+                                           data-bs-target="#updateBankInOutModal"></i>
+
+                                        <i class="fa-regular fa-trash-can deletebankinout"
+                                           data-bankinout-id="@item.BankInOutId"
+                                           data-bankinout-name="@item.BankInOutId"></i>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/common/site-helper.js"></script>
+    <script src="~/js/common/ajax-helper.js"></script>
+    <script src="~/js/finance/bankinout/BankInOut-get.js"></script>
+    <script src="~/js/finance/bankinout/BankInOut-update-get.js"></script>
+    <script src="~/js/finance/bankinout/BankInOut-create.js"></script>
+    <script src="~/js/finance/bankinout/BankInOut-update.js"></script>
+    <script src="~/js/finance/bankinout/BankInOut-transactions-history-get.js"></script>
+    <script src="~/js/common/table-search.js"></script>
+    <script src="~/js/finance/bankinout/bankinout-delete.js"></script>
+    <script src="~/js/finance/bankinout/bankinout-info-register.js"></script>
+}

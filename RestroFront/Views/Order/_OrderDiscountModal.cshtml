@@ -1,0 +1,202 @@
+﻿<style>
+    .discount-modal {
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+    .discount-modal-header {
+        background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+        color: #fff;
+        padding: 14px 18px;
+        border-bottom: none;
+    }
+
+        .discount-modal-header h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .discount-modal-header i {
+            font-size: 22px;
+        }
+
+        .discount-modal-header .btn-close { filter: brightness(0) invert(1); }
+
+    .discount-summary {
+        font-size: 14px;
+        color: var(--text);
+    }
+
+        .discount-summary .row-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 0;
+        }
+
+        .discount-summary .grand-total {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 16px;
+            border-top: 1px solid var(--border);
+            padding-top: 8px;
+        }
+
+    .discount-options {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        margin-top: 12px;
+    }
+
+        .discount-options .form-check {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0;
+            padding-left: 0;
+        }
+
+        .discount-options .form-check-input {
+            width: 22px;
+            height: 22px;
+            margin: 0;
+        }
+
+        .discount-options .form-check-input:checked {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .discount-options .form-check-label {
+            font-size: 18px;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+    .discount-amount-input {
+        border: none;
+        border-bottom: 1px solid var(--border);
+        border-radius: 0;
+        box-shadow: none;
+        text-align: center;
+        width: 120px;
+        margin-left: auto;
+        font-size: 18px;
+        background: transparent;
+        color: var(--text);
+    }
+
+        .discount-amount-input:focus {
+            box-shadow: none;
+            border-bottom-color: var(--primary);
+            background: transparent;
+        }
+
+    .discount-footer {
+        border-top: 1px solid var(--border);
+        padding: 14px 18px;
+    }
+
+    .btn-close-text {
+        color: var(--text-muted);
+        border: none;
+        background: transparent;
+        font-size: 18px;
+        text-decoration: none;
+    }
+
+        .btn-close-text:hover { color: var(--text); }
+
+    .btn-add-discount {
+        background: var(--surface-2);
+        color: var(--text-muted);
+        border: 1px solid var(--border);
+        padding: 12px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+
+        .btn-add-discount.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+</style>
+
+<div class="modal fade" id="posaddDiscountModal" tabindex="-1" aria-hidden="true">
+    @Html.AntiForgeryToken()
+    <input id="MapOrderDiscountPopupId" type="hidden" />
+    <input id="InitialOrderTotalAmount" type="hidden" />
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content discount-modal">
+
+            <!-- Header -->
+            <div class="modal-header discount-modal-header">
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-percent me-3"></i>
+                    <h4 class="mb-0">Add Discount</h4>
+                </div>
+
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body p-3 p-md-4">
+                <div class="discount-summary">
+                    <div class="row-item">
+                        <span>Sub Total</span>
+                        <span id="DiscountModalOrderSubTotalAmount"></span>
+                    </div>
+                    <div class="row-item">
+                        <span>Discount Amount</span>
+                        <span id="DisplayDiscountAmountInput"></span>
+                        <span id="DiscountModalOrderDiscountAmount"></span>
+                    </div>
+                    <div class="row-item">
+                        <span>Taxable</span>
+                        <span id="DiscountModalOrdertaxableAmount"></span>
+                    </div>
+                    <div class="row-item">
+                        <span>Tax (13%)</span>
+                        <span id="DiscountModalOrderTaxTotalAmount"></span>
+                    </div>
+                    <div class="row-item grand-total mt-1">
+                        <span>Grand Total</span>
+                        <span id="DiscountModalOrderPoupTotalAmount"></span>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center mt-3">
+                    <div class="discount-options">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="discountType" id="discountAmount" value="Amount" >
+                            <label class="form-check-label" for="discountAmount">Amount</label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="discountType" id="discountPercent" value="Percent">
+                            <label class="form-check-label" for="discountPercent">Percent</label>
+                        </div>
+                    </div>
+
+                    <input type="number" min="0" class="form-control discount-amount-input" id="discountValue" value="0" disabled>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="modal-footer discount-footer justify-content-between">
+                <button type="button" class="btn btn-link btn-close-text" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-1"></i> Close
+                </button>
+
+                <button type="button" class="btn btn-add-discount" id="btnAddDiscount" disabled>
+                    ADD DISCOUNT
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

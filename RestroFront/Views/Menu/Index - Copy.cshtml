@@ -1,0 +1,381 @@
+@model MenuHierarchyResponseDto
+
+
+<!-- Font Awesome for Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<link rel="stylesheet" href="~/css/menu-setup.css" asp-append-version="true" />
+
+<div class="container-fluid px-3 menu-theme">
+    <!-- Top Breadcrumb Segment -->
+    <div class="custom-breadcrumb">
+        <a href="#">Dashboard</a> &nbsp;&gt;&nbsp; <a href="#">Setup</a> &nbsp;&gt;&nbsp; <span class="active-crumb">Menu Setup</span>
+    </div>
+
+    <!-- Header Banner -->
+    <div class="menu-header-banner">
+        <div class="banner-title">
+            <i class="fa-solid fa-sliders"></i>
+            <div>
+                <h2>Menu Setup</h2>
+                <p>Customize, add or update your menu here.</p>
+            </div>
+        </div>
+        <div class="banner-buttons">
+          
+
+            <button class="btn btn-warning"
+                    data-bs-toggle="modal"
+                    data-bs-target="#menuImportModal">
+                <i class="fa-solid fa-sign-in-alt me-1"></i>
+                Import Menu
+            </button>
+
+            <partial name="_CreateTokenTypePopupModal" model="Model.TokenTypeDto" />
+            <partial name="_UpdateTokenTypePopupModal" model="Model.TokenTypeDto" />
+            <partial name="_MenuImportModal" />
+
+
+            <button class="btn listtokens">Tokens List</button>
+
+
+
+            <partial name="_CreateAddonPopupModal" model="Model.MenuAddonDto" />
+            <partial name="_UpdateAddonPopupModal" model="Model.MenuAddonDto" />
+
+            <button class="btn" data-bs-toggle="modal" data-bs-target="#createAddonModal">
+                <i class="fa-solid fa-puzzle-piece me-1"></i> Addons
+            </button>
+
+            <button class="btn listaddon" >Addons List</button>
+            <button class="btn listtoppings" >Toppings List</button>
+
+            <partial name="_CreateMenuHeaderPopupModal" model="Model.MenuHeaderViewModel" />
+            <partial name="_UpdateMenuHeaderPopupModal" model="Model.MenuHeaderViewModel" />
+            <button class="btn btn-warning"
+                    data-bs-toggle="modal"
+                    data-bs-target="#createMenuHeaderModal">
+                <i class="fa-solid fa-plus me-1"></i>
+                Product
+            </button>
+
+            <partial name="_CreateToppingPopupModal" model="Model.MenuToppingDto" />
+            <partial name="_UpdateToppingPopupModal" model="Model.MenuToppingDto" />
+            <button class="btn btn-warning"
+                    data-bs-toggle="modal"
+                    data-bs-target="#createToppingModal">
+                <i class="fa-solid fa-plus me-1"></i>
+                Topping
+            </button>
+
+            <partial id="CreateMenuAndVariationPopupModal" name="_CreateMenuAndVariationPopupModal" />
+            <partial id="UpdateMenuAndVariationPopupModal" name="_UpdateMenuAndVariationPopupModal" />
+            <partial id="MapMenuandAddonModal" name="_MapMenuandAddonModal" />
+            <partial id="MapMenuandToppingModal" name="_MapMenuandToppingModal" />
+
+        </div>
+    </div>
+
+    <!-- Search/Filters Row -->
+    <div class="filter-section">
+        <div class="search-wrapper">
+            <input type="text"
+                   class="form-control"
+                   placeholder="Search"
+                   data-role="table-search"
+                   data-search-target="#menuTable"
+                   data-search-mode="group" />
+            <i class="fa-solid fa-search"></i>
+        </div>
+        <div>
+            <button class="btn btn-view-pdf">View PDF <i class="fa-solid fa-file-pdf ms-1"></i></button>
+        </div>
+    </div>
+
+    <!-- Main Table Representation -->
+    <div class="table-responsive">
+        <table class="menu-table" id="menuTable">
+            <thead>
+                <tr>
+                    <th style="width: 5%;">Sort</th>
+                    <th style="width: 22%;">Name</th>
+                    <th style="width: 10%;">Item(s)</th>
+                    <th style="width: 28%;">Addon(s)</th>
+                    <th style="width: 11%;">Printer</th>
+                    <th style="width: 11%;">Public View</th>
+                    <th style="width: 11%;">Visibility</th>
+                    <th style="width: 2%;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                @foreach (var header in Model.MenuHeaderDtos.OrderBy(x => x.Title))
+                {
+                    var menus = Model.MenuDtos
+                        .Where(x => x.MenuHeaderId == header.MenuHeaderId)
+                        .ToList();
+
+                    <!-- ================= HEADER ROW ================= -->
+                    <tr class="header-row"
+                        data-header-id="@header.MenuHeaderId"
+                        data-search-group="header-@header.MenuHeaderId"
+                        style="cursor:pointer;">
+
+                        <td>
+                            <i class="fa-solid fa-chevron-right expand-icon"></i>
+                        </td>
+
+                        <td>
+                            <strong>@header.Title</strong>
+                        </td>
+
+                        <td>
+
+                            @if (menus is not null && !menus.Any())
+                            {
+                                <button class="btn" data-menuheader-id="@header.MenuHeaderId" data-bs-toggle="modal" data-bs-target="#createMenuandVariationModal">
+                                    <i class="fa-solid fa-puzzle-piece me-1"></i> + Item
+                                </button>
+                            }
+                            else
+                            {
+                                <span class="circle-badge">@menus.Count</span>
+                            }
+                        </td>
+
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+
+                        <td>
+                            <div class="action-icons-group">
+                                <i class="fa-solid fa-pen action-edit" data-menu-header-id="@header.MenuHeaderId" data-bs-toggle="modal" data-bs-target="#updateMenuHeaderModal"></i>
+                                <i class="fa-solid fa-eye action-view"></i>
+                                <i class="fa-solid fa-trash action-delete"></i>
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    <!-- ================= MENUS ================= -->
+                    @foreach (var menu in menus)
+                    {
+                        var variations = Model.MenuVariationDtos
+                            .Where(x => x.MenuId == menu.MenuId)
+                            .ToList();
+
+                        <tr class="menu-row header-@header.MenuHeaderId" data-menu-id="@menu.MenuId"
+                            data-search-group="header-@header.MenuHeaderId" style="cursor:pointer;">
+
+                            <td>
+                                <i class="fa-solid fa-chevron-right expand-icon"></i>
+                            </td>
+
+                            <td>
+                                <i class="fa-solid fa-burger text-warning me-2"></i>
+                                @menu.Name
+
+                                @if (menu.Price > 0)
+                                {
+                                    <small class="text-muted">(Rs @menu.Price)</small>
+                                }
+
+                            </td>
+
+                            <td>@variations.Count</td>
+
+                            <td>
+                                <button data-menu-id="@menu.MenuId" data-bs-toggle="modal" data-bs-target="#mapMenuandAddonModal">
+                                    <i class="fa-solid fa-puzzle-piece me-1"></i> + Item
+                                </button>
+
+                            </td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+
+                            <td>
+                                <div class="action-icons-group">
+                                    <button class="btn btn-sm btn-success add-menu-btn"
+                                            data-menu-id="@menu.MenuId"
+                                            data-menuheader-id="@header.MenuHeaderId"
+                                            data-header-id="@header.MenuHeaderId" data-bs-toggle="modal" data-bs-target="#updateMenuandVariationModal">
+                                        <i class="fa-solid fa-pen action-edit"></i>
+                                    </button>
+                                </div>
+                            </td>
+
+                        </tr>
+
+                        <!-- ================= ADD MENU BUTTON ================= -->
+                        <tr class="detail-row menu-@menu.MenuId" data-search-group="header-@header.MenuHeaderId">
+                            <td colspan="2" class="text-center py-2">
+                                <button class="btn btn-sm btn-success add-menu-btn"
+                                        data-menuheader-id="@header.MenuHeaderId"
+                                        data-header-id="@header.MenuHeaderId" data-bs-toggle="modal" data-bs-target="#createMenuandVariationModal">
+                                    + Add New Menu Item
+                                </button>
+                            </td>
+                        </tr>
+
+                        <!-- ================= VARIATIONS ================= -->
+                           @foreach (var variation in variations)
+                        {
+                            <tr class="detail-row menu-@menu.MenuId" data-search-group="header-@header.MenuHeaderId">
+
+                                <td></td>
+
+                                <td>
+                                    <i class="fa-solid fa-circle-dot text-success me-2"></i>
+                                    @variation.Name
+                                    <small class="text-muted">(Rs @variation.Price)</small>
+                                    @if (variation is not null)
+                                    {
+                                        <button class="btn btn-sm btn-success add-menu-btn"
+                                                data-menu-id="@menu.MenuId"
+                                                data-menuheader-id="@header.MenuHeaderId"
+                                                data-variation-id="@variation.MenuVariationId"
+                                                data-header-id="@header.MenuHeaderId" data-bs-toggle="modal" data-bs-target="#mapMenuandtoppingModal">
+                                            <i class="fa-solid fa-puzzle-piece me-1"></i> + Item
+                                        </button>
+                                    }
+                                </td>
+
+                                <td></td>
+                                <td><span class="tag-badge">Variation</span></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+
+                            </tr>
+                        }
+
+                        <!-- ================= ADDONS ================= -->
+              @*           @foreach (var addon in Model.MenuAddonDtos.Where(x => x.MenuId == menu.MenuId))
+                        {
+                            <tr class="detail-row menu-@menu.MenuId">
+
+                                <td></td>
+
+                                <td>
+                                    <i class="fa-solid fa-puzzle-piece text-primary me-2"></i>
+                                    @addon.Name
+                                    <small class="text-muted">(Rs @addon.Price)</small>
+                                </td>
+
+                                <td></td>
+                                <td><span class="tag-badge">Addon</span></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+
+                            </tr>
+                        } *@
+
+
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @* Drawer *@
+    <!-- Addon/Topping Drawer -->
+    <div class="offcanvas offcanvas-end"
+         tabindex="-1"
+         id="itemDrawer">
+
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="drawerTitle">
+                List
+            </h5>
+            <button type="button"
+                    id="btnCreateToken"
+                    data-bs-toggle="modal" data-bs-target="#createTokenTypeModal"
+                    class="btn btn-sm btn-success d-none">
+                <i class="fa-solid fa-ticket me-1"></i>
+                Create Token
+            </button>
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="offcanvas">
+            </button>
+        </div>
+
+        <div class="offcanvas-body">
+            <div id="drawerContent"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/common/site-helper.js"></script>
+    <script src="~/js/common/ajax-helper.js"></script>
+    <script src="~/js/setup/menuheader/menuheader-get.js"></script>
+    <script src="~/js/setup/menuheader/menuheader-create.js"></script>
+    <script src="~/js/setup/menuheader/menuheader-update.js"></script>
+    <script src="~/js/setup/menuaddon/menuaddon-create.js"></script>
+    <script src="~/js/setup/menuaddon/menuaddon-update.js"></script>
+    <script src="~/js/setup/menuaddon/menuaddon-get.js"></script>
+    <script src="~/js/setup/menuandvariation/menuandvariation-get.js"></script>
+    <script src="~/js/setup/menuandvariation/menuandvariation-create.js"></script>
+    <script src="~/js/setup/menuandvariation/menuandvariation-update.js"></script>
+    <script src="~/js/setup/menuandaddonmap/menuandaddon-map-get.js"></script>
+    <script src="~/js/setup/menuandaddonmap/menuandaddon-map-create.js"></script>
+    <script src="~/js/setup\menutopping\menutopping-create.js"></script>
+    <script src="~/js/setup/menutopping/menutopping-get.js"></script>
+    <script src="~/js/setup/menutopping/menutopping-update.js"></script>
+    <script src="~/js/setup/menutopping/menuandvariationtopping-create.js"></script>
+    <script src="~/js/setup/tokentype/tokentype-get.js"></script>
+    <script src="~/js/setup/tokentype/tokentype-create.js"></script>
+    <script src="~/js/setup/tokentype/tokentype-update.js"></script>
+    <script src="~/js/menuimport/menuimport-create.js"></script>
+    <script src="~/js/common/table-search.js"></script>
+
+    <script>
+        // ================= HEADER TOGGLE =================
+        $(".header-row").on("click", function (e) {
+
+        if ($(e.target).closest("button, i, .action-icons-group").length > 0) return;
+
+        let id = $(this).data("header-id");
+
+        $(".header-" + id).toggle();
+
+        $(this).find(".expand-icon")
+        .toggleClass("fa-chevron-right fa-chevron-down");
+        });
+
+
+        // ================= MENU TOGGLE =================
+        $(".menu-row").on("click", function (e) {
+
+        if ($(e.target).closest("button, i, .action-icons-group").length > 0) return;
+
+        let id = $(this).data("menu-id");
+
+        $(".menu-" + id).toggle();
+
+        $(this).find(".expand-icon")
+        .toggleClass("fa-chevron-right fa-chevron-down");
+        });
+
+
+        // ================= ADD MENU BUTTON =================
+        $(document).on("click", ".add-menu-btn", function (e) {
+        e.stopPropagation();
+
+        let headerId = $(this).data("header-id");
+
+        console.log("Add menu for header:", headerId);
+
+        // open modal or ajax here
+        // openMenuModal(headerId);
+        });
+
+    </script>
+}

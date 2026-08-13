@@ -1,0 +1,573 @@
+﻿@model SalesReportViewModel
+
+@{
+    var isConfirmed = Model.OrderStatus.HasValue && Model.OrderStatus.Value == 1;
+    var isDelivered = Model.OrderStatus.HasValue && Model.OrderStatus.Value == 2;
+    var isCancelled = Model.OrderStatus.HasValue && Model.OrderStatus.Value == 3;
+    var isComplimentary = Model.OrderStatus.HasValue && Model.OrderStatus.Value == 4;
+
+
+    var isAllBilling = string.IsNullOrEmpty(Model.BillingStatus)
+                       || Model.BillingStatus == "ALL";
+
+    var isBilled = Model.BillingStatus == "BILLED";
+
+    var isUnbilled = Model.BillingStatus == "UNBILLED";
+}
+
+
+<style>
+
+    .report-page {
+        background: var(--bg);
+        min-height: 100vh;
+        padding: 10px;
+        font-family: "Segoe UI",Arial;
+    }
+
+    .report-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+    }
+
+
+    .report-header {
+        background: var(--primary);
+        color: white;
+        padding: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+
+    .title {
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+
+    .subtitle {
+        font-size: 13px;
+    }
+
+
+    .filter-row {
+        padding: 15px;
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        border-bottom: 1px solid var(--border);
+    }
+
+
+        .filter-row input,
+        .filter-row select {
+            height: 38px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 5px 10px;
+        }
+
+
+
+    .btn-search {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 8px 20px;
+        border-radius: 5px;
+    }
+
+
+
+    .summary-row {
+        padding: 10px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+
+    .summary-chip {
+        background: var(--surface-2);
+        border: 1px solid var(--primary);
+        padding: 8px 12px;
+        color: var(--text);
+    }
+
+
+
+    .sales-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+
+        .sales-table th {
+            padding: 12px;
+            color: var(--text);
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+
+
+        .sales-table td {
+            padding: 10px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+
+
+    .num {
+        text-align: center;
+    }
+
+</style>
+
+
+
+<div class="report-page">
+
+
+    <div class="report-card">
+
+
+        <div class="report-header">
+
+
+            <div>
+
+                <div class="title">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    Sales Report
+
+                </div>
+
+
+                <div class="subtitle">
+
+                    Summary of your sales report
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        <form method="get"
+              asp-action="SalesReport">
+
+
+            <div class="filter-row">
+
+
+
+                <div>
+
+                    <label>
+                        From Date
+                    </label>
+
+                    <br />
+
+                    <input type="date"
+                           name="fromDate"
+                           value="@Model.FromDate.ToString("yyyy-MM-dd")" />
+
+                </div>
+
+
+
+                <div>
+
+                    <label>
+                        To Date
+                    </label>
+
+                    <br />
+
+                    <input type="date"
+                           name="toDate"
+                           value="@Model.ToDate.ToString("yyyy-MM-dd")" />
+
+                </div>
+
+
+
+
+
+                <div>
+
+                    <label>
+                        Order Status
+                    </label>
+
+                    <br />
+
+                    <select name="orderStatus" class="form-select">
+
+                        <option value=""
+                                selected="@(Model.OrderStatus == null)">
+                            All
+                        </option>
+
+
+                        <option value="1"
+                                selected="@isConfirmed">
+                            Confirmed
+                        </option>
+
+
+                        <option value="2"
+                                selected="@isDelivered">
+                            Delivered
+                        </option>
+
+
+                        <option value="3"
+                                selected="@isCancelled">
+                            Cancelled
+                        </option>
+
+
+                        <option value="4"
+                                selected="@isComplimentary">
+                            Complimentary
+                        </option>
+
+
+                    </select>
+
+
+                </div>
+
+
+
+
+
+                <div>
+
+
+                    <label>
+                        Billing Status
+                    </label>
+
+                    <br />
+
+                    <select name="billingStatus" class="form-select">
+
+
+                        <option value="ALL"
+                                selected="@isAllBilling">
+                            All
+                        </option>
+
+
+                        <option value="BILLED"
+                                selected="@isBilled">
+                            Billed
+                        </option>
+
+
+                        <option value="UNBILLED"
+                                selected="@isUnbilled">
+                            Unbilled
+                        </option>
+
+
+                    </select>
+
+
+
+                </div>
+
+
+
+
+
+                <div style="padding-top:20px">
+
+                    <button class="btn-search">
+
+                        Search
+
+                    </button>
+
+
+                </div>
+
+
+
+            </div>
+
+
+        </form>
+
+
+
+
+
+
+        <div class="summary-row">
+
+
+            <div class="summary-chip">
+
+                Sub Total:
+
+                <b>
+                    Rs @Model.Reports.Sum(x => x.SubTotal).ToString("0.00")
+                </b>
+
+            </div>
+
+
+
+            <div class="summary-chip">
+
+                Discount:
+
+                <b>
+                    Rs @Model.Reports.Sum(x => x.Discount).ToString("0.00")
+                </b>
+
+            </div>
+
+
+
+            <div class="summary-chip">
+
+                Tax:
+
+                <b>
+                    Rs @Model.Reports.Sum(x => x.Tax).ToString("0.00")
+                </b>
+
+            </div>
+
+
+
+
+            <div class="summary-chip">
+
+                Total:
+
+                <b>
+                    Rs @Model.Reports.Sum(x => x.Total).ToString("0.00")
+                </b>
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+
+
+        <div style="overflow-x:auto">
+
+
+            <table class="table sales-table">
+
+
+                <thead>
+
+
+                    <tr>
+
+                        <th>Product</th>
+
+                        <th>Item</th>
+
+                        <th>Variation</th>
+
+                        <th>Sub Total</th>
+
+                        <th>Discount</th>
+
+                        <th>Tax</th>
+
+                        <th>Total</th>
+
+                        <th>Sales Qty</th>
+
+                        <th>Net Qty</th>
+
+                        <th>Delivered</th>
+
+                        <th>Confirmed</th>
+
+                        <th>Complimentary</th>
+
+                        <th>Returned</th>
+
+                        <th>Cancelled</th>
+
+                        <th>Billing</th>
+
+
+                    </tr>
+
+
+                </thead>
+
+
+
+
+                <tbody>
+
+
+
+                    @if (Model.Reports != null && Model.Reports.Any())
+                    {
+
+
+                        foreach (var item in Model.Reports)
+                        {
+
+
+                            <tr>
+
+
+                                <td>
+                                    @item.Product
+                                </td>
+
+
+                                <td>
+                                    @item.Item
+                                </td>
+
+
+                                <td>
+                                    @item.Variation
+                                </td>
+
+
+
+                                <td class="num">
+                                    @item.SubTotal.ToString("0.00")
+                                </td>
+
+
+
+                                <td class="num">
+                                    @item.Discount.ToString("0.00")
+                                </td>
+
+
+
+                                <td class="num">
+                                    @item.Tax.ToString("0.00")
+                                </td>
+
+
+
+
+                                <td class="num">
+
+                                    <b>
+                                        @item.Total.ToString("0.00")
+                                    </b>
+
+                                </td>
+
+
+
+                                <td class="num">
+                                    @item.SalesQty
+                                </td>
+
+
+
+                                <td class="num">
+                                    @item.NetQty
+                                </td>
+
+
+
+                                <td class="num">
+                                    @item.Delivered
+                                </td>
+
+
+                                <td class="num">
+                                    @item.Confirmed
+                                </td>
+
+
+                                <td class="num">
+                                    @item.Complimentary
+                                </td>
+
+
+                                <td class="num">
+                                    @item.Returned
+                                </td>
+
+
+                                <td class="num">
+                                    @item.Cancelled
+                                </td>
+
+
+                                <td>
+
+                                    @item.BillingStatus
+
+                                </td>
+
+
+
+                            </tr>
+
+
+                        }
+
+
+                    }
+                    else
+                    {
+
+                        <tr>
+
+                            <td colspan="15"
+                                class="text-center">
+
+                                No records found
+
+                            </td>
+
+                        </tr>
+
+                    }
+
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+
+    </div>
+
+
+</div>

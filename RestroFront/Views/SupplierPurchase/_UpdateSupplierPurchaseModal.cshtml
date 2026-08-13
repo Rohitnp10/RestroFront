@@ -1,0 +1,92 @@
+@model SupplierPurchaseDto
+
+<form id="UpdateSupplierPurchaseForm" enctype="multipart/form-data">
+    <div class="modal fade" id="updateSupplierPurchaseModal" tabindex="-1" aria-hidden="true">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="@Model.SupplierPurchaseId" id="SupplierPurchaseId" />
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content purchase-modal">
+
+                <!-- HEADER -->
+                <div class="modal-header purchase-modal-header">
+                    <div class="d-flex align-items-center">
+                        <i class="fa-solid fa-cart-shopping me-3"></i>
+                        <h4 class="mb-0">Update Supplier Purchase</h4>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+
+                <!-- BODY -->
+                <div class="modal-body purchase-modal-body">
+
+                    <!-- ROW 1 -->
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <input type="text" asp-for="@Model.PurchaseNumber" class="form-control purchase-input" placeholder="Purchase Number">
+                        </div>
+                        <div class="col-md-6">
+                            <input type="date" asp-for="@Model.PurchaseDate" class="form-control purchase-input" placeholder="Purchase Date *">
+                        </div>
+                    </div>
+
+                    <!-- ROW 2 -->
+                    <div class="row g-4 mt-1">
+                        <div class="col-md-6">
+                            <select asp-for="@Model.SupplierId" asp-items="@ViewBag.Suppliers" class="form-select purchase-input">
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" asp-for="@Model.InvoiceNumber" class="form-control purchase-input" placeholder="Invoice Number">
+                        </div>
+                    </div>
+
+                    <!-- ROW 3 -->
+                    <div class="row g-4 mt-1">
+                        <div class="col-md-6">
+                            <input type="number" step="1" min="0" id="UpdateQuantity" asp-for="@Model.Quantity" class="form-control purchase-input" placeholder="Quantity">
+                        </div>
+                        <div class="col-md-6">
+                            <input type="number" step="0.01" id="UpdateUnitPrice" asp-for="@Model.UnitPrice" class="form-control purchase-input" placeholder="Unit Price *">
+                        </div>
+                    </div>
+
+                 
+
+                    <!-- ROW 5 - CALCULATED -->
+                    <div class="row g-4 mt-1">
+                        <div class="col-md-4">
+                            <input type="number" step="0.01" id="UpdateTotalAmount" asp-for="@Model.TotalAmount" class="form-control purchase-input" placeholder="Total Amount" >
+                        </div>
+                    </div>
+
+                    <!-- ROW 6 -->
+                    <div class="row g-4 mt-1">
+                        <div class="col-md-6">
+                            <select asp-for="@Model.PaymentMethod" class="form-select purchase-input">
+                                <option value="">Select Payment Method *</option>
+                                <option value="Cash">Cash</option>
+                                <option value="Credit">Credit</option>
+                            </select>
+                        </div>
+                    </div>
+
+
+                    <!-- ROW 8 -->
+                    <div class="row g-4 mt-1">
+                        <div class="col-md-12">
+                            <textarea asp-for="@Model.Description" class="form-control purchase-input" style="height:100px;" placeholder="Description"></textarea>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- FOOTER -->
+                <div class="modal-footer purchase-modal-footer">
+                    <button class="btn-clear">CLEAR</button>
+                    <button class="btn-add" id="btnSupplierPurchaseUpdate" type="button">UPDATE</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</form>

@@ -1,0 +1,151 @@
+﻿@model MenuDto
+
+<form id="menuForm"
+      enctype="multipart/form-data">
+
+    @Html.AntiForgeryToken()
+
+    <div class="container mt-4">
+
+        <div class="card shadow">
+
+            <div class="card-header bg-primary text-white">
+                <h4>Add Menu Item</h4>
+            </div>
+
+            <div class="card-body">
+
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label"></label>
+
+                    <input asp-for="Name"
+                           class="form-control" />
+
+                    <span asp-validation-for="Name"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Description"class="form-label"></label>
+                    <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Price"
+                           class="form-label"></label>
+
+                    <input asp-for="Price"
+                           type="number"
+                           step="0.01"
+                           class="form-control" />
+
+                    <span asp-validation-for="Price"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">
+                        Upload Image
+                    </label>
+
+                    <input type="file"
+                           id="ImageFile"
+                           name="ImageFile"
+                           class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="SortOrder"
+                           class="form-label"></label>
+
+                    <input asp-for="SortOrder"
+                           type="number"
+                           class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="MenuHeaderId"
+                           class="form-label"></label>
+
+                    <select asp-for="MenuHeaderId"
+                            asp-items="ViewBag.Menuheaders"
+                            class="form-select">
+
+                        <option value="">
+                            -- Select Menu Header --
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="TokenTypeId"
+                           class="form-label"></label>
+
+                    <select asp-for="TokenTypeId"
+                            asp-items="ViewBag.TokenTypes"
+                            class="form-select">
+
+                        <option value="">
+                            -- Select Token Type --
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="form-check mb-3">
+                    <input asp-for="IsPopular"
+                           class="form-check-input" />
+
+                    <label asp-for="IsPopular"
+                           class="form-check-label"></label>
+                </div>
+
+                <div class="form-check mb-3">
+                    <input asp-for="IsFree"
+                           class="form-check-input" />
+
+                    <label asp-for="IsFree"
+                           class="form-check-label"></label>
+                </div>
+
+            </div>
+
+            <div class="card-footer text-end">
+
+                <button type="button"
+                        id="btnSave"
+                        class="btn btn-success">
+
+                    <span class="btn-text">
+                        Save Menu
+                    </span>
+
+                    <span class="spinner-border spinner-border-sm d-none"
+                          id="btnLoader"></span>
+
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</form>
+
+@section Scripts {
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script src="~/js/common/site-helper.js"></script>
+    <script src="~/js/common/ajax-helper.js"></script>
+    <script src="~/js/setup/menu/menu-create.js"></script>
+}

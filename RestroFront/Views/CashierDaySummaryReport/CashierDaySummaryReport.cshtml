@@ -1,0 +1,189 @@
+@model CashierDaySummaryReportFilter
+@{
+    ViewData["Title"] = "Cashier Day Summary";
+}
+
+<div class="report-page">
+    <div class="report-shell">
+        <div class="report-card">
+            <div class="report-header">
+                <div>
+                    <div class="title">
+                        <i class="fa-solid fa-cash-register"></i>
+                        Cashier Day Summary
+                    </div>
+                    <div class="subtitle">Daily cashier-wise bill summary</div>
+                </div>
+
+                @*  <div class="header-actions">
+                    <a class="btn-download" asp-page-handler="Excel"
+                       asp-route-ReportDate="@Model.ReportDate.ToString("yyyy-MM-dd")"
+                       asp-route-BranchId="@Model.BranchId"
+                       asp-route-OutletId="@Model.OutletId">
+                        <i class="fa-solid fa-file-excel"></i> Excel
+                    </a>
+
+                    <a class="btn-download" asp-page-handler="Pdf"
+                       asp-route-ReportDate="@Model.ReportDate.ToString("yyyy-MM-dd")"
+                       asp-route-BranchId="@Model.BranchId"
+                       asp-route-OutletId="@Model.OutletId">
+                        <i class="fa-solid fa-file-pdf"></i> PDF
+                    </a>
+                </div> *@
+            </div>
+
+            <div class="content-pad">
+                <form method="get">
+                    <div class="filter-grid">
+                        <div>
+                            <label>From Date (English)</label><br />
+                            <input asp-for="ReportDate"
+                                   type="text"
+                                   id="FromDateEn"
+                                   name="fromDate"
+                                   class="form-control"
+                                   data-date-sync="FromDate"
+                                   data-date-role="english"
+                                   value="@Model.ReportDate.ToString("yyyy-MM-dd")"
+                                   placeholder="YYYY-MM-DD"
+                                   autocomplete="off" />
+                        </div>
+
+                        <div>
+                            <label>From Date (Nepali)</label><br />
+                            <input type="text"
+                                   id="FromDateNp"
+                                   class="form-control"
+                                   data-date-sync="FromDate"
+                                   data-date-role="nepali"
+                                   placeholder="YYYY-MM-DD"
+                                   autocomplete="off" />
+                        </div>
+
+                     
+                        <div class="filter-item">
+                            <label>Outlet ID</label>
+                            <select asp-items="@ViewBag.Outlets" value="@Model.OutletId" asp-for="@Model.OutletId"></select>
+
+                        </div>
+
+                   
+                       
+                    </div>
+
+                    <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+                        <button class="btn-search" type="submit">
+                            <i class="fa-solid fa-magnifying-glass"></i> Search
+                        </button>
+
+                        <a class="btn-soft" asp-route="/Cashier-Sales-Summary">
+                            <i class="fa-solid fa-rotate-left"></i> Reset
+                        </a>
+                    </div>
+                </form>
+                <div class="d-flex gap-2">
+                    <button id="CashierDaySummaryExcel" class="btn btn-success rounded-pill px-4">
+                        <i class="fa-solid fa-file-excel me-2"></i>Excel
+                    </button>
+
+                    <button id="CashierDaySummaryPdf" class="btn btn-danger rounded-pill px-4">
+                        <i class="fa-solid fa-file-pdf me-2"></i>PDF
+                    </button>
+                </div>
+
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <div class="summary-label">Total Sales</div>
+                        <div class="summary-value">Rs @Model.CashierDaySummaryReport.BillCalculations.TotalSales.ToString("0.00")</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label">Discount</div>
+                        <div class="summary-value">Rs @Model.CashierDaySummaryReport.BillCalculations.Discount.ToString("0.00")</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label">Taxable</div>
+                        <div class="summary-value">Rs @Model.CashierDaySummaryReport.BillCalculations.Taxable.ToString("0.00")</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label">Vat</div>
+                        <div class="summary-value">Rs @Model.CashierDaySummaryReport.BillCalculations.Vat.ToString("0.00")</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label">Total Net Sales</div>
+                        <div class="summary-value">Rs @Model.CashierDaySummaryReport.BillCalculations.TotalNetSales.ToString("0.00")</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label">Cash</div>
+                        <div class="summary-value">Rs @Model.CashierDaySummaryReport.BillCalculations.Cash.ToString("0.00")</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label">Epay</div>
+                        <div class="summary-value">Rs @Model.CashierDaySummaryReport.BillCalculations.Epay.ToString("0.00")</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label">Pos Card</div>
+                        <div class="summary-value">Rs @Model.CashierDaySummaryReport.BillCalculations.PosCard.ToString("0.00")</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label">Credit</div>
+                        <div class="summary-value">Rs @Model.CashierDaySummaryReport.BillCalculations.Credit.ToString("0.00")</div>
+                    </div>
+                </div>
+
+                <div class="section-title">
+                    <i class="fa-solid fa-table"></i>
+                    Cashier Summary
+                </div>
+
+                <div class="table-wrap">
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Bill No</th>
+                                <th>Order No</th>
+                                <th>Payment Mode</th>
+                                <th class="num">Gross</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.CashierDaySummaryReport?.Bills != null && Model.CashierDaySummaryReport.Bills.Any())
+                            {
+                                foreach (var item in Model.CashierDaySummaryReport.Bills)
+                                {
+                                    <tr>
+                                        <td><span class="badge-soft">@item.BillNo</span></td>
+                                        <td>@item.OrderNo</td>
+                                        <td>@item.Mode</td>
+                                        <td class="num">Rs @item.GTotal.ToString("0.00")</td>
+                                    </tr>
+                                }
+
+                                <tr class="table-total-row">
+                                    <td colspan="3" class="table-total-label">Total:</td>
+                                    <td class="num">Rs @Model.CashierDaySummaryReport.Bills.Sum(x => x.GTotal).ToString("0.00")</td>
+                                </tr>
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="4" class="empty-row">No records found</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(function () {
+            ReportExport.init({ reportKey: 'CashierDaySummary', route: '/Cashier-Sales-Summary' });
+            NepaliDateSync.init();
+        });
+    </script>
+}

@@ -1,0 +1,132 @@
+﻿<style>
+
+    .view-customer-label {
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: 5px;
+    }
+
+    .view-customer-value {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 12px;
+        min-height: 50px;
+    }
+
+</style>
+
+<div class="modal fade"
+     id="viewCustomerModal"
+     tabindex="-1"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+
+        <div class="modal-content customer-modal">
+
+            <!-- HEADER -->
+
+            <div class="modal-header customer-modal-header">
+
+                <div class="d-flex align-items-center">
+
+                    <i class="fa-regular fa-address-card me-3"></i>
+
+                    <h4 class="mb-0">
+                        Customer Details
+                    </h4>
+
+                </div>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <!-- BODY -->
+
+            <div class="modal-body customer-modal-body">
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <div class="view-customer-label">Customer Type</div>
+                        <div class="view-customer-value" id="viewType"></div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="view-customer-label">Customer Name</div>
+                        <div class="view-customer-value" id="viewName"></div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="view-customer-label">Phone Number</div>
+                        <div class="view-customer-value" id="viewContact"></div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="view-customer-label">Secondary Number</div>
+                        <div class="view-customer-value" id="viewBackupContact"></div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="view-customer-label">Email</div>
+                        <div class="view-customer-value" id="viewEmail"></div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="view-customer-label">Address</div>
+                        <div class="view-customer-value" id="viewAddress"></div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="view-customer-label">Date Of Birth</div>
+                        <div class="view-customer-value" id="viewDob"></div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="view-customer-label">Anniversary Date</div>
+                        <div class="view-customer-value" id="viewAnniversary"></div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="view-customer-label">PAN Number</div>
+                        <div class="view-customer-value" id="viewPan"></div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="view-customer-label">Default Discount (%)</div>
+                        <div class="view-customer-value" id="viewDiscount"></div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="view-customer-label">Allow Credit</div>
+                        <div class="view-customer-value" id="viewAllowCredit"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+
+            <div class="modal-footer customer-modal-footer">
+
+                <button type="button"
+                        class="btn-add"
+                        data-bs-dismiss="modal">
+
+                    Close
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,60 @@
+@model RestaurantManagementSystem.Application.DTOs.Reports_Dto.Bank.BankReportReportFilter
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="mb-0">Bank Report</h5>
+    <div class="d-flex gap-2">
+        @* <input type="date" id="dpBankReportDate" class="form-control form-control-sm" /> *@
+        <div>
+            <label>From Date (English)</label><br />
+            <input 
+                   type="text"
+                   id="dpBankReportDate"
+                   name="fromDate"
+                   class="form-control"
+                   data-date-sync="FromDate"
+                   data-date-role="english"
+                   value="@Model.ReportDate.ToString("yyyy-MM-dd")"
+                   placeholder="YYYY-MM-DD"
+                   autocomplete="off" />
+        </div>
+
+        <div>
+            <label>From Date (Nepali)</label><br />
+            <input type="text"
+                   id="FromDateNp"
+                   class="form-control"
+                   data-date-sync="FromDate"
+                   data-date-role="nepali"
+                   placeholder="YYYY-MM-DD"
+                   autocomplete="off" />
+        </div>
+
+        <button type="button" id="btnLoadBankReport" class="btn btn-sm btn-primary">Load</button>
+        <button type="button" id="btnPrintBankHtml" class="btn btn-sm btn-outline-secondary">Print (HTML)</button>
+        <button type="button" id="btnPrintBankPdf" class="btn btn-sm btn-outline-danger">Print (PDF)</button>
+    </div>
+</div>
+
+<!-- One accordion item per bank. Each item's header shows the bank's own
+     Opening/In/Out/Closing summary; the body holds that bank's transaction
+     detail table. Built entirely client-side from the flat SP result sets. -->
+<div class="accordion" id="accordionBankReport">
+    <div class="text-center text-muted p-4">Select a date and click Load.</div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/common/site-helper.js"></script>
+    <script src="~/js/common/ajax-helper.js"></script>
+    <script src="~/js/bankreport/bankreport.js"></script>
+
+    <script>
+        $(function () {
+        ReportExport.init({
+        reportKey: 'DailySales',
+        route: '/Daily-Sales-Report'
+        });
+        NepaliDateSync.init();
+
+        });
+    </script>
+}

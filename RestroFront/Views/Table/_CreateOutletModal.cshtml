@@ -1,0 +1,185 @@
+﻿@model OutletDto
+
+<style>
+
+    .outlet-modal {
+        border-radius: 6px;
+        overflow: hidden;
+        border: none;
+    }
+
+    .outlet-modal-header {
+        background: var(--primary);
+        color: white;
+        padding: 15px 20px;
+    }
+
+        .outlet-modal-header h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+
+    .outlet-modal .form-control {
+        border: 1px solid var(--border);
+        border-radius: 4px;
+    }
+
+
+    .btn-save {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 4px;
+    }
+
+    .btn-cancel {
+        color: var(--primary);
+        font-weight: 500;
+    }
+
+</style>
+
+
+
+<div class="modal fade"
+     id="outletCreateModal"
+     tabindex="-1">
+
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+
+        <div class="modal-content outlet-modal">
+
+
+            <!-- HEADER -->
+
+            <div class="modal-header outlet-modal-header">
+
+
+                <div class="d-flex align-items-center">
+
+                    <i class="fas fa-store me-3 fs-3"></i>
+
+                    <h4>
+                        Create Outlet
+                    </h4>
+
+                </div>
+
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+
+
+            <!-- BODY -->
+
+            <div class="modal-body p-4">
+
+
+                <form id="OutletForm"
+                      enctype="multipart/form-data">
+
+
+                    @Html.AntiForgeryToken()
+
+
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Title
+                        </label>
+
+                        <input asp-for="Name"
+                               id="OutletName"
+                               class="form-control" />
+
+
+                        <span asp-validation-for="Name"
+                              class="text-danger">
+                        </span>
+
+
+                    </div>
+
+
+
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Location
+                        </label>
+
+                        <input asp-for="Location"
+                               id="OutletLocation"
+                               class="form-control" />
+
+                    </div>
+
+
+
+
+                    <div class="mb-3">
+
+
+                        <label class="form-label">
+                            Contact No
+                        </label>
+
+
+                        <input asp-for="PhoneNumber"
+                               id="OutletPhone"
+                               class="form-control" />
+
+
+                    </div>
+
+
+
+                </form>
+
+
+            </div>
+
+
+
+
+
+            <!-- FOOTER -->
+
+            <div class="modal-footer">
+
+
+                <button type="button"
+                        class="btn btn-link btn-cancel"
+                        data-bs-dismiss="modal">
+                    CANCEL
+                </button>
+
+
+                <button type="button"
+                        class="btn btn-save"
+                        id="btnOutletSave">
+                    SAVE
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+</div>

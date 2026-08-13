@@ -1,0 +1,94 @@
+﻿<!-- ============================================================
+     Day Book Report - Razor markup
+     Bind this into your report page. Filter bar triggers loadDayBookReport().
+     ============================================================ -->
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="mb-0">Day Book Report</h5>
+    <div class="d-flex gap-2">
+        @* <input type="date" id="dpDayBookDate" class="form-control form-control-sm" /> *@
+        <div>
+            <label>From Date (English)</label><br />
+            <input type="text"
+                   id="dpDayBookDate"
+                   name="fromDate"
+                   class="form-control"
+                   data-date-sync="FromDate"
+                   data-date-role="english"
+                   value="@Model.ReportDate.ToString("yyyy-MM-dd")"
+                   placeholder="YYYY-MM-DD"
+                   autocomplete="off" />
+        </div>
+
+        <div>
+            <label>From Date (Nepali)</label><br />
+            <input type="text"
+                   id="FromDateNp"
+                   class="form-control"
+                   data-date-sync="FromDate"
+                   data-date-role="nepali"
+                   placeholder="YYYY-MM-DD"
+                   autocomplete="off" />
+        </div>
+        <button type="button" id="btnLoadDayBook" class="btn btn-sm btn-primary">Load</button>
+        <button type="button" id="btnPrintHtml" class="btn btn-sm btn-outline-secondary">Print (HTML)</button>
+        <button type="button" id="btnPrintPdf" class="btn btn-sm btn-outline-danger">Print (PDF)</button>
+    </div>
+
+</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <div class="row text-center">
+            <div class="col">
+                <div class="text-muted small">Opening Balance</div>
+                <div class="fw-bold" id="lblOpeningBalance">Rs 0.00</div>
+            </div>
+            <div class="col">
+                <div class="text-muted small">Total Cash In</div>
+                <div class="fw-bold text-success" id="lblTotalCashIn">Rs 0.00</div>
+            </div>
+            <div class="col">
+                <div class="text-muted small">Total Cash Out</div>
+                <div class="fw-bold text-danger" id="lblTotalCashOut">Rs 0.00</div>
+            </div>
+            <div class="col">
+                <div class="text-muted small">Total Credit Pay</div>
+                <div class="fw-bold text-warning" id="lblTotalCreditPay">Rs 0.00</div>
+            </div>
+            <div class="col">
+                <div class="text-muted small">Closing Balance</div>
+                <div class="fw-bold" id="lblClosingBalance">Rs 0.00</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<table class="table table-bordered table-sm">
+    <thead class="table-light">
+        <tr>
+            <th>Description</th>
+            <th class="text-end">Cash In</th>
+            <th class="text-end">Cash Out</th>
+            <th class="text-end">Credit Pay</th>
+        </tr>
+    </thead>
+    <tbody id="tblDayBookBody">
+        <tr>
+            <td colspan="4" class="text-center">Select a date and click Load.</td>
+        </tr>
+    </tbody>
+</table>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/common/site-helper.js"></script>
+    <script src="~/js/common/ajax-helper.js"></script>
+    <script src="~/js/daybook/daybookreport.js"></script>
+    <script>
+        $(function () {
+
+        NepaliDateSync.init();
+
+        });
+    </script>
+}

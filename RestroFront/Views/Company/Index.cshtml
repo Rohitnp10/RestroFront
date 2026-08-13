@@ -1,0 +1,61 @@
+﻿@model RestaurantManagementSystem.Web.Models.DTOs.PagedResult<CompanyDto>
+
+@{
+    ViewData["Title"] = "Companys";
+}
+
+<div class="d-flex justify-content-between mb-3">
+    <h3>Companys</h3>
+
+    <a asp-action="Create"
+       class="btn btn-primary">
+        Add Company
+    </a>
+</div>
+
+<table id="CompanyTable"
+       class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Contact</th>
+            <th>Address</th>
+            <th>Coordinates</th>
+            <th>Description</th>
+            <th width="150">Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.ContactNo</td>
+                <td>@item.Address</td>
+                <td>@item.LatitiudeCoordinates</td>
+                <td>@item.LongitudeCoordinates</td>
+                <td>@item.Description</td>
+
+                <td>
+                    <a asp-action="Edit"
+                       asp-route-id="@item.CompanyId"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                 @*    <button class="btn btn-danger btn-sm delete-btn"
+                            data-id="@item.CompanyId">
+                        Delete
+                    </button> *@
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <script src="~/js/common/site-helper.js"></script>
+    <script src="~/js/common/ajax-helper.js"></script>
+    <script src="~/js/setup/company/company-delete.js"></script>
+}

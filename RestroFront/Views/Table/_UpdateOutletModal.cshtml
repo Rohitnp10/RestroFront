@@ -1,0 +1,165 @@
+﻿@model OutletDto
+
+
+<div class="modal fade"
+     id="outletUpdateModal"
+     tabindex="-1">
+
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+
+        <div class="modal-content outlet-modal">
+
+
+            <div class="modal-header outlet-modal-header">
+
+
+                <div class="d-flex align-items-center">
+
+
+                    <i class="fas fa-edit me-3 fs-3"></i>
+
+
+                    <h4>
+                        Edit Outlet
+                    </h4>
+
+
+                </div>
+
+
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                </button>
+
+
+            </div>
+
+
+
+
+
+            <div class="modal-body p-4">
+
+
+                <form id="OutletUpdateForm">
+
+
+                    @Html.AntiForgeryToken()
+
+
+                    <input type="hidden"
+                           id="OutletId"
+                           asp-for="OutletId" />
+
+
+
+
+                    <div class="mb-3">
+
+
+                        <label class="form-label">
+                            Title
+                        </label>
+
+
+                        <input asp-for="Name"
+                               id="UpdateOutletName"
+                               class="form-control" />
+
+
+                        <span asp-validation-for="Name"
+                              class="text-danger">
+                        </span>
+
+
+                    </div>
+
+
+
+
+
+
+                    <div class="mb-3">
+
+
+                        <label class="form-label">
+                            Location
+                        </label>
+
+
+                        <input asp-for="Location"
+                               id="UpdateOutletLocation"
+                               class="form-control" />
+
+
+                    </div>
+
+
+
+
+
+                    <div class="mb-3">
+
+
+                        <label class="form-label">
+                            Contact No
+                        </label>
+
+
+                        <input asp-for="PhoneNumber"
+                               id="UpdateOutletPhone"
+                               class="form-control" />
+
+
+                    </div>
+
+
+
+
+                </form>
+
+
+            </div>
+
+
+
+
+
+
+            <div class="modal-footer">
+
+
+                <button type="button"
+                        class="btn btn-link btn-cancel"
+                        data-bs-dismiss="modal">
+
+                    CANCEL
+
+                </button>
+
+
+
+                <button type="button"
+                        class="btn btn-save"
+                        id="btnUpdateOutlet">
+
+                    UPDATE
+
+                </button>
+
+
+            </div>
+
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
